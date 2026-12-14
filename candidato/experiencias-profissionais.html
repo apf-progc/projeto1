@@ -1,0 +1,725 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Experiências Profissionais</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Registre suas experiências profissionais, projetos relevantes e conhecimentos desenvolvidos ao longo de sua trajetória." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-candidato.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-pessoais.html" class="item-menu">Dados pessoais</a>
+              </li>
+              <li>
+                <a href="perfil-profissional.html" class="item-menu">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu ativo" aria-current="page">Experiências profissionais</a>
+              </li>
+              <li>
+                <a href="idiomas.html" class="item-menu">Idiomas</a>
+              </li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu">Competências técnicas</a>
+              </li>
+              <li>
+                <a href="competencias-comportamentais.html" class="item-menu">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="perfil-consolidado.html" class="item-menu">Perfil consolidado</a>
+              </li>
+              <li>
+                <span class="item-menu item-bloqueado" id="menu-oportunidades" aria-disabled="true">Oportunidades profissionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <div class="grupo-menu">
+            <a href="login-candidato.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Experiências profissionais</h1>
+          <p>Registre sua trajetória profissional, projetos relevantes e conhecimentos desenvolvidos por meio de suas experiências.</p>
+        </section>
+
+        <!-- ORIENTAÇÕES DE PREENCHIMENTO -->
+        <section class="cartao" aria-labelledby="titulo-orientacoes">
+          <h2 class="titulo-secao" id="titulo-orientacoes">Orientações de preenchimento</h2>
+          <p>Você poderá cadastrar experiências formais, informais, estágios, atividades autônomas, trabalhos voluntários e projetos profissionais.</p>
+          <p>Caso ainda não possua experiência profissional, poderá concluir esta etapa normalmente.</p>
+          <p class="orientacao-campo">Os campos identificados com * são obrigatórios somente quando você decidir adicionar uma experiência.</p>
+        </section>
+
+        <!-- INDICADORES DAS EXPERIÊNCIAS -->
+        <section class="secao-indicadores" aria-labelledby="titulo-indicadores">
+          <h2 class="titulo-secao" id="titulo-indicadores">Minha trajetória profissional</h2>
+
+          <div class="grade-indicadores">
+            <!-- TOTAL DE EXPERIÊNCIAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Experiências cadastradas</h3>
+              <strong class="valor-indicador" id="total-experiencias">0</strong>
+              <p class="descricao-indicador">Total de experiências registradas</p>
+            </article>
+
+            <!-- EXPERIÊNCIAS ATUAIS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Experiências atuais</h3>
+              <strong class="valor-indicador" id="total-experiencias-atuais">0</strong>
+              <p class="descricao-indicador">Atividades em andamento</p>
+            </article>
+
+            <!-- EXPERIÊNCIAS ENCERRADAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Experiências encerradas</h3>
+              <strong class="valor-indicador" id="total-experiencias-encerradas">0</strong>
+              <p class="descricao-indicador">Atividades finalizadas</p>
+            </article>
+
+            <!-- TEMPO DE EXPERIÊNCIA -->
+            <!-- O cálculo será realizado posteriormente sem duplicar períodos simultâneos -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Tempo de experiência</h3>
+              <strong class="valor-indicador" id="tempo-total-experiencia">—</strong>
+              <p class="descricao-indicador">Calculado a partir dos períodos informados</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- CADASTRO DAS EXPERIÊNCIAS -->
+        <section class="cartao" aria-labelledby="titulo-experiencias">
+          <h2 class="titulo-secao" id="titulo-experiencias">Cadastrar experiências profissionais</h2>
+
+          <!-- IDENTIFICAÇÃO DA EXISTÊNCIA DE EXPERIÊNCIAS -->
+          <div class="grupo-campo">
+            <label for="possui-experiencias">Possui experiências profissionais para registrar?</label>
+            <select id="possui-experiencias" name="possui_experiencias">
+              <option value="">Selecione uma opção</option>
+              <option value="sim">Sim</option>
+              <option value="nao">Não</option>
+              <option value="depois">Prefiro informar posteriormente</option>
+            </select>
+          </div>
+
+          <!-- FORMULÁRIO DE EXPERIÊNCIA PROFISSIONAL -->
+          <!-- Será apresentado quando o candidato selecionar Sim -->
+          <form class="formulario" id="formulario-experiencia-profissional" method="post" action="experiencias-profissionais.php" enctype="multipart/form-data" hidden>
+            <!-- IDENTIFICADOR UTILIZADO NA EDIÇÃO -->
+            <input type="hidden" id="id-experiencia" name="id_experiencia" />
+
+            <!-- IDENTIFICAÇÃO DA EXPERIÊNCIA -->
+            <fieldset class="grupo-formulario">
+              <legend>Identificação da experiência</legend>
+
+              <!-- TIPO DE EXPERIÊNCIA -->
+              <div class="grupo-campo">
+                <label for="tipo-experiencia">Tipo de experiência *</label>
+                <select id="tipo-experiencia" name="tipo_experiencia" required>
+                  <option value="">Selecione o tipo de experiência</option>
+                  <option value="emprego_formal">Emprego formal</option>
+                  <option value="servico_publico">Serviço público</option>
+                  <option value="estagio">Estágio</option>
+                  <option value="aprendizagem">Jovem aprendiz</option>
+                  <option value="autonomo">Trabalho autônomo</option>
+                  <option value="consultoria">Consultoria</option>
+                  <option value="empreendedorismo">Empreendedorismo</option>
+                  <option value="voluntariado">Trabalho voluntário</option>
+                  <option value="trabalho_informal">Trabalho informal</option>
+                  <option value="projeto_profissional">Projeto profissional</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- EMPRESA OU ORGANIZAÇÃO -->
+              <!-- A obrigatoriedade dependerá do tipo de experiência selecionado -->
+              <div class="grupo-campo" id="grupo-empresa-experiencia">
+                <label for="nome-empresa-experiencia">Empresa ou organização</label>
+                <input type="text" id="nome-empresa-experiencia" name="nome_empresa" maxlength="200" placeholder="Informe o nome da empresa ou organização" />
+              </div>
+
+              <!-- CARGO OU FUNÇÃO -->
+              <div class="grupo-campo">
+                <label for="cargo-experiencia">Cargo ou função desempenhada *</label>
+                <input type="text" id="cargo-experiencia" name="cargo" maxlength="150" placeholder="Ex.: Analista de Sistemas" required />
+              </div>
+
+              <!-- DEPARTAMENTO -->
+              <div class="grupo-campo">
+                <label for="departamento">Departamento ou setor</label>
+                <input type="text" id="departamento" name="departamento" maxlength="150" placeholder="Ex.: Tecnologia da Informação" />
+              </div>
+
+              <!-- ÁREA DE ATUAÇÃO -->
+              <!-- Utilizará o catálogo compartilhado de áreas profissionais -->
+              <div class="grupo-campo">
+                <label for="area-atuacao">Área de atuação</label>
+                <select id="area-atuacao" name="area_atuacao">
+                  <option value="">Selecione a área de atuação</option>
+                </select>
+              </div>
+
+              <!-- NÍVEL PROFISSIONAL -->
+              <div class="grupo-campo">
+                <label for="nivel-profissional">Nível profissional</label>
+                <select id="nivel-profissional" name="nivel_profissional">
+                  <option value="">Selecione o nível</option>
+                  <option value="aprendiz">Aprendiz</option>
+                  <option value="estagio">Estágio</option>
+                  <option value="auxiliar">Auxiliar</option>
+                  <option value="assistente">Assistente</option>
+                  <option value="junior">Júnior</option>
+                  <option value="pleno">Pleno</option>
+                  <option value="senior">Sênior</option>
+                  <option value="especialista">Especialista</option>
+                  <option value="supervisao">Supervisão</option>
+                  <option value="coordenacao">Coordenação</option>
+                  <option value="gerencia">Gerência</option>
+                  <option value="diretoria">Diretoria</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- CARACTERÍSTICAS DA EXPERIÊNCIA -->
+            <fieldset class="grupo-formulario">
+              <legend>Características da experiência</legend>
+
+              <!-- TIPO DE CONTRATO -->
+              <!-- Utiliza os mesmos valores do cadastro de vagas -->
+              <div class="grupo-campo">
+                <label for="tipo-contrato">Tipo de contrato</label>
+                <select id="tipo-contrato" name="tipo_contrato">
+                  <option value="">Selecione o tipo, quando aplicável</option>
+                  <option value="clt">CLT</option>
+                  <option value="pj">Pessoa jurídica</option>
+                  <option value="estagio">Estágio</option>
+                  <option value="aprendizagem">Aprendizagem</option>
+                  <option value="temporario">Temporário</option>
+                  <option value="estatutario">Estatutário</option>
+                  <option value="autonomo">Autônomo</option>
+                  <option value="outros">Outros</option>
+                  <option value="nao_se_aplica">Não se aplica</option>
+                </select>
+              </div>
+
+              <!-- MODALIDADE DE TRABALHO -->
+              <div class="grupo-campo">
+                <label for="modalidade-trabalho">Modalidade de trabalho</label>
+                <select id="modalidade-trabalho" name="modalidade_trabalho">
+                  <option value="">Selecione a modalidade</option>
+                  <option value="presencial">Presencial</option>
+                  <option value="hibrido">Híbrido</option>
+                  <option value="remoto">Remoto</option>
+                </select>
+              </div>
+
+              <!-- JORNADA DE TRABALHO -->
+              <div class="grupo-campo">
+                <label for="jornada-trabalho">Jornada semanal em horas</label>
+                <input type="number" id="jornada-trabalho" name="jornada_trabalho" min="1" max="168" step="0.5" placeholder="Ex.: 40" />
+              </div>
+            </fieldset>
+
+            <!-- LOCALIZAÇÃO DA EXPERIÊNCIA -->
+            <fieldset class="grupo-formulario">
+              <legend>Localização</legend>
+
+              <!-- PAÍS -->
+              <div class="grupo-campo">
+                <label for="pais">País</label>
+                <input type="text" id="pais" name="pais" maxlength="100" value="Brasil" />
+              </div>
+
+              <!-- ESTADO E CIDADE -->
+              <div class="linha-formulario">
+                <!-- ESTADO BRASILEIRO -->
+                <div class="grupo-campo" id="grupo-estado-brasil">
+                  <label for="estado">Estado</label>
+                  <select id="estado" name="estado">
+                    <option value="">Selecione o estado</option>
+                    <option value="AC">Acre</option>
+                    <option value="AL">Alagoas</option>
+                    <option value="AP">Amapá</option>
+                    <option value="AM">Amazonas</option>
+                    <option value="BA">Bahia</option>
+                    <option value="CE">Ceará</option>
+                    <option value="DF">Distrito Federal</option>
+                    <option value="ES">Espírito Santo</option>
+                    <option value="GO">Goiás</option>
+                    <option value="MA">Maranhão</option>
+                    <option value="MT">Mato Grosso</option>
+                    <option value="MS">Mato Grosso do Sul</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PA">Pará</option>
+                    <option value="PB">Paraíba</option>
+                    <option value="PR">Paraná</option>
+                    <option value="PE">Pernambuco</option>
+                    <option value="PI">Piauí</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="RN">Rio Grande do Norte</option>
+                    <option value="RS">Rio Grande do Sul</option>
+                    <option value="RO">Rondônia</option>
+                    <option value="RR">Roraima</option>
+                    <option value="SC">Santa Catarina</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="SE">Sergipe</option>
+                    <option value="TO">Tocantins</option>
+                  </select>
+                </div>
+
+                <!-- ESTADO OU REGIÃO INTERNACIONAL -->
+                <!-- Será apresentado quando o país informado não for Brasil -->
+                <div class="grupo-campo" id="grupo-estado-exterior" hidden>
+                  <label for="estado-exterior">Estado, província ou região</label>
+                  <input type="text" id="estado-exterior" name="estado_exterior" maxlength="150" disabled />
+                </div>
+
+                <!-- CIDADE -->
+                <div class="grupo-campo">
+                  <label for="cidade">Cidade</label>
+                  <input type="text" id="cidade" name="cidade" maxlength="150" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- PERÍODO DA EXPERIÊNCIA -->
+            <fieldset class="grupo-formulario">
+              <legend>Período da experiência</legend>
+
+              <!-- SITUAÇÃO ATUAL -->
+              <div class="grupo-campo">
+                <label for="experiencia-atual">Atualmente exerce esta atividade? *</label>
+                <select id="experiencia-atual" name="experiencia_atual" required>
+                  <option value="">Selecione uma opção</option>
+                  <option value="1">Sim</option>
+                  <option value="0">Não</option>
+                </select>
+              </div>
+
+              <!-- PERÍODO DE ATUAÇÃO -->
+              <div class="linha-formulario">
+                <!-- MÊS E ANO DE INÍCIO -->
+                <div class="grupo-campo">
+                  <label for="data-inicio">Mês e ano de início</label>
+                  <input type="month" id="data-inicio" name="data_inicio" />
+                </div>
+
+                <!-- MÊS E ANO DE TÉRMINO -->
+                <!-- Não será apresentado quando a experiência estiver em andamento -->
+                <div class="grupo-campo" id="grupo-data-termino" hidden>
+                  <label for="data-termino">Mês e ano de término</label>
+                  <input type="month" id="data-termino" name="data_termino" disabled />
+                </div>
+              </div>
+
+              <!-- ORIENTAÇÃO SOBRE O PERÍODO -->
+              <p class="orientacao-campo">Caso não se recorde do período exato, poderá deixar os campos em branco.</p>
+
+              <!-- TEMPO DA EXPERIÊNCIA -->
+              <!-- Será calculado posteriormente pelo JavaScript -->
+              <div class="grupo-campo">
+                <label for="tempo-experiencia">Tempo de experiência calculado</label>
+                <input type="text" id="tempo-experiencia" placeholder="Período não informado" readonly />
+              </div>
+            </fieldset>
+
+            <!-- ATIVIDADES E RESPONSABILIDADES -->
+            <fieldset class="grupo-formulario">
+              <legend>Atividades e responsabilidades</legend>
+
+              <!-- PRINCIPAIS ATIVIDADES -->
+              <div class="grupo-campo">
+                <label for="atividades">Principais atividades desenvolvidas *</label>
+                <textarea id="atividades" name="atividades" rows="6" maxlength="5000" placeholder="Descreva as atividades realizadas durante esta experiência." required></textarea>
+              </div>
+
+              <!-- RESPONSABILIDADES -->
+              <div class="grupo-campo">
+                <label for="responsabilidades">Principais responsabilidades</label>
+                <textarea id="responsabilidades" name="responsabilidades" rows="5" maxlength="3000" placeholder="Descreva as responsabilidades assumidas."></textarea>
+              </div>
+
+              <!-- PROCESSOS DE TRABALHO -->
+              <div class="grupo-campo">
+                <label for="processos-trabalho">Processos de trabalho</label>
+                <textarea id="processos-trabalho" name="processos_trabalho" rows="5" maxlength="3000" placeholder="Informe os processos dos quais participou."></textarea>
+              </div>
+            </fieldset>
+
+            <!-- MAPEAMENTO DO CONHECIMENTO -->
+            <fieldset class="grupo-formulario">
+              <legend>Conhecimentos desenvolvidos</legend>
+
+              <!-- FERRAMENTAS E TECNOLOGIAS -->
+              <div class="grupo-campo">
+                <label for="ferramentas-tecnologias">Ferramentas e tecnologias utilizadas</label>
+                <textarea
+                  id="ferramentas-tecnologias"
+                  name="ferramentas_tecnologias"
+                  rows="4"
+                  maxlength="2000"
+                  placeholder="Ex.: Excel, Power BI, PHP, sistemas ERP e ferramentas de gestão."
+                ></textarea>
+              </div>
+
+              <!-- CONHECIMENTOS ADQUIRIDOS -->
+              <div class="grupo-campo">
+                <label for="conhecimentos-experiencia">Conhecimentos adquiridos ou aprimorados</label>
+                <textarea
+                  id="conhecimentos-experiencia"
+                  name="conhecimentos_adquiridos"
+                  rows="5"
+                  maxlength="3000"
+                  placeholder="Descreva os conhecimentos desenvolvidos durante esta experiência."
+                ></textarea>
+              </div>
+
+              <!-- PROJETOS RELEVANTES -->
+              <div class="grupo-campo">
+                <label for="projetos-relevantes">Projetos relevantes</label>
+                <textarea
+                  id="projetos-relevantes"
+                  name="projetos_relevantes"
+                  rows="6"
+                  maxlength="5000"
+                  placeholder="Descreva os projetos dos quais participou, destacando seus objetivos, sua atuação, as tecnologias utilizadas e as contribuições realizadas."
+                ></textarea>
+                <small class="orientacao-campo">Informe projetos relevantes desenvolvidos durante esta experiência profissional, quando aplicável. Você poderá descrever mais de um projeto.</small>
+              </div>
+
+              <!-- RESULTADOS ALCANÇADOS -->
+              <div class="grupo-campo">
+                <label for="resultados-experiencia">Resultados alcançados</label>
+                <textarea
+                  id="resultados-experiencia"
+                  name="resultados_alcancados"
+                  rows="5"
+                  maxlength="3000"
+                  placeholder="Informe resultados, melhorias, entregas ou contribuições relevantes."
+                ></textarea>
+              </div>
+
+              <!-- PALAVRAS-CHAVE -->
+              <div class="grupo-campo">
+                <label for="palavras-chave">Palavras-chave</label>
+                <input type="text" id="palavras-chave" name="palavras_chave" maxlength="500" placeholder="Ex.: Gestão de projetos, desenvolvimento web, atendimento" />
+                <small class="orientacao-campo">Separe as palavras-chave por vírgulas.</small>
+              </div>
+
+              <!-- ORIENTAÇÃO SOBRE CONFIDENCIALIDADE -->
+              <p class="orientacao-campo">Não informe dados pessoais de terceiros, senhas, informações confidenciais ou segredos comerciais das organizações em que atuou.</p>
+            </fieldset>
+
+            <!-- INFORMAÇÕES COMPLEMENTARES -->
+            <fieldset class="grupo-formulario">
+              <legend>Informações complementares</legend>
+
+              <!-- LINK DO PROJETO OU PORTFÓLIO -->
+              <div class="grupo-campo">
+                <label for="link-experiencia">Link relacionado à experiência</label>
+                <input type="url" id="link-experiencia" name="link_experiencia" maxlength="2048" placeholder="https://..." />
+                <small class="orientacao-campo">Informe um endereço público relacionado ao trabalho, projeto ou portfólio, quando disponível.</small>
+              </div>
+
+              <!-- COMPROVANTE DE EXPERIÊNCIA -->
+              <div class="grupo-campo">
+                <label for="comprovante-experiencia">Comprovante de experiência profissional</label>
+                <input type="file" id="comprovante-experiencia" name="comprovante_experiencia" accept=".pdf,.jpg,.jpeg,.png" />
+                <small class="orientacao-campo">Opcional. Arquivos PDF, JPG ou PNG de até 5 MB.</small>
+              </div>
+
+              <!-- ORIENTAÇÃO SOBRE PRIVACIDADE -->
+              <p class="orientacao-campo">Os documentos comprobatórios deverão permanecer em área restrita e não serão disponibilizados automaticamente às empresas.</p>
+
+              <!-- OBSERVAÇÕES -->
+              <div class="grupo-campo">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" name="observacoes" rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- MENSAGENS DO FORMULÁRIO -->
+            <div class="mensagem-formulario" id="mensagem-experiencia-profissional" aria-live="polite"></div>
+
+            <!-- BOTÕES DO FORMULÁRIO -->
+            <div class="botoes-formulario">
+              <button type="reset" class="botao botao-secundario" id="botao-limpar-experiencia">Limpar campos</button>
+              <button type="submit" class="botao botao-principal" id="botao-adicionar-experiencia" disabled>Adicionar experiência</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- LISTAGEM DAS EXPERIÊNCIAS -->
+        <section class="cartao" aria-labelledby="titulo-lista-experiencias">
+          <div class="cabecalho-cartao">
+            <h2 class="titulo-secao" id="titulo-lista-experiencias">Minhas experiências profissionais</h2>
+          </div>
+
+          <!-- QUANTIDADE DE REGISTROS -->
+          <p class="descricao-progresso" id="total-resultados-experiencias" aria-live="polite">0 experiências cadastradas.</p>
+
+          <!-- CONTAINER DA TABELA -->
+          <div class="container-tabela">
+            <!-- TABELA DE EXPERIÊNCIAS -->
+            <table class="tabela-registros" id="tabela-experiencias" aria-labelledby="titulo-lista-experiencias">
+              <!-- CABEÇALHO DA TABELA -->
+              <thead>
+                <tr>
+                  <th scope="col">Cargo ou função</th>
+                  <th scope="col">Empresa ou organização</th>
+                  <th scope="col">Tipo de experiência</th>
+                  <th scope="col">Período</th>
+                  <th scope="col">Tempo de atuação</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+
+              <!-- CORPO DA TABELA -->
+              <!-- Os registros serão inseridos posteriormente pelo JavaScript -->
+              <tbody id="lista-experiencias">
+                <tr>
+                  <td colspan="7">Nenhuma experiência profissional cadastrada.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- MENSAGENS DA LISTAGEM -->
+          <div class="mensagem-formulario" id="mensagem-lista-experiencias" aria-live="polite"></div>
+        </section>
+
+        <!-- CONCLUSÃO DA ETAPA -->
+        <section class="cartao" aria-labelledby="titulo-conclusao-etapa">
+          <h2 class="titulo-secao" id="titulo-conclusao-etapa">Concluir etapa</h2>
+          <p>Confira as informações registradas. Caso ainda não possua experiência profissional, poderá continuar normalmente.</p>
+
+          <!-- FORMULÁRIO INDEPENDENTE DE CONCLUSÃO -->
+          <form class="formulario" id="formulario-concluir-experiencias" method="post" action="concluir-experiencias.php">
+            <!-- RESPOSTA SOBRE A EXISTÊNCIA DE EXPERIÊNCIAS -->
+            <!-- Será atualizada posteriormente pelo JavaScript -->
+            <input type="hidden" id="resposta-possui-experiencias" name="possui_experiencias" />
+
+            <!-- CONFIRMAÇÃO DAS INFORMAÇÕES -->
+            <div class="grupo-termos">
+              <input type="checkbox" id="confirmar-experiencias" name="confirmar_experiencias" value="1" required />
+              <label for="confirmar-experiencias">Confirmo que revisei as informações registradas nesta etapa.</label>
+            </div>
+
+            <!-- MENSAGENS DE CONCLUSÃO -->
+            <div class="mensagem-formulario" id="mensagem-concluir-experiencias" aria-live="polite"></div>
+
+            <!-- BOTÕES DE NAVEGAÇÃO -->
+            <div class="botoes-formulario">
+              <a href="formacao-academica.html" class="botao botao-secundario">Voltar</a>
+              <button type="submit" class="botao botao-principal" id="botao-concluir-experiencias" disabled>Salvar e continuar</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODELO DE REGISTRO DA EXPERIÊNCIA -->
+    <!-- Será utilizado pelo JavaScript para apresentar os registros cadastrados -->
+    <template id="modelo-registro-experiencia">
+      <tr>
+        <td data-campo="cargo"></td>
+        <td data-campo="nome-empresa"></td>
+        <td data-campo="tipo-experiencia"></td>
+        <td data-campo="periodo"></td>
+        <td data-campo="tempo-experiencia"></td>
+
+        <!-- SITUAÇÃO DA EXPERIÊNCIA -->
+        <td>
+          <span class="status" data-campo="situacao"></span>
+        </td>
+
+        <!-- AÇÕES DISPONÍVEIS -->
+        <td>
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-secundario" data-acao="visualizar">Visualizar</button>
+            <button type="button" class="botao botao-secundario" data-acao="editar">Editar</button>
+            <button type="button" class="botao botao-secundario" data-acao="excluir">Excluir</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <!-- JANELA DE VISUALIZAÇÃO DA EXPERIÊNCIA -->
+    <dialog class="janela-dialogo" id="dialogo-experiencia" aria-labelledby="titulo-dialogo-experiencia">
+      <h2 class="titulo-secao" id="titulo-dialogo-experiencia">Detalhes da experiência profissional</h2>
+
+      <!-- IDENTIFICAÇÃO DA EXPERIÊNCIA -->
+      <div class="grupo-formulario">
+        <h3 id="detalhe-cargo">Cargo ou função</h3>
+        <p id="detalhe-empresa"></p>
+        <p id="detalhe-tipo-experiencia"></p>
+        <p id="detalhe-departamento"></p>
+        <p id="detalhe-area-atuacao"></p>
+        <p id="detalhe-nivel-profissional"></p>
+        <p id="detalhe-periodo"></p>
+        <p id="detalhe-tempo-experiencia"></p>
+        <p id="detalhe-situacao"></p>
+      </div>
+
+      <!-- CARACTERÍSTICAS DA EXPERIÊNCIA -->
+      <div class="grupo-formulario">
+        <h3>Características da experiência</h3>
+        <p id="detalhe-tipo-contrato"></p>
+        <p id="detalhe-modalidade-trabalho"></p>
+        <p id="detalhe-jornada-trabalho"></p>
+        <p id="detalhe-localizacao"></p>
+      </div>
+
+      <!-- ATIVIDADES DESENVOLVIDAS -->
+      <div class="grupo-formulario">
+        <h3>Principais atividades</h3>
+        <p id="detalhe-atividades"></p>
+      </div>
+
+      <!-- RESPONSABILIDADES -->
+      <div class="grupo-formulario">
+        <h3>Responsabilidades</h3>
+        <p id="detalhe-responsabilidades"></p>
+      </div>
+
+      <!-- PROCESSOS DE TRABALHO -->
+      <div class="grupo-formulario">
+        <h3>Processos de trabalho</h3>
+        <p id="detalhe-processos"></p>
+      </div>
+
+      <!-- FERRAMENTAS E TECNOLOGIAS -->
+      <div class="grupo-formulario">
+        <h3>Ferramentas e tecnologias</h3>
+        <p id="detalhe-ferramentas"></p>
+      </div>
+
+      <!-- CONHECIMENTOS DESENVOLVIDOS -->
+      <div class="grupo-formulario">
+        <h3>Conhecimentos desenvolvidos</h3>
+        <p id="detalhe-conhecimentos"></p>
+      </div>
+
+      <!-- PROJETOS RELEVANTES -->
+      <div class="grupo-formulario">
+        <h3>Projetos relevantes</h3>
+        <p id="detalhe-projetos-relevantes"></p>
+      </div>
+
+      <!-- RESULTADOS ALCANÇADOS -->
+      <div class="grupo-formulario">
+        <h3>Resultados alcançados</h3>
+        <p id="detalhe-resultados"></p>
+      </div>
+
+      <!-- INFORMAÇÕES COMPLEMENTARES -->
+      <div class="grupo-formulario">
+        <h3>Informações complementares</h3>
+        <p id="detalhe-palavras-chave"></p>
+        <p id="detalhe-link-experiencia"></p>
+        <p id="detalhe-comprovante"></p>
+        <p id="detalhe-observacoes"></p>
+      </div>
+
+      <!-- FORMULÁRIO DE FECHAMENTO -->
+      <form class="formulario" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario">Fechar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JANELA DE CONFIRMAÇÃO DE EXCLUSÃO -->
+    <dialog class="janela-dialogo" id="dialogo-confirmacao" aria-labelledby="titulo-confirmacao">
+      <h2 class="titulo-secao" id="titulo-confirmacao">Confirmar exclusão</h2>
+      <p id="texto-confirmacao">Deseja realmente excluir esta experiência profissional?</p>
+
+      <!-- FORMULÁRIO DE CONFIRMAÇÃO -->
+      <form class="formulario" id="formulario-confirmacao" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="cancelar">Cancelar</button>
+          <button type="submit" class="botao botao-principal" value="confirmar">Confirmar exclusão</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

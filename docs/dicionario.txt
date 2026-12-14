@@ -1,0 +1,491 @@
+<!-- DICIONÁRIO OU GLOSSÁRIO -->
+<!-- DOCTYPE informa ao navegador que o documento utiliza HTML5 -->
+<!-- html representa o elemento principal do documento HTML -->
+<!-- lang define o idioma principal do documento -->
+<!-- head armazena as configurações e informações sobre a página -->
+<!-- meta é utilizado para inserir informações sobre o documento HTML -->
+<!-- charset define a codificação dos caracteres -->
+<!-- UTF-8 permite a utilização de caracteres especiais, acentos e símbolos -->
+<!-- viewport configura a área de visualização da página de acordo com o dispositivo -->
+<!-- title define o título apresentado na aba do navegador -->
+<!-- description apresenta uma breve descrição do conteúdo do site -->
+<!-- link é utilizado para vincular recursos externos ao HTML -->
+<!-- rel define a relação entre o documento HTML e o arquivo vinculado -->
+<!-- stylesheet informa que o arquivo vinculado é uma folha de estilos CSS -->
+<!-- href informa o caminho do arquivo ou endereço de destino -->
+<!-- body armazena os elementos que compõem o conteúdo da página -->
+<!-- header é utilizado para estruturar o cabeçalho -->
+<!-- main é utilizado para estruturar o conteúdo principal -->
+<!-- footer é utilizado para estruturar o rodapé -->
+<!-- div é utilizada para agrupar dados, informações e elementos em espaços separados -->
+<!-- class é utilizada para identificar um ou mais elementos, permitindo sua formatação no CSS e manipulação no JavaScript -->
+<!-- no CSS utiliza-se . seguido do nome da classe para realizar sua formatação -->
+<!-- id é utilizado para identificar um elemento de maneira única dentro da página -->
+<!-- no CSS utiliza-se # seguido do nome do id para realizar sua formatação -->
+<!-- a é utilizada para criar links de navegação -->
+<!-- span é utilizado para identificar e formatar pequenas partes de um conteúdo -->
+<!-- nav é utilizada para identificar uma área de navegação -->
+<!-- ul é utilizada para criar uma lista não ordenada -->
+<!-- ol é utilizada para criar uma lista ordenada -->
+<!-- li representa cada item de uma lista -->
+<!-- aria-label é utilizado para fornecer uma identificação acessível ao elemento -->
+<!-- href com # seguido de um id direciona o usuário para uma seção da mesma página -->
+<!-- script é utilizado para inserir ou vincular códigos JavaScript -->
+<!-- src informa o caminho do recurso que será carregado -->
+<!-- os comentários do HTML são inseridos entre os símbolos de abertura e fechamento de comentário e não aparecem na tela do usuário -->
+<!-- section é utilizada para organizar o conteúdo em seções temáticas -->
+<!-- aria-labelledby relaciona um elemento ao texto de outro elemento por meio do id -->
+<!-- h1 representa o título principal da página -->
+<!-- h2 representa o título de uma seção -->
+<!-- p é utilizado para inserir um parágrafo -->
+<!-- img é utilizada para inserir uma imagem -->
+<!-- alt apresenta uma descrição textual da imagem -->
+<!-- details - permite criar uma área de conteúdo expansível -->
+<!-- summary - apresenta o título clicável da área expansível -->
+<!-- open - indica que o conteúdo da tag details está expandido -->
+<!-- DICIONÁRIO OU GLOSSÁRIO -->
+<!-- DOCTYPE - informa ao navegador o tipo de documento utilizado -->
+<!-- html - representa o elemento principal do documento HTML -->
+<!-- lang - define o idioma do documento -->
+<!-- head - contém informações e configurações da página -->
+<!-- meta - define informações sobre o documento -->
+<!-- charset - define a codificação dos caracteres -->
+<!-- viewport - configura a área de visualização da página -->
+<!-- title - define o título exibido na aba do navegador -->
+<!-- link - estabelece uma relação com um recurso externo -->
+<!-- rel - define o tipo de relação com o recurso externo -->
+<!-- href - informa o endereço de destino de um link ou recurso -->
+<!-- body - contém os elementos visíveis da página -->
+<!-- header - representa o cabeçalho -->
+<!-- div - permite agrupar elementos -->
+<!-- class - identifica elementos para formatação e manipulação -->
+<!-- id - identifica um elemento de maneira única -->
+<!-- a - permite criar links -->
+<!-- span - permite agrupar pequenos trechos de conteúdo -->
+<!-- nav - representa uma área de navegação -->
+<!-- ul - cria uma lista não ordenada -->
+<!-- li - representa um item da lista -->
+<!-- main - representa o conteúdo principal da página -->
+<!-- section - organiza o conteúdo em seções temáticas -->
+<!-- h1 - representa o título principal da página -->
+<!-- p - representa um parágrafo -->
+<!-- form - agrupa os campos de um formulário -->
+<!-- method - define o método utilizado para enviar os dados -->
+<!-- post - envia os dados no corpo da requisição HTTP -->
+<!-- action - informa o destino dos dados do formulário -->
+<!-- label - identifica a finalidade de um campo -->
+<!-- for - relaciona o label ao id de um campo -->
+<!-- input - permite a entrada de informações -->
+<!-- type - define o tipo de campo ou botão -->
+<!-- text - permite inserir informações textuais -->
+<!-- email - permite inserir endereços de e-mail -->
+<!-- password - oculta os caracteres digitados -->
+<!-- checkbox - permite marcar ou desmarcar uma opção -->
+<!-- name - identifica o campo durante o envio dos dados -->
+<!-- value - define o valor associado ao elemento -->
+<!-- placeholder - apresenta uma orientação dentro do campo -->
+<!-- autocomplete - configura o preenchimento automático -->
+<!-- maxlength - define a quantidade máxima de caracteres -->
+<!-- minlength - define a quantidade mínima de caracteres -->
+<!-- required - torna obrigatório o preenchimento do campo -->
+<!-- small - representa informações complementares -->
+<!-- button - permite criar um botão -->
+<!-- submit - envia os dados do formulário -->
+<!-- disabled - desabilita um elemento interativo -->
+<!-- aria-label - fornece um nome acessível ao elemento -->
+<!-- aria-labelledby - relaciona um elemento ao texto de outro elemento -->
+<!-- aria-describedby - relaciona um elemento a uma descrição complementar -->
+<!-- aria-live - permite anunciar alterações dinâmicas no conteúdo -->
+<!-- polite - anuncia alterações sem interromper a leitura atual -->
+<!-- footer - representa o rodapé -->
+<!-- &copy; - representa o símbolo de direitos autorais -->
+<!-- script - permite vincular ou inserir código JavaScript -->
+<!-- src - informa o caminho de um recurso externo -->
+
+<!-- DICIONÁRIO OU GLOSSÁRIO -->
+<!-- DOCTYPE - informa ao navegador o tipo de documento utilizado -->
+<!-- html - representa o elemento principal do documento HTML -->
+<!-- lang - define o idioma do documento -->
+<!-- head - contém informações e configurações da página -->
+<!-- meta - define informações sobre o documento -->
+<!-- charset - define a codificação dos caracteres -->
+<!-- viewport - configura a área de visualização da página -->
+<!-- title - define o título exibido na aba do navegador -->
+<!-- link - estabelece uma relação com um recurso externo -->
+<!-- rel - define o tipo de relação com o recurso externo -->
+<!-- href - informa o endereço de destino de um link ou recurso -->
+<!-- body - contém os elementos visíveis da página -->
+<!-- header - representa o cabeçalho -->
+<!-- div - permite agrupar elementos -->
+<!-- class - identifica elementos para formatação e manipulação -->
+<!-- id - identifica um elemento de maneira única -->
+<!-- a - permite criar links -->
+<!-- span - permite agrupar pequenos trechos de conteúdo -->
+<!-- nav - representa uma área de navegação -->
+<!-- ul - cria uma lista não ordenada -->
+<!-- li - representa um item da lista -->
+<!-- main - representa o conteúdo principal da página -->
+<!-- section - organiza o conteúdo em seções temáticas -->
+<!-- h1 - representa o título principal da página -->
+<!-- p - representa um parágrafo -->
+<!-- form - agrupa os campos de um formulário -->
+<!-- method - define o método utilizado para enviar os dados -->
+<!-- post - envia os dados no corpo da requisição HTTP -->
+<!-- action - informa o destino dos dados do formulário -->
+<!-- label - identifica a finalidade de um campo -->
+<!-- for - relaciona o label ao id de um campo -->
+<!-- input - permite a entrada de informações -->
+<!-- type - define o tipo de campo ou botão -->
+<!-- email - permite inserir endereços de e-mail -->
+<!-- password - oculta os caracteres digitados -->
+<!-- name - identifica o campo durante o envio dos dados -->
+<!-- placeholder - apresenta uma orientação dentro do campo -->
+<!-- autocomplete - configura o preenchimento automático -->
+<!-- username - identifica o campo utilizado como nome de usuário -->
+<!-- current-password - identifica a senha de uma conta existente -->
+<!-- maxlength - define a quantidade máxima de caracteres -->
+<!-- required - torna obrigatório o preenchimento do campo -->
+<!-- button - permite criar um botão -->
+<!-- submit - envia os dados do formulário -->
+<!-- disabled - desabilita um elemento interativo -->
+<!-- aria-label - fornece um nome acessível ao elemento -->
+<!-- aria-labelledby - relaciona um elemento ao texto de outro elemento -->
+<!-- aria-live - permite anunciar alterações dinâmicas no conteúdo -->
+<!-- polite - anuncia alterações sem interromper a leitura atual -->
+<!-- footer - representa o rodapé -->
+<!-- &copy; - representa o símbolo de direitos autorais -->
+<!-- script - permite vincular ou inserir código JavaScript -->
+<!-- src - informa o caminho de um recurso externo -->
+<!-- DICIONÁRIO OU GLOSSÁRIO -->
+<!-- DOCTYPE - informa ao navegador o tipo de documento utilizado -->
+<!-- html - representa o elemento principal do documento HTML -->
+<!-- lang - define o idioma do documento -->
+<!-- head - contém informações e configurações da página -->
+<!-- meta - define informações sobre o documento -->
+<!-- charset - define a codificação dos caracteres -->
+<!-- viewport - configura a área de visualização da página -->
+<!-- title - define o título exibido na aba do navegador -->
+<!-- link - estabelece uma relação com um recurso externo -->
+<!-- rel - define o tipo de relação com o recurso externo -->
+<!-- href - informa o endereço de destino de um link ou recurso -->
+<!-- body - contém os elementos visíveis da página -->
+<!-- header - representa o cabeçalho -->
+<!-- div - permite agrupar elementos -->
+<!-- class - identifica elementos para formatação e manipulação -->
+<!-- id - identifica um elemento de maneira única -->
+<!-- a - permite criar links -->
+<!-- span - permite agrupar pequenos trechos de conteúdo -->
+<!-- nav - representa uma área de navegação -->
+<!-- ul - cria uma lista não ordenada -->
+<!-- li - representa um item da lista -->
+<!-- main - representa o conteúdo principal da página -->
+<!-- section - organiza o conteúdo em seções temáticas -->
+<!-- h1 - representa o título principal da página -->
+<!-- p - representa um parágrafo -->
+<!-- form - agrupa os campos de um formulário -->
+<!-- fieldset - agrupa campos relacionados dentro de um formulário -->
+<!-- legend - apresenta o título de um grupo de campos -->
+<!-- method - define o método utilizado para enviar os dados -->
+<!-- post - envia os dados no corpo da requisição HTTP -->
+<!-- action - informa o destino dos dados do formulário -->
+<!-- label - identifica a finalidade de um campo -->
+<!-- for - relaciona o label ao id de um campo -->
+<!-- input - permite a entrada de informações -->
+<!-- type - define o tipo de campo ou botão -->
+<!-- text - permite inserir informações textuais -->
+<!-- email - permite inserir endereços de e-mail -->
+<!-- password - oculta os caracteres digitados -->
+<!-- checkbox - permite marcar ou desmarcar uma opção -->
+<!-- name - identifica o campo durante o envio dos dados -->
+<!-- value - define o valor associado ao elemento -->
+<!-- placeholder - apresenta uma orientação dentro do campo -->
+<!-- autocomplete - configura o preenchimento automático -->
+<!-- organization - identifica um campo destinado ao nome de uma organização -->
+<!-- new-password - identifica a criação de uma nova senha -->
+<!-- maxlength - define a quantidade máxima de caracteres -->
+<!-- minlength - define a quantidade mínima de caracteres -->
+<!-- required - torna obrigatório o preenchimento do campo -->
+<!-- small - representa informações complementares -->
+<!-- button - permite criar um botão -->
+<!-- submit - envia os dados do formulário -->
+<!-- disabled - desabilita um elemento interativo -->
+<!-- aria-label - fornece um nome acessível ao elemento -->
+<!-- aria-labelledby - relaciona um elemento ao texto de outro elemento -->
+<!-- aria-describedby - relaciona um elemento a uma descrição complementar -->
+<!-- aria-live - permite anunciar alterações dinâmicas no conteúdo -->
+<!-- polite - anuncia alterações sem interromper a leitura atual -->
+<!-- footer - representa o rodapé -->
+<!-- &copy; - representa o símbolo de direitos autorais -->
+<!-- script - permite vincular ou inserir código JavaScript -->
+<!-- src - informa o caminho de um recurso externo -->
+// DICIONÁRIO OU GLOSSÁRIO
+// function - permite declarar uma função
+// return - retorna o resultado de uma função
+// const - declara uma variável que não pode receber uma nova atribuição
+// trim() - remove espaços no início e no final de um texto
+// split() - divide um texto em partes
+// filter() - filtra os elementos de um conjunto
+// Boolean - representa valores lógicos verdadeiro ou falso
+// length - retorna a quantidade de caracteres ou elementos
+// /\s+/ - expressão regular que identifica um ou mais espaços em branco
+// >= - verifica se um valor é maior ou igual a outro
+// <= - verifica se um valor é menor ou igual a outro
+// === - compara valores e tipos de dados
+// !== - verifica se os valores ou tipos são diferentes
+// && - operador lógico que exige que todas as condições sejam verdadeiras
+// ! - operador lógico que inverte um valor booleano
+// if - executa um bloco de código quando uma condição é verdadeira
+// else - executa um bloco de código quando a condição anterior é falsa
+// document - representa o documento HTML
+// getElementById() - localiza um elemento pelo seu identificador
+// querySelector() - localiza o primeiro elemento correspondente ao seletor informado
+// value - retorna ou modifica o valor de um campo
+// checked - informa se uma opção está selecionada
+// disabled - informa ou modifica o estado de desabilitação de um elemento
+// checkValidity() - verifica se um elemento atende às regras de validação do HTML
+// textContent - permite consultar ou modificar o conteúdo textual de um elemento
+// classList - permite manipular as classes CSS de um elemento
+// add() - adiciona uma classe ao elemento
+// remove() - remove uma classe do elemento
+// addEventListener() - associa uma função a determinado evento
+// DOMContentLoaded - evento disparado após o carregamento da estrutura HTML
+// input - evento disparado durante a alteração do valor de um campo
+// change - evento disparado quando uma alteração é confirmada
+// submit - evento disparado durante o envio de um formulário
+// preventDefault() - impede o comportamento padrão de um evento
+<!-- DICIONÁRIO OU GLOSSÁRIO -->
+<!-- DOCTYPE - informa ao navegador o tipo de documento utilizado -->
+<!-- html - representa o elemento principal do documento HTML -->
+<!-- lang - define o idioma do documento -->
+<!-- head - contém informações e configurações da página -->
+<!-- meta - define informações sobre o documento -->
+<!-- charset - define a codificação dos caracteres -->
+<!-- viewport - configura a área de visualização da página -->
+<!-- title - define o título exibido na aba do navegador -->
+<!-- link - estabelece uma relação com um recurso externo -->
+<!-- rel - define o tipo de relação com um recurso externo -->
+<!-- href - informa o endereço de destino de um link ou recurso -->
+<!-- body - contém os elementos visíveis da página -->
+<!-- header - representa o cabeçalho -->
+<!-- div - permite agrupar elementos -->
+<!-- class - identifica elementos para formatação e manipulação -->
+<!-- id - identifica um elemento de maneira única -->
+<!-- a - permite criar links -->
+<!-- span - permite agrupar pequenos trechos de conteúdo -->
+<!-- nav - representa uma área de navegação -->
+<!-- ul - cria uma lista não ordenada -->
+<!-- li - representa um item da lista -->
+<!-- main - representa o conteúdo principal da página -->
+<!-- section - organiza o conteúdo em seções temáticas -->
+<!-- h1 - representa o título principal da página -->
+<!-- p - representa um parágrafo -->
+<!-- form - agrupa os campos de um formulário -->
+<!-- method - define o método utilizado para enviar os dados -->
+<!-- post - envia os dados no corpo da requisição HTTP -->
+<!-- action - informa o destino dos dados do formulário -->
+<!-- label - identifica a finalidade de um campo -->
+<!-- for - relaciona o label ao id de um campo -->
+<!-- input - permite a entrada de informações -->
+<!-- type - define o tipo de campo ou botão -->
+<!-- email - permite inserir endereços de e-mail -->
+<!-- password - oculta os caracteres digitados -->
+<!-- name - identifica o campo durante o envio dos dados -->
+<!-- placeholder - apresenta uma orientação dentro do campo -->
+<!-- autocomplete - configura o preenchimento automático -->
+<!-- username - identifica o campo utilizado como nome de usuário -->
+<!-- current-password - identifica a senha de uma conta existente -->
+<!-- maxlength - define a quantidade máxima de caracteres -->
+<!-- required - torna obrigatório o preenchimento do campo -->
+<!-- button - permite criar um botão -->
+<!-- submit - define um botão de envio do formulário -->
+<!-- disabled - desabilita um elemento interativo -->
+<!-- aria-label - fornece um nome acessível ao elemento -->
+<!-- aria-labelledby - relaciona um elemento ao texto de outro elemento -->
+<!-- aria-live - permite anunciar alterações dinâmicas no conteúdo -->
+<!-- polite - anuncia alterações sem interromper a leitura atual -->
+<!-- footer - representa o rodapé -->
+<!-- &copy; - representa o símbolo de direitos autorais -->
+<!-- script - permite vincular ou inserir código JavaScript -->
+<!-- src - informa o caminho de um recurso externo -->
+<!-- DICIONÁRIO OU GLOSSÁRIO -->
+<!-- DOCTYPE - informa ao navegador o tipo de documento utilizado -->
+<!-- html - representa o elemento principal do documento HTML -->
+<!-- lang - define o idioma do documento -->
+<!-- head - contém informações e configurações da página -->
+<!-- meta - define informações sobre o documento -->
+<!-- charset - define a codificação dos caracteres -->
+<!-- viewport - configura a área de visualização da página -->
+<!-- title - define o título exibido na aba do navegador -->
+<!-- link - estabelece uma relação com um recurso externo -->
+<!-- rel - define o tipo de relação com um recurso externo -->
+<!-- href - informa o endereço de destino de um link ou recurso -->
+<!-- body - contém os elementos visíveis da página -->
+<!-- header - representa o cabeçalho -->
+<!-- div - permite agrupar elementos -->
+<!-- class - identifica elementos para formatação e manipulação -->
+<!-- id - identifica um elemento de maneira única -->
+<!-- a - permite criar links -->
+<!-- span - permite agrupar pequenos trechos de conteúdo -->
+<!-- aside - representa um conteúdo complementar ao conteúdo principal -->
+<!-- nav - representa uma área de navegação -->
+<!-- ul - cria uma lista não ordenada -->
+<!-- li - representa um item da lista -->
+<!-- main - representa o conteúdo principal da página -->
+<!-- section - organiza o conteúdo em seções temáticas -->
+<!-- article - representa um conteúdo independente ou autocontido -->
+<!-- h1 - representa o título principal da página -->
+<!-- h2 - representa um título de segundo nível -->
+<!-- h3 - representa um título de terceiro nível -->
+<!-- p - representa um parágrafo -->
+<!-- strong - atribui importância semântica ao conteúdo -->
+<!-- progress - representa o progresso de uma atividade -->
+<!-- value - define o valor atual de determinado elemento -->
+<!-- max - define o valor máximo permitido -->
+<!-- data-etapa - atributo personalizado utilizado para identificar uma etapa -->
+<!-- button - permite criar um botão -->
+<!-- type - define o tipo de campo ou botão -->
+<!-- disabled - desabilita um elemento interativo -->
+<!-- aria-label - fornece um nome acessível ao elemento -->
+<!-- aria-labelledby - relaciona um elemento ao texto de outro elemento -->
+<!-- aria-current - identifica o elemento atualmente selecionado em um conjunto -->
+<!-- aria-disabled - informa às tecnologias assistivas que um elemento está indisponível -->
+<!-- footer - representa o rodapé -->
+<!-- &copy; - representa o símbolo de direitos autorais -->
+<!-- script - permite vincular ou inserir código JavaScript -->
+<!-- src - informa o caminho de um recurso externo -->
+<!-- DICIONÁRIO DE ELEMENTOS E ATRIBUTOS HTML
+    DOCTYPE: informa ao navegador que o documento utiliza HTML5.
+    html: representa o elemento principal do documento.
+    lang: define o idioma principal da página.
+    head: armazena as configurações e os metadados da página.
+    meta: permite definir informações sobre o documento.
+    charset: define a codificação dos caracteres.
+    viewport: configura a área de visualização da página.
+    title: define o título apresentado na aba do navegador.
+    link: permite vincular recursos externos ao documento.
+    rel: identifica a relação entre o documento e o recurso vinculado.
+    href: informa o endereço de destino de um link ou recurso.
+    body: contém os elementos apresentados na página.
+    header: representa o cabeçalho.
+    div: permite agrupar elementos.
+    class: identifica elementos para aplicação de estilos compartilhados.
+    id: identifica um elemento de maneira única no documento.
+    a: permite criar um link.
+    span: permite identificar pequenas partes de um conteúdo.
+    aside: representa uma área complementar ao conteúdo principal.
+    nav: representa uma área de navegação.
+    ul: cria uma lista não ordenada.
+    li: representa um elemento de uma lista.
+    main: representa o conteúdo principal da página.
+    section: permite organizar o conteúdo em seções temáticas.
+    h1: representa o título principal da página.
+    h2: representa um título de segundo nível.
+    p: representa um parágrafo.
+    form: permite criar um formulário.
+    method: define o método utilizado no envio dos dados.
+    post: envia os dados no corpo da requisição.
+    action: informa o endereço responsável pelo processamento do formulário.
+    fieldset: permite agrupar campos relacionados ao mesmo assunto.
+    legend: identifica o título de um agrupamento de campos.
+    label: representa o rótulo de um campo.
+    for: associa um rótulo ao identificador de um campo.
+    textarea: permite inserir textos com várias linhas.
+    rows: define a quantidade inicial de linhas de uma área de texto.
+    input: permite receber informações do usuário.
+    type: define o tipo de campo ou botão.
+    url: identifica um campo destinado a endereços eletrônicos.
+    number: identifica um campo destinado a valores numéricos.
+    date: identifica um campo destinado a datas.
+    name: identifica o campo durante o envio dos dados.
+    placeholder: apresenta uma orientação dentro do campo.
+    maxlength: define a quantidade máxima de caracteres.
+    min: define o menor valor permitido.
+    max: define o maior valor permitido.
+    step: define o intervalo entre os valores permitidos.
+    required: torna obrigatório o preenchimento de um campo.
+    small: representa informações textuais complementares.
+    button: permite criar um botão.
+    submit: identifica um botão destinado ao envio do formulário.
+    disabled: mantém um elemento desabilitado.
+    aria-label: fornece uma identificação acessível ao elemento.
+    aria-labelledby: associa um elemento ao título que o identifica.
+    aria-describedby: associa um elemento a informações complementares.
+    aria-current: identifica o elemento correspondente à localização atual.
+    aria-live: permite anunciar alterações de conteúdo aos leitores de tela.
+    polite: permite anunciar alterações sem interromper imediatamente a leitura.
+    footer: representa o rodapé da página.
+    script: permite vincular ou inserir código JavaScript.
+    src: informa o caminho de um recurso externo.
+    &copy;: representa o símbolo de direitos autorais.
+-->
+
+<!-- DICIONÁRIO DE ELEMENTOS E ATRIBUTOS HTML
+    DOCTYPE: informa ao navegador que o documento utiliza HTML5.
+    html: representa o elemento principal do documento.
+    lang: define o idioma principal da página.
+    head: armazena as configurações e os metadados da página.
+    meta: permite definir informações sobre o documento.
+    charset: define a codificação dos caracteres.
+    viewport: configura a área de visualização da página.
+    title: define o título apresentado na aba do navegador.
+    link: permite vincular recursos externos ao documento.
+    rel: identifica a relação entre o documento e o recurso vinculado.
+    href: informa o endereço de destino de um link ou recurso.
+    body: contém os elementos apresentados na página.
+    header: representa o cabeçalho.
+    div: permite agrupar elementos.
+    class: identifica elementos para aplicação de estilos compartilhados.
+    id: identifica um elemento de maneira única no documento.
+    a: permite criar um link.
+    span: permite identificar pequenas partes de um conteúdo.
+    aside: representa uma área complementar ao conteúdo principal.
+    nav: representa uma área de navegação.
+    ul: cria uma lista não ordenada.
+    li: representa um elemento de uma lista.
+    main: representa o conteúdo principal da página.
+    section: permite organizar o conteúdo em seções temáticas.
+    h1: representa o título principal da página.
+    h2: representa um título de segundo nível.
+    p: representa um parágrafo.
+    form: permite criar um formulário.
+    method: define o método utilizado no envio dos dados.
+    post: envia os dados no corpo da requisição.
+    action: informa o endereço responsável pelo processamento do formulário.
+    fieldset: permite agrupar campos relacionados ao mesmo assunto.
+    legend: identifica o título de um agrupamento de campos.
+    label: representa o rótulo de um campo.
+    for: associa um rótulo ao identificador de um campo.
+    input: permite receber informações do usuário.
+    type: define o tipo de campo ou botão.
+    text: identifica um campo destinado a informações textuais.
+    number: identifica um campo destinado a valores numéricos.
+    email: identifica um campo destinado a endereços de e-mail.
+    tel: identifica um campo destinado a números de telefone.
+    url: identifica um campo destinado a endereços eletrônicos.
+    select: permite selecionar uma opção de uma lista.
+    option: representa uma opção disponível em uma lista.
+    value: define o valor associado a um elemento.
+    name: identifica o campo durante o envio dos dados.
+    placeholder: apresenta uma orientação dentro do campo.
+    autocomplete: orienta o preenchimento automático de informações.
+    inputmode: sugere o tipo de teclado utilizado no preenchimento.
+    maxlength: define a quantidade máxima de caracteres.
+    min: define o menor valor permitido.
+    step: define o intervalo entre os valores permitidos.
+    required: torna obrigatório o preenchimento de um campo.
+    readonly: impede a edição direta de um campo.
+    small: representa informações textuais complementares.
+    button: permite criar um botão.
+    submit: identifica um botão destinado ao envio do formulário.
+    disabled: mantém um elemento desabilitado.
+    aria-label: fornece uma identificação acessível ao elemento.
+    aria-labelledby: associa um elemento ao título que o identifica.
+    aria-describedby: associa um elemento a informações complementares.
+    aria-current: identifica o elemento correspondente à localização atual.
+    aria-live: permite anunciar alterações de conteúdo aos leitores de tela.
+    polite: permite anunciar alterações sem interromper imediatamente a leitura.
+    footer: representa o rodapé da página.
+    script: permite vincular ou inserir código JavaScript.
+    src: informa o caminho de um recurso externo.
+    &copy;: representa o símbolo de direitos autorais.
+-->

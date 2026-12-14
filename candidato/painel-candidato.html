@@ -1,0 +1,273 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Painel do Candidato</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Gerencie seus conhecimentos, experiências e competências profissionais no Ânamo." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <!-- A classe pagina-painel identifica as páginas da área interna do sistema -->
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <!-- cabecalho permite reutilizar a formatação compartilhada -->
+    <!-- cabecalho-painel permite aplicar características específicas da área interna -->
+    <header class="cabecalho cabecalho-painel">
+      <!-- Reutilizando o container de cabeçalho das páginas anteriores -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome do usuário será recuperado posteriormente a partir da sessão -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA PRINCIPAL DO PAINEL -->
+    <!-- Container responsável por organizar o menu lateral e o conteúdo principal -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <!-- aside representa um conteúdo complementar ao conteúdo principal -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <!-- Área de navegação interna do painel -->
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+
+            <ul class="lista-menu-lateral">
+              <li>
+                <!-- ativo identifica visualmente o item selecionado -->
+                <!-- aria-current identifica a página atualmente selecionada -->
+                <a href="painel-candidato.html" class="item-menu ativo" aria-current="page">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- IDENTIFICAÇÃO E MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+
+            <!-- Lista de páginas destinadas ao preenchimento do perfil -->
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-pessoais.html" class="item-menu">Dados pessoais</a>
+              </li>
+              <li>
+                <a href="perfil-profissional.html" class="item-menu">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu">Experiências profissionais</a>
+              </li>
+              <li><a href="idiomas.html" class="item-menu">Idiomas</a></li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu">Competências técnicas</a>
+              </li>
+              <li>
+                <a href="competencias-comportamentais.html" class="item-menu">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- PERFIL CONSOLIDADO E OPORTUNIDADES -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="perfil-consolidado.html" class="item-menu">Perfil consolidado</a>
+              </li>
+              <li>
+                <!-- Mantém as oportunidades indisponíveis durante o preenchimento do perfil -->
+                <!-- item-bloqueado permite diferenciar visualmente os itens indisponíveis -->
+                <!-- aria-disabled informa aos recursos de acessibilidade que o elemento está indisponível -->
+                <span class="item-menu item-bloqueado" id="menu-oportunidades" aria-disabled="true">Oportunidades profissionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ENCERRAMENTO DO ACESSO -->
+          <div class="grupo-menu">
+            <a href="../config/logout.php?tipo=candidato" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <!-- conteudo-principal permite reutilizar a formatação compartilhada -->
+      <!-- conteudo-painel permite aplicar características específicas da área interna -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DO PAINEL -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Meu painel</h1>
+          <p>Transforme seus conhecimentos em oportunidades profissionais.</p>
+        </section>
+
+        <!-- ACOMPANHAMENTO DO PREENCHIMENTO DO PERFIL -->
+        <!-- cartao permite compartilhar a formatação entre diferentes componentes do sistema -->
+        <section class="cartao" aria-labelledby="titulo-progresso">
+          <!-- CABEÇALHO DO CARTÃO -->
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-progresso">Conclusão do perfil</h2>
+
+            <!-- strong identifica uma informação de maior importância -->
+            <strong class="percentual-progresso" id="percentual-progresso">0%</strong>
+          </div>
+
+          <!-- BARRA DE PROGRESSO -->
+          <!-- progress representa o andamento de uma atividade -->
+          <!-- value define o progresso atual -->
+          <!-- max define o valor máximo que pode ser alcançado -->
+          <progress class="barra-progresso" id="barra-progresso" value="0" max="100" aria-label="Percentual de conclusão do perfil">0%</progress>
+
+          <!-- Apresenta a quantidade de etapas concluídas -->
+          <p class="descricao-progresso" id="descricao-progresso">0 de 7 etapas concluídas.</p>
+
+          <!-- Reutilizando as classes compartilhadas dos botões -->
+          <a href="dados-pessoais.html" class="botao botao-principal">Completar meu perfil</a>
+        </section>
+
+        <!-- INDICADORES DO CONHECIMENTO INDIVIDUAL -->
+        <section class="secao-indicadores" aria-labelledby="titulo-indicadores">
+          <h2 class="titulo-secao" id="titulo-indicadores">Meu conhecimento</h2>
+
+          <!-- Container responsável por organizar os indicadores em uma grade -->
+          <div class="grade-indicadores">
+            <!-- INDICADOR DE FORMAÇÕES ACADÊMICAS -->
+            <!-- article representa um conteúdo que possui significado próprio -->
+            <!-- cartao define as características compartilhadas dos cartões -->
+            <!-- cartao-indicador define as características específicas dos indicadores -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Formações acadêmicas</h3>
+              <strong class="valor-indicador" id="total-formacoes">0</strong>
+              <p class="descricao-indicador">Formações registradas</p>
+            </article>
+
+            <!-- INDICADOR DE EXPERIÊNCIAS PROFISSIONAIS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Experiências profissionais</h3>
+              <strong class="valor-indicador" id="total-experiencias">0</strong>
+              <p class="descricao-indicador">Experiências registradas</p>
+            </article>
+
+            <!-- INDICADOR DE COMPETÊNCIAS TÉCNICAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Competências técnicas</h3>
+              <strong class="valor-indicador" id="total-competencias-tecnicas">0</strong>
+              <p class="descricao-indicador">Competências mapeadas</p>
+            </article>
+
+            <!-- INDICADOR DE COMPETÊNCIAS COMPORTAMENTAIS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Competências comportamentais</h3>
+              <strong class="valor-indicador" id="total-competencias-comportamentais">0</strong>
+              <p class="descricao-indicador">Competências mapeadas</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ETAPAS DE PREENCHIMENTO DO PERFIL -->
+        <section class="cartao" aria-labelledby="titulo-etapas">
+          <h2 class="titulo-secao" id="titulo-etapas">Etapas do seu perfil</h2>
+
+          <!-- Lista responsável por apresentar a situação de cada etapa -->
+          <!-- data-etapa permite identificar cada etapa posteriormente pelo JavaScript -->
+          <!-- status define as características compartilhadas dos estados -->
+          <!-- status-pendente identifica as etapas que ainda não foram concluídas -->
+          <ul class="lista-etapas" id="lista-etapas">
+            <!-- DADOS PESSOAIS -->
+            <li class="item-etapa" data-etapa="dados-pessoais">
+              <a href="dados-pessoais.html">Dados pessoais</a>
+              <span class="status status-pendente">Pendente</span>
+            </li>
+
+            <!-- PERFIL PROFISSIONAL -->
+            <li class="item-etapa" data-etapa="perfil-profissional">
+              <a href="perfil-profissional.html">Perfil profissional</a>
+              <span class="status status-pendente">Pendente</span>
+            </li>
+
+            <!-- FORMAÇÃO ACADÊMICA E CIENTÍFICA -->
+            <li class="item-etapa" data-etapa="formacao-academica">
+              <a href="formacao-academica.html">Formação acadêmica e científica</a>
+              <span class="status status-pendente">Pendente</span>
+            </li>
+
+            <!-- EXPERIÊNCIAS PROFISSIONAIS -->
+            <li class="item-etapa" data-etapa="experiencias-profissionais">
+              <a href="experiencias-profissionais.html">Experiências profissionais</a>
+              <span class="status status-pendente">Pendente</span>
+            </li>
+
+            <!-- IDIOMAS -->
+            <li class="item-etapa" data-etapa="idiomas">
+              <a href="idiomas.html">Idiomas</a>
+              <span class="status status-pendente">Pendente</span>
+            </li>
+
+            <!-- COMPETÊNCIAS TÉCNICAS -->
+            <li class="item-etapa" data-etapa="competencias-tecnicas">
+              <a href="competencias-tecnicas.html">Competências técnicas</a>
+              <span class="status status-pendente">Pendente</span>
+            </li>
+
+            <!-- COMPETÊNCIAS COMPORTAMENTAIS -->
+            <li class="item-etapa" data-etapa="competencias-comportamentais">
+              <a href="competencias-comportamentais.html">Competências comportamentais</a>
+              <span class="status status-pendente">Pendente</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- OPORTUNIDADES PROFISSIONAIS -->
+        <!-- cartao-oportunidades permite aplicar características específicas deste cartão -->
+        <section class="cartao cartao-oportunidades" aria-labelledby="titulo-oportunidades">
+          <h2 id="titulo-oportunidades">Oportunidades profissionais</h2>
+
+          <!-- status-bloqueado identifica uma funcionalidade indisponível -->
+          <span class="status status-bloqueado" id="status-oportunidades">Bloqueado</span>
+
+          <p>Conclua seu perfil para acessar oportunidades profissionais compatíveis com seus conhecimentos e competências.</p>
+
+          <!-- type button cria um botão que não envia um formulário -->
+          <!-- O botão permanecerá desabilitado até a conclusão das etapas exigidas -->
+          <button type="button" class="botao botao-principal botao-largura-total" id="botao-oportunidades" disabled>Visualizar oportunidades</button>
+        </section>
+      </main>
+    </div>
+
+    <!-- RODAPÉ -->
+    <!-- Reutilizando a estrutura compartilhada das páginas anteriores -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

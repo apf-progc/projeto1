@@ -1,0 +1,401 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Competências Comportamentais</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Mapeie suas competências comportamentais por meio de situações-problema contextualizadas no ambiente profissional." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome do candidato será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-candidato.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-pessoais.html" class="item-menu">Dados pessoais</a>
+              </li>
+              <li>
+                <a href="perfil-profissional.html" class="item-menu">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu">Experiências profissionais</a>
+              </li>
+              <li>
+                <a href="idiomas.html" class="item-menu">Idiomas</a>
+              </li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu">Competências técnicas</a>
+              </li>
+              <li>
+                <!-- ativo identifica visualmente a página atual -->
+                <!-- aria-current informa qual página está aberta -->
+                <a href="competencias-comportamentais.html" class="item-menu ativo" aria-current="page">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="perfil-consolidado.html" class="item-menu">Perfil consolidado</a>
+              </li>
+              <li>
+                <span class="item-menu item-bloqueado" id="menu-oportunidades" aria-disabled="true">Oportunidades profissionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <!-- O encerramento da sessão será implementado posteriormente no PHP -->
+          <div class="grupo-menu">
+            <a href="login-candidato.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Competências comportamentais</h1>
+          <p>Identifique como você costuma atuar diante de diferentes situações do ambiente profissional.</p>
+        </section>
+
+        <!-- ORIENTAÇÕES DE PREENCHIMENTO -->
+        <section class="cartao" aria-labelledby="titulo-orientacoes">
+          <h2 class="titulo-secao" id="titulo-orientacoes">Orientações para o preenchimento</h2>
+          <p>Leia atentamente cada situação-problema apresentada e escolha a alternativa que melhor representa a maneira como você tende a agir na prática.</p>
+          <p>
+            Não existem respostas certas ou erradas. Cada alternativa expressa um estilo de atuação diferente, que será analisado considerando o contexto profissional e a cultura de cada organização.
+          </p>
+          <p>Para preservar a imparcialidade metodológica, o nome da competência associada a cada situação permanece oculto durante o preenchimento.</p>
+          <p class="orientacao-campo">
+            Este mapeamento tem finalidade exclusiva de desenvolvimento profissional e compatibilidade organizacional, não constituindo diagnóstico psicológico ou clínico.
+          </p>
+        </section>
+
+        <!-- PROGRESSO DO MAPEAMENTO -->
+        <section class="cartao" aria-labelledby="titulo-progresso">
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-progresso">Progresso do mapeamento</h2>
+            <strong class="percentual-progresso" id="percentual-progresso-comportamental">0%</strong>
+          </div>
+
+          <!-- Barra de progresso atualizada conforme as respostas registradas -->
+          <progress class="barra-progresso" id="barra-progresso-comportamental" value="0" max="100" aria-label="Percentual de conclusão do mapeamento comportamental"></progress>
+
+          <p class="descricao-progresso" id="descricao-progresso-comportamental" aria-live="polite">0 de 14 situações respondidas.</p>
+
+          <!-- Situação atual da etapa comportamental -->
+          <p>
+            Situação da etapa:
+            <span class="status status-pendente" id="status-mapeamento-comportamental">Pendente</span>
+          </p>
+        </section>
+
+        <!-- QUESTIONÁRIO DE SITUAÇÕES-PROBLEMA -->
+        <section class="cartao" id="secao-questionario-comportamental" aria-labelledby="titulo-mapeamento">
+          <h2 class="titulo-secao" id="titulo-mapeamento">Situações profissionais</h2>
+
+          <!-- Formulário responsável pelo registro das respostas comportamentais -->
+          <form class="formulario" id="formulario-competencias-comportamentais" method="post" action="competencias-comportamentais.php">
+            <!-- Identificadores ocultos controlados pelo servidor e pelo JavaScript -->
+            <input type="hidden" id="codigo-situacao" name="codigo_situacao" value="CC01" />
+            <input type="hidden" id="versao-metodologia-comportamental" name="versao_metodologia" value="" />
+            <input type="hidden" id="id-mapeamento-comportamental" name="id_mapeamento_comportamental" value="" />
+
+            <!-- CONTADOR DA SITUAÇÃO ATUAL -->
+            <div class="grupo-campo">
+              <p class="orientacao-campo" id="contador-situacao" aria-live="polite">Situação 1 de 14</p>
+            </div>
+
+            <!-- SITUAÇÃO-PROBLEMA E ALTERNATIVAS -->
+            <!-- O nome da competência permanece oculto durante o preenchimento -->
+            <fieldset class="grupo-formulario" id="grupo-situacao-comportamental">
+              <legend id="titulo-situacao">
+                <strong>Situação-problema:</strong>
+                Durante a entrega de uma atividade relevante, uma mudança inesperada nos requisitos compromete o prazo acordado com outra área. Qual costuma ser sua primeira reação?
+              </legend>
+
+              <!-- Orientação sobre a seleção da resposta -->
+              <p class="orientacao-campo" id="orientacao-resposta">Selecione a alternativa que mais se aproxima do seu comportamento habitual.</p>
+
+              <!-- LISTA DE ALTERNATIVAS -->
+              <!-- As alternativas serão atualizadas dinamicamente conforme o banco de situações -->
+              <div class="grupo-alternativas" id="grupo-alternativas">
+                <!-- PRIMEIRA ALTERNATIVA -->
+                <div class="grupo-alternativa">
+                  <input type="radio" id="alternativa-1" name="resposta_situacao" value="A" aria-describedby="orientacao-resposta" required />
+                  <label for="alternativa-1" id="texto-alternativa-1">Aguardo o posicionamento da liderança para receber novas instruções antes de comunicar a outra área.</label>
+                </div>
+
+                <!-- SEGUNDA ALTERNATIVA -->
+                <div class="grupo-alternativa">
+                  <input type="radio" id="alternativa-2" name="resposta_situacao" value="B" />
+                  <label for="alternativa-2" id="texto-alternativa-2">Concentro esforços para concluir a atividade dentro do prazo original, mesmo sem alinhar os impactos com os envolvidos.</label>
+                </div>
+
+                <!-- TERCEIRA ALTERNATIVA -->
+                <div class="grupo-alternativa">
+                  <input type="radio" id="alternativa-3" name="resposta_situacao" value="C" />
+                  <label for="alternativa-3" id="texto-alternativa-3"
+                    >Mapeio rapidamente os impactos da mudança, proponho alternativas de entrega e comunico a liderança e a outra área com transparência.</label
+                  >
+                </div>
+
+                <!-- QUARTA ALTERNATIVA -->
+                <div class="grupo-alternativa">
+                  <input type="radio" id="alternativa-4" name="resposta_situacao" value="D" />
+                  <label for="alternativa-4" id="texto-alternativa-4">Reúno os colegas diretamente envolvidos para redistribuir tarefas e ajustar o plano de trabalho de forma colaborativa.</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- ÁREA DE MENSAGENS DO FORMULÁRIO -->
+            <div class="mensagem-formulario" id="mensagem-competencias-comportamentais" aria-live="polite"></div>
+
+            <!-- BOTÕES DE NAVEGAÇÃO ENTRE SITUAÇÕES -->
+            <div class="botoes-formulario">
+              <!-- Retornar para a situação anterior -->
+              <button type="button" class="botao botao-secundario" id="botao-anterior" disabled>Anterior</button>
+
+              <!-- Salvar rascunho parcial das respostas -->
+              <button type="button" class="botao botao-secundario" id="botao-salvar-progresso">Salvar progresso</button>
+
+              <!-- Avançar para a próxima situação -->
+              <button type="button" class="botao botao-principal" id="botao-proximo" disabled>Próxima</button>
+
+              <!-- Concluir o mapeamento ao responder a última situação -->
+              <button type="submit" class="botao botao-principal" id="botao-finalizar" hidden disabled>Finalizar mapeamento</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- RESUMO DO MAPEAMENTO CONCLUÍDO -->
+        <!-- Exibido após a conclusão e o processamento pelo servidor -->
+        <section class="cartao" id="secao-resumo-comportamental" aria-labelledby="titulo-resumo-comportamental" hidden>
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-resumo-comportamental">Resumo do perfil comportamental</h2>
+            <span class="status status-concluido" id="status-resumo-comportamental">Mapeamento concluído</span>
+          </div>
+
+          <p>
+            Os resultados abaixo sintetizam suas tendências comportamentais mapeadas com base nas situações respondidas. A interpretação considera o contexto das atividades e as características de
+            cada organização.
+          </p>
+          <p class="orientacao-campo">Este resultado apoia o autoconhecimento e a análise de compatibilidade profissional, não representando diagnóstico psicológico ou clínico.</p>
+
+          <!-- INDICADORES DO MAPEAMENTO -->
+          <div class="grade-indicadores">
+            <!-- SITUAÇÕES RESPONDIDAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Situações respondidas</h3>
+              <strong class="valor-indicador" id="total-situacoes-respondidas">0</strong>
+              <p class="descricao-indicador">Situações-problema analisadas</p>
+            </article>
+
+            <!-- COMPETÊNCIAS MAPEADAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Competências mapeadas</h3>
+              <strong class="valor-indicador" id="total-competencias-mapeadas">0</strong>
+              <p class="descricao-indicador">Dimensões comportamentais identificadas</p>
+            </article>
+
+            <!-- DATA DA ÚLTIMA ATUALIZAÇÃO -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Última atualização</h3>
+              <strong class="valor-indicador" id="data-ultimo-mapeamento">—</strong>
+              <p class="descricao-indicador">Registro mais recente concluído</p>
+            </article>
+          </div>
+
+          <!-- TABELA DE COMPETÊNCIAS COMPORTAMENTAIS MAPEADAS -->
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-competencias-comportamentais" aria-label="Competências comportamentais mapeadas">
+              <thead>
+                <tr>
+                  <th scope="col">Competência comportamental</th>
+                  <th scope="col">Tendência identificada</th>
+                  <th scope="col">Contexto de aplicação</th>
+                  <th scope="col">Orientação de desenvolvimento</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-tabela-comportamental">
+                <tr>
+                  <td colspan="4">Nenhum mapeamento concluído até o momento.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- SUGESTÕES DE DESENVOLVIMENTO -->
+          <div class="grupo-formulario">
+            <h3>Recomendações para desenvolvimento contínuo</h3>
+            <ul class="lista-registros" id="lista-recomendacoes-comportamentais"></ul>
+          </div>
+
+          <!-- AÇÕES DO RESUMO -->
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-secundario" id="botao-atualizar-mapeamento">Realizar novo mapeamento</button>
+            <a href="perfil-consolidado.html" class="botao botao-principal">Visualizar perfil consolidado</a>
+          </div>
+        </section>
+
+        <!-- NAVEGAÇÃO ENTRE ETAPAS -->
+        <section class="cartao" aria-labelledby="titulo-navegacao">
+          <h2 class="titulo-secao" id="titulo-navegacao">Continuar</h2>
+          <div class="botoes-formulario">
+            <a href="competencias-tecnicas.html" class="botao botao-secundario">Voltar para competências técnicas</a>
+            <a href="perfil-consolidado.html" class="botao botao-principal">Consultar perfil consolidado</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODELO DE ALTERNATIVA DINÂMICA -->
+    <template id="modelo-alternativa-comportamental">
+      <div class="grupo-alternativa">
+        <input type="radio" name="resposta_situacao" required />
+        <label></label>
+      </div>
+    </template>
+
+    <!-- MODELO DE LINHA DA TABELA DE RESULTADOS COMPORTAMENTAIS -->
+    <template id="modelo-resultado-comportamental">
+      <tr>
+        <td data-campo="nome-competencia"></td>
+        <td data-campo="tendencia-identificada"></td>
+        <td data-campo="contexto-aplicacao"></td>
+        <td data-campo="orientacao-desenvolvimento"></td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE RECOMENDAÇÃO COMPORTAMENTAL -->
+    <template id="modelo-recomendacao-comportamental">
+      <li>
+        <strong data-campo="titulo-recomendacao"></strong>
+        <p data-campo="descricao-recomendacao"></p>
+      </li>
+    </template>
+
+    <!-- JANELA DE CONFIRMAÇÃO DO ENVIO DO MAPEAMENTO -->
+    <dialog class="janela-dialogo" id="dialogo-confirmacao-comportamental" aria-labelledby="titulo-dialogo-confirmacao">
+      <h2 class="titulo-secao" id="titulo-dialogo-confirmacao">Finalizar mapeamento comportamental</h2>
+      <p>Deseja concluir o envio das respostas registradas para o seu mapeamento comportamental?</p>
+      <p class="orientacao-campo">O histórico deste mapeamento será preservado junto à versão da metodologia utilizada.</p>
+
+      <!-- Formulário de confirmação da janela de diálogo -->
+      <form class="formulario" id="formulario-confirmacao-comportamental" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="cancelar">Revisar respostas</button>
+          <button type="submit" class="botao botao-principal" value="confirmar">Confirmar envio</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>
+
+<!-- DICIONÁRIO DE ELEMENTOS E ATRIBUTOS HTML
+    DOCTYPE: informa ao navegador que o documento utiliza HTML5.
+    html: representa o elemento raiz do documento HTML.
+    lang: define o idioma principal do conteúdo da página.
+    head: armazena metadados, título e vínculos de recursos da página.
+    meta: define informações técnicas como codificação, responsividade e descrição.
+    title: define o título exibido na aba do navegador.
+    link: vincula a folha de estilos compartilhada ao documento.
+    body: contém os elementos visíveis da página.
+    header: estrutura o cabeçalho institucional e a identificação do usuário.
+    aside: representa o menu lateral complementar ao conteúdo principal.
+    nav: identifica uma área de navegação.
+    main: concentra o conteúdo principal da página.
+    section: organiza o conteúdo em blocos temáticos.
+    article: representa um cartão de indicador independente.
+    h1 a h3: definem a hierarquia de títulos da página.
+    p: representa um parágrafo de texto.
+    strong: destaca informações relevantes.
+    span: agrupa pequenos trechos textuais ou indicadores de estado.
+    ul e li: estruturam listas de navegação e recomendações.
+    progress: exibe graficamente o percentual de progresso do mapeamento.
+    form: agrupa os campos e botões enviados ao servidor.
+    fieldset e legend: agrupam e nomeiam o conjunto de alternativas de cada situação-problema.
+    input: permite a seleção de alternativas ou armazenamento de metadados ocultos.
+    label: associa um rótulo acessível ao controle de entrada correspondente.
+    button: aciona ações de navegação, salvamento ou envio.
+    table, thead, tbody, tr, th e td: estruturam a tabela de resultados comportamentais.
+    template: define modelos reutilizáveis para inserção dinâmica pelo JavaScript.
+    dialog: representa a janela modal nativa de confirmação.
+    footer: estrutura o rodapé da página.
+    script: vincula o arquivo JavaScript compartilhado.
+    aria-label e aria-labelledby: fornecem rótulos acessíveis aos leitores de tela.
+    aria-current: indica a página ativa no menu lateral.
+    aria-describedby: relaciona um controle à sua instrução complementar.
+    aria-live: anuncia atualizações dinâmicas de texto para tecnologias assistivas.
+    aria-disabled: informa que um item do menu está temporariamente indisponível.
+    hidden: mantém elementos ocultos até que uma regra de negócio determine sua exibição.
+    disabled: impede a interação com um botão enquanto uma condição não for atendida.
+    required: exige a seleção de uma alternativa antes do envio.
+    data-campo: identifica elementos internos de um template para preenchimento via JavaScript.
+-->

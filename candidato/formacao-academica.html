@@ -1,0 +1,1162 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Formação Acadêmica e Científica</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Registre suas formações acadêmicas, cursos relevantes, certificações profissionais e projetos de pesquisa." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-candidato.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-pessoais.html" class="item-menu">Dados pessoais</a>
+              </li>
+              <li>
+                <a href="perfil-profissional.html" class="item-menu">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu ativo" aria-current="page">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu">Experiências profissionais</a>
+              </li>
+              <li>
+                <a href="idiomas.html" class="item-menu">Idiomas</a>
+              </li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu">Competências técnicas</a>
+              </li>
+              <li>
+                <a href="competencias-comportamentais.html" class="item-menu">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="perfil-consolidado.html" class="item-menu">Perfil consolidado</a>
+              </li>
+              <li>
+                <span class="item-menu item-bloqueado" id="menu-oportunidades" aria-disabled="true">Oportunidades profissionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <div class="grupo-menu">
+            <a href="login-candidato.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Formação acadêmica e científica</h1>
+          <p>Registre sua trajetória de aprendizagem, qualificação profissional e produção científica.</p>
+        </section>
+
+        <!-- ORIENTAÇÕES GERAIS -->
+        <section class="cartao" aria-labelledby="titulo-orientacoes">
+          <h2 class="titulo-secao" id="titulo-orientacoes">Orientações de preenchimento</h2>
+          <p>Cadastre as informações que correspondem à sua trajetória. Você poderá adicionar múltiplas formações, cursos, certificações e projetos de pesquisa.</p>
+          <p>Não é necessário possuir formação superior, cursos complementares, certificações ou projetos de pesquisa para concluir esta etapa.</p>
+          <p class="orientacao-campo">Os campos identificados com * são obrigatórios somente quando você decidir adicionar um registro ao grupo correspondente.</p>
+        </section>
+
+        <!-- INDICADORES -->
+        <section class="secao-indicadores" aria-labelledby="titulo-indicadores">
+          <h2 class="titulo-secao" id="titulo-indicadores">Minha trajetória de aprendizagem</h2>
+
+          <div class="grade-indicadores">
+            <!-- TOTAL DE FORMAÇÕES -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Formações acadêmicas</h3>
+              <strong class="valor-indicador" id="total-formacoes">0</strong>
+              <p class="descricao-indicador">Formações registradas</p>
+            </article>
+
+            <!-- TOTAL DE CURSOS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Cursos relevantes</h3>
+              <strong class="valor-indicador" id="total-cursos">0</strong>
+              <p class="descricao-indicador">Cursos registrados</p>
+            </article>
+
+            <!-- TOTAL DE CERTIFICAÇÕES -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Certificações</h3>
+              <strong class="valor-indicador" id="total-certificacoes">0</strong>
+              <p class="descricao-indicador">Certificações registradas</p>
+            </article>
+
+            <!-- TOTAL DE PROJETOS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Projetos de pesquisa</h3>
+              <strong class="valor-indicador" id="total-projetos-pesquisa">0</strong>
+              <p class="descricao-indicador">Projetos registrados</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- NAVEGAÇÃO ENTRE OS GRUPOS -->
+        <!-- Os links permitem acessar cada grupo sem depender do JavaScript -->
+        <nav class="cartao" aria-label="Grupos de formação acadêmica e científica">
+          <div class="botoes-formulario">
+            <a href="#secao-formacoes" class="botao botao-secundario">Formações acadêmicas</a>
+            <a href="#secao-cursos" class="botao botao-secundario">Cursos relevantes</a>
+            <a href="#secao-certificacoes" class="botao botao-secundario">Certificações</a>
+            <a href="#secao-projetos-pesquisa" class="botao botao-secundario">Projetos de pesquisa</a>
+          </div>
+        </nav>
+
+        <!-- FORMAÇÕES ACADÊMICAS -->
+        <section class="cartao" id="secao-formacoes" aria-labelledby="titulo-formacoes">
+          <h2 class="titulo-secao" id="titulo-formacoes">Formações acadêmicas</h2>
+          <p>Registre suas formações concluídas, em andamento, trancadas ou interrompidas.</p>
+
+          <!-- IDENTIFICAÇÃO DA EXISTÊNCIA DE FORMAÇÕES -->
+          <div class="grupo-campo">
+            <label for="possui-formacao">Possui formação escolar ou acadêmica para registrar?</label>
+            <select id="possui-formacao" name="possui_formacao">
+              <option value="">Selecione uma opção</option>
+              <option value="sim">Sim</option>
+              <option value="nao">Não</option>
+              <option value="depois">Prefiro informar posteriormente</option>
+            </select>
+          </div>
+
+          <!-- FORMULÁRIO DE FORMAÇÃO ACADÊMICA -->
+          <!-- Será apresentado quando o candidato selecionar Sim -->
+          <form class="formulario" id="formulario-formacao-academica" method="post" action="formacao-academica.php" enctype="multipart/form-data" hidden>
+            <!-- IDENTIFICADOR UTILIZADO NA EDIÇÃO -->
+            <input type="hidden" id="id-formacao" name="id_formacao" />
+
+            <!-- IDENTIFICAÇÃO DA FORMAÇÃO -->
+            <fieldset class="grupo-formulario">
+              <legend>Adicionar formação acadêmica</legend>
+
+              <!-- NÍVEL DE FORMAÇÃO -->
+              <div class="grupo-campo">
+                <label for="escolaridade">Nível de formação *</label>
+                <select id="escolaridade" name="escolaridade" required>
+                  <option value="">Selecione o nível</option>
+                  <option value="fundamental">Ensino fundamental</option>
+                  <option value="medio">Ensino médio</option>
+                  <option value="tecnico">Ensino técnico</option>
+                  <option value="graduacao">Graduação</option>
+                  <option value="especializacao">Especialização</option>
+                  <option value="mestrado">Mestrado</option>
+                  <option value="doutorado">Doutorado</option>
+                  <option value="pos_doutorado">Pós-doutorado</option>
+                </select>
+              </div>
+
+              <!-- TIPO DE GRADUAÇÃO -->
+              <div class="grupo-campo" id="grupo-tipo-graduacao" hidden>
+                <label for="tipo-graduacao">Tipo de graduação *</label>
+                <select id="tipo-graduacao" name="tipo_graduacao" disabled>
+                  <option value="">Selecione o tipo</option>
+                  <option value="bacharelado">Bacharelado</option>
+                  <option value="licenciatura">Licenciatura</option>
+                  <option value="tecnologo">Tecnólogo</option>
+                </select>
+              </div>
+
+              <!-- TIPO DE ESPECIALIZAÇÃO -->
+              <div class="grupo-campo" id="grupo-tipo-especializacao" hidden>
+                <label for="tipo-especializacao">Tipo de especialização *</label>
+                <select id="tipo-especializacao" name="tipo_especializacao" disabled>
+                  <option value="">Selecione o tipo</option>
+                  <option value="especializacao">Especialização lato sensu</option>
+                  <option value="mba">MBA</option>
+                  <option value="residencia">Residência</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- TIPO DE MESTRADO OU DOUTORADO -->
+              <div class="grupo-campo" id="grupo-tipo-pos-graduacao" hidden>
+                <label for="tipo-pos-graduacao">Tipo de formação stricto sensu *</label>
+                <select id="tipo-pos-graduacao" name="tipo_pos_graduacao" disabled>
+                  <option value="">Selecione o tipo</option>
+                  <option value="academico">Acadêmico</option>
+                  <option value="profissional">Profissional</option>
+                </select>
+              </div>
+
+              <!-- NOME DO CURSO -->
+              <!-- Não será exigido para ensino fundamental ou médio -->
+              <div class="grupo-campo" id="grupo-nome-curso" hidden>
+                <label for="nome-curso">Nome do curso ou programa *</label>
+                <input type="text" id="nome-curso" name="nome_curso" maxlength="200" disabled />
+              </div>
+
+              <!-- INSTITUIÇÃO DE ENSINO -->
+              <div class="grupo-campo">
+                <label for="instituicao-ensino">Instituição de ensino *</label>
+                <input type="text" id="instituicao-ensino" name="instituicao_ensino" maxlength="200" required />
+              </div>
+
+              <!-- ÁREA DO CONHECIMENTO -->
+              <div class="grupo-campo">
+                <label for="area-formacao">Área do conhecimento</label>
+                <select id="area-formacao" name="area_formacao">
+                  <option value="">Selecione a área, se aplicável</option>
+                  <option value="ciencias_exatas_terra">Ciências Exatas e da Terra</option>
+                  <option value="ciencias_biologicas">Ciências Biológicas</option>
+                  <option value="engenharias">Engenharias</option>
+                  <option value="ciencias_saude">Ciências da Saúde</option>
+                  <option value="ciencias_agrarias">Ciências Agrárias</option>
+                  <option value="ciencias_sociais_aplicadas">Ciências Sociais Aplicadas</option>
+                  <option value="ciencias_humanas">Ciências Humanas</option>
+                  <option value="linguistica_letras_artes">Linguística, Letras e Artes</option>
+                  <option value="multidisciplinar">Multidisciplinar</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- PAÍS DA INSTITUIÇÃO -->
+              <div class="grupo-campo">
+                <label for="pais">País da instituição</label>
+                <input type="text" id="pais" name="pais" value="Brasil" maxlength="100" />
+              </div>
+
+              <!-- MODALIDADE DE ENSINO -->
+              <div class="grupo-campo">
+                <label for="modalidade-ensino">Modalidade de ensino</label>
+                <select id="modalidade-ensino" name="modalidade_ensino">
+                  <option value="">Selecione a modalidade</option>
+                  <option value="presencial">Presencial</option>
+                  <option value="semipresencial">Semipresencial</option>
+                  <option value="ead">Educação a distância</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- SITUAÇÃO E PERÍODO DA FORMAÇÃO -->
+            <fieldset class="grupo-formulario">
+              <legend>Situação e período</legend>
+
+              <!-- SITUAÇÃO DA FORMAÇÃO -->
+              <div class="grupo-campo">
+                <label for="situacao-formacao">Situação da formação *</label>
+                <select id="situacao-formacao" name="situacao_formacao" required>
+                  <option value="">Selecione a situação</option>
+                  <option value="cursando">Cursando</option>
+                  <option value="concluido">Concluído</option>
+                  <option value="trancado">Trancado</option>
+                  <option value="interrompido">Interrompido</option>
+                </select>
+              </div>
+
+              <!-- PERÍODO DA FORMAÇÃO -->
+              <div class="linha-formulario">
+                <!-- ANO DE INÍCIO -->
+                <div class="grupo-campo">
+                  <label for="ano-inicio-formacao">Ano de início</label>
+                  <input type="number" id="ano-inicio-formacao" name="ano_inicio" min="1900" step="1" />
+                </div>
+
+                <!-- ANO DE CONCLUSÃO -->
+                <div class="grupo-campo" id="grupo-ano-conclusao-formacao" hidden>
+                  <label for="ano-conclusao-formacao">Ano de conclusão *</label>
+                  <input type="number" id="ano-conclusao-formacao" name="ano_conclusao" min="1900" step="1" disabled />
+                </div>
+
+                <!-- PREVISÃO DE CONCLUSÃO -->
+                <div class="grupo-campo" id="grupo-previsao-conclusao-formacao" hidden>
+                  <label for="previsao-conclusao-formacao">Previsão de conclusão</label>
+                  <input type="number" id="previsao-conclusao-formacao" name="previsao_conclusao" min="1900" step="1" disabled />
+                </div>
+
+                <!-- ANO DE INTERRUPÇÃO -->
+                <div class="grupo-campo" id="grupo-ano-interrupcao-formacao" hidden>
+                  <label for="ano-interrupcao-formacao">Ano de interrupção</label>
+                  <input type="number" id="ano-interrupcao-formacao" name="ano_interrupcao" min="1900" step="1" disabled />
+                </div>
+              </div>
+
+              <!-- CARGA HORÁRIA -->
+              <div class="grupo-campo">
+                <label for="carga-horaria-formacao">Carga horária total</label>
+                <input type="number" id="carga-horaria-formacao" name="carga_horaria" min="1" step="1" />
+              </div>
+            </fieldset>
+
+            <!-- PRODUÇÃO ACADÊMICA -->
+            <!-- Será apresentada quando o nível de formação for compatível -->
+            <fieldset class="grupo-formulario" id="grupo-producao-academica" hidden disabled>
+              <legend>Produção acadêmica</legend>
+
+              <!-- TÍTULO DO TRABALHO -->
+              <div class="grupo-campo">
+                <label for="titulo-trabalho">Título do trabalho acadêmico</label>
+                <input type="text" id="titulo-trabalho" name="titulo_trabalho" maxlength="500" placeholder="TCC, dissertação, tese ou trabalho de pesquisa" />
+              </div>
+
+              <!-- LINHA DE PESQUISA -->
+              <div class="grupo-campo">
+                <label for="linha-pesquisa-formacao">Linha de pesquisa</label>
+                <input type="text" id="linha-pesquisa-formacao" name="linha_pesquisa" maxlength="200" />
+              </div>
+
+              <!-- PALAVRAS-CHAVE -->
+              <div class="grupo-campo">
+                <label for="palavras-chave-formacao">Palavras-chave</label>
+                <input type="text" id="palavras-chave-formacao" name="palavras_chave" maxlength="500" />
+                <small class="orientacao-campo">Separe as palavras-chave por vírgulas.</small>
+              </div>
+
+              <!-- RESUMO DA PESQUISA -->
+              <div class="grupo-campo">
+                <label for="resumo-pesquisa">Resumo da pesquisa</label>
+                <textarea id="resumo-pesquisa" name="resumo_pesquisa" rows="5" maxlength="3000"></textarea>
+              </div>
+
+              <!-- LINK DO TRABALHO -->
+              <div class="grupo-campo">
+                <label for="link-trabalho">Link do trabalho acadêmico</label>
+                <input type="url" id="link-trabalho" name="link_trabalho" maxlength="2048" placeholder="https://..." />
+              </div>
+            </fieldset>
+
+            <!-- INFORMAÇÕES COMPLEMENTARES -->
+            <fieldset class="grupo-formulario">
+              <legend>Informações complementares</legend>
+
+              <!-- COMPROVANTE -->
+              <div class="grupo-campo">
+                <label for="comprovante-formacao">Diploma, certificado ou declaração</label>
+                <input type="file" id="comprovante-formacao" name="comprovante_formacao" accept=".pdf,.jpg,.jpeg,.png" />
+                <small class="orientacao-campo">Opcional. Arquivos PDF, JPG ou PNG de até 5 MB.</small>
+              </div>
+
+              <!-- OBSERVAÇÕES -->
+              <div class="grupo-campo">
+                <label for="observacoes-formacao">Observações</label>
+                <textarea id="observacoes-formacao" name="observacoes" rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- MENSAGENS DO FORMULÁRIO -->
+            <div class="mensagem-formulario" id="mensagem-formacao-academica" aria-live="polite"></div>
+
+            <!-- BOTÕES DO FORMULÁRIO -->
+            <div class="botoes-formulario">
+              <button type="reset" class="botao botao-secundario" id="botao-limpar-formacao">Limpar campos</button>
+              <button type="submit" class="botao botao-principal" id="botao-adicionar-formacao" disabled>Adicionar formação</button>
+            </div>
+          </form>
+
+          <!-- LISTAGEM DAS FORMAÇÕES -->
+          <h3>Formações cadastradas</h3>
+
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-formacoes" aria-label="Formações acadêmicas cadastradas">
+              <thead>
+                <tr>
+                  <th scope="col">Nível</th>
+                  <th scope="col">Curso</th>
+                  <th scope="col">Instituição</th>
+                  <th scope="col">Período</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="lista-formacoes">
+                <tr>
+                  <td colspan="6">Nenhuma formação cadastrada.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mensagem-formulario" id="mensagem-lista-formacoes" aria-live="polite"></div>
+        </section>
+
+        <!-- CURSOS RELEVANTES -->
+        <section class="cartao" id="secao-cursos" aria-labelledby="titulo-cursos">
+          <h2 class="titulo-secao" id="titulo-cursos">Cursos relevantes</h2>
+          <p>Registre cursos, capacitações, treinamentos e outras experiências de aprendizagem relevantes para sua atuação profissional.</p>
+
+          <!-- IDENTIFICAÇÃO DA EXISTÊNCIA DE CURSOS -->
+          <div class="grupo-campo">
+            <label for="possui-cursos">Possui cursos relevantes para registrar?</label>
+            <select id="possui-cursos" name="possui_cursos">
+              <option value="">Selecione uma opção</option>
+              <option value="sim">Sim</option>
+              <option value="nao">Não</option>
+              <option value="depois">Prefiro informar posteriormente</option>
+            </select>
+          </div>
+
+          <!-- FORMULÁRIO DE CURSOS -->
+          <form class="formulario" id="formulario-curso" method="post" action="cursos-relevantes.php" enctype="multipart/form-data" hidden>
+            <!-- IDENTIFICADOR UTILIZADO NA EDIÇÃO -->
+            <input type="hidden" id="id-curso" name="id_curso" />
+
+            <!-- IDENTIFICAÇÃO DO CURSO -->
+            <fieldset class="grupo-formulario">
+              <legend>Adicionar curso relevante</legend>
+
+              <!-- NOME DO CURSO -->
+              <div class="grupo-campo">
+                <label for="nome-curso-relevante">Nome do curso *</label>
+                <input type="text" id="nome-curso-relevante" name="nome_curso" maxlength="200" required />
+              </div>
+
+              <!-- TIPO DE CURSO -->
+              <div class="grupo-campo">
+                <label for="tipo-curso">Tipo de curso</label>
+                <select id="tipo-curso" name="tipo_curso">
+                  <option value="">Selecione o tipo</option>
+                  <option value="curso_livre">Curso livre</option>
+                  <option value="extensao">Extensão</option>
+                  <option value="capacitacao">Capacitação</option>
+                  <option value="aperfeicoamento">Aperfeiçoamento</option>
+                  <option value="treinamento">Treinamento profissional</option>
+                  <option value="qualificacao">Qualificação profissional</option>
+                  <option value="aprendizagem_autonoma">Aprendizagem autônoma</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- INSTITUIÇÃO RESPONSÁVEL -->
+              <!-- Não será exigida para aprendizagem autônoma -->
+              <div class="grupo-campo" id="grupo-instituicao-curso">
+                <label for="instituicao-curso">Instituição responsável *</label>
+                <input type="text" id="instituicao-curso" name="instituicao_ensino" maxlength="200" required />
+              </div>
+
+              <!-- ÁREA DO CONHECIMENTO -->
+              <div class="grupo-campo">
+                <label for="area-curso">Área do conhecimento</label>
+                <select id="area-curso" name="area_formacao">
+                  <option value="">Selecione a área</option>
+                  <option value="ciencias_exatas_terra">Ciências Exatas e da Terra</option>
+                  <option value="ciencias_biologicas">Ciências Biológicas</option>
+                  <option value="engenharias">Engenharias</option>
+                  <option value="ciencias_saude">Ciências da Saúde</option>
+                  <option value="ciencias_agrarias">Ciências Agrárias</option>
+                  <option value="ciencias_sociais_aplicadas">Ciências Sociais Aplicadas</option>
+                  <option value="ciencias_humanas">Ciências Humanas</option>
+                  <option value="linguistica_letras_artes">Linguística, Letras e Artes</option>
+                  <option value="multidisciplinar">Multidisciplinar</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- MODALIDADE DE ENSINO -->
+              <div class="grupo-campo">
+                <label for="modalidade-curso">Modalidade de ensino</label>
+                <select id="modalidade-curso" name="modalidade_ensino">
+                  <option value="">Selecione a modalidade</option>
+                  <option value="presencial">Presencial</option>
+                  <option value="semipresencial">Semipresencial</option>
+                  <option value="ead">Educação a distância</option>
+                </select>
+              </div>
+
+              <!-- CARGA HORÁRIA -->
+              <div class="grupo-campo">
+                <label for="carga-horaria-curso">Carga horária total</label>
+                <input type="number" id="carga-horaria-curso" name="carga_horaria" min="1" step="1" />
+              </div>
+            </fieldset>
+
+            <!-- SITUAÇÃO E PERÍODO DO CURSO -->
+            <fieldset class="grupo-formulario">
+              <legend>Situação e período</legend>
+
+              <!-- SITUAÇÃO DO CURSO -->
+              <div class="grupo-campo">
+                <label for="situacao-curso">Situação do curso *</label>
+                <select id="situacao-curso" name="situacao_formacao" required>
+                  <option value="">Selecione a situação</option>
+                  <option value="cursando">Cursando</option>
+                  <option value="concluido">Concluído</option>
+                  <option value="trancado">Trancado</option>
+                  <option value="interrompido">Interrompido</option>
+                </select>
+              </div>
+
+              <!-- PERÍODO DO CURSO -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="ano-inicio-curso">Ano de início</label>
+                  <input type="number" id="ano-inicio-curso" name="ano_inicio" min="1900" step="1" />
+                </div>
+
+                <div class="grupo-campo" id="grupo-ano-conclusao-curso" hidden>
+                  <label for="ano-conclusao-curso">Ano de conclusão</label>
+                  <input type="number" id="ano-conclusao-curso" name="ano_conclusao" min="1900" step="1" disabled />
+                </div>
+
+                <div class="grupo-campo" id="grupo-previsao-conclusao-curso" hidden>
+                  <label for="previsao-conclusao-curso">Previsão de conclusão</label>
+                  <input type="number" id="previsao-conclusao-curso" name="previsao_conclusao" min="1900" step="1" disabled />
+                </div>
+
+                <div class="grupo-campo" id="grupo-ano-interrupcao-curso" hidden>
+                  <label for="ano-interrupcao-curso">Ano de interrupção</label>
+                  <input type="number" id="ano-interrupcao-curso" name="ano_interrupcao" min="1900" step="1" disabled />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- INFORMAÇÕES COMPLEMENTARES -->
+            <fieldset class="grupo-formulario">
+              <legend>Conhecimentos e comprovação</legend>
+
+              <!-- CONHECIMENTOS ADQUIRIDOS -->
+              <div class="grupo-campo">
+                <label for="conhecimentos-curso">Conhecimentos adquiridos</label>
+                <textarea id="conhecimentos-curso" name="conhecimentos_adquiridos" rows="5" maxlength="3000"></textarea>
+              </div>
+
+              <!-- LINK DO CURSO -->
+              <div class="grupo-campo">
+                <label for="link-curso">Link do curso</label>
+                <input type="url" id="link-curso" name="link_curso" maxlength="2048" placeholder="https://..." />
+              </div>
+
+              <!-- CERTIFICADO DO CURSO -->
+              <div class="grupo-campo">
+                <label for="comprovante-curso">Certificado ou comprovante</label>
+                <input type="file" id="comprovante-curso" name="comprovante_curso" accept=".pdf,.jpg,.jpeg,.png" />
+                <small class="orientacao-campo">Opcional. Arquivos PDF, JPG ou PNG de até 5 MB.</small>
+              </div>
+
+              <!-- OBSERVAÇÕES -->
+              <div class="grupo-campo">
+                <label for="observacoes-curso">Observações</label>
+                <textarea id="observacoes-curso" name="observacoes" rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- MENSAGENS DO FORMULÁRIO -->
+            <div class="mensagem-formulario" id="mensagem-curso" aria-live="polite"></div>
+
+            <!-- BOTÕES DO FORMULÁRIO -->
+            <div class="botoes-formulario">
+              <button type="reset" class="botao botao-secundario" id="botao-limpar-curso">Limpar campos</button>
+              <button type="submit" class="botao botao-principal" id="botao-adicionar-curso" disabled>Adicionar curso</button>
+            </div>
+          </form>
+
+          <!-- LISTAGEM DOS CURSOS -->
+          <h3>Cursos cadastrados</h3>
+
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-cursos" aria-label="Cursos relevantes cadastrados">
+              <thead>
+                <tr>
+                  <th scope="col">Curso</th>
+                  <th scope="col">Instituição</th>
+                  <th scope="col">Carga horária</th>
+                  <th scope="col">Período</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="lista-cursos">
+                <tr>
+                  <td colspan="6">Nenhum curso cadastrado.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mensagem-formulario" id="mensagem-lista-cursos" aria-live="polite"></div>
+        </section>
+
+        <!-- CERTIFICAÇÕES PROFISSIONAIS -->
+        <section class="cartao" id="secao-certificacoes" aria-labelledby="titulo-certificacoes">
+          <h2 class="titulo-secao" id="titulo-certificacoes">Certificações profissionais</h2>
+          <p>Registre certificações que reconheçam formalmente seus conhecimentos ou qualificações profissionais.</p>
+
+          <!-- IDENTIFICAÇÃO DA EXISTÊNCIA DE CERTIFICAÇÕES -->
+          <div class="grupo-campo">
+            <label for="possui-certificacoes">Possui certificações profissionais para registrar?</label>
+            <select id="possui-certificacoes" name="possui_certificacoes">
+              <option value="">Selecione uma opção</option>
+              <option value="sim">Sim</option>
+              <option value="nao">Não</option>
+              <option value="depois">Prefiro informar posteriormente</option>
+            </select>
+          </div>
+
+          <!-- FORMULÁRIO DE CERTIFICAÇÕES -->
+          <form class="formulario" id="formulario-certificacao" method="post" action="certificacoes.php" enctype="multipart/form-data" hidden>
+            <!-- IDENTIFICADOR UTILIZADO NA EDIÇÃO -->
+            <input type="hidden" id="id-certificacao" name="id_certificacao" />
+
+            <!-- IDENTIFICAÇÃO DA CERTIFICAÇÃO -->
+            <fieldset class="grupo-formulario">
+              <legend>Adicionar certificação profissional</legend>
+
+              <!-- NOME DA CERTIFICAÇÃO -->
+              <div class="grupo-campo">
+                <label for="nome-certificacao">Nome da certificação *</label>
+                <input type="text" id="nome-certificacao" name="nome_certificacao" maxlength="200" required />
+              </div>
+
+              <!-- INSTITUIÇÃO CERTIFICADORA -->
+              <div class="grupo-campo">
+                <label for="instituicao-certificadora">Instituição certificadora *</label>
+                <input type="text" id="instituicao-certificadora" name="instituicao_certificadora" maxlength="200" required />
+              </div>
+
+              <!-- ÁREA DO CONHECIMENTO -->
+              <div class="grupo-campo">
+                <label for="area-certificacao">Área do conhecimento</label>
+                <select id="area-certificacao" name="area_formacao">
+                  <option value="">Selecione a área</option>
+                  <option value="ciencias_exatas_terra">Ciências Exatas e da Terra</option>
+                  <option value="ciencias_biologicas">Ciências Biológicas</option>
+                  <option value="engenharias">Engenharias</option>
+                  <option value="ciencias_saude">Ciências da Saúde</option>
+                  <option value="ciencias_agrarias">Ciências Agrárias</option>
+                  <option value="ciencias_sociais_aplicadas">Ciências Sociais Aplicadas</option>
+                  <option value="ciencias_humanas">Ciências Humanas</option>
+                  <option value="linguistica_letras_artes">Linguística, Letras e Artes</option>
+                  <option value="multidisciplinar">Multidisciplinar</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- EMISSÃO E VALIDADE -->
+            <fieldset class="grupo-formulario">
+              <legend>Emissão e validade</legend>
+
+              <!-- DATA DE EMISSÃO -->
+              <div class="grupo-campo">
+                <label for="data-emissao-certificacao">Data de emissão</label>
+                <input type="date" id="data-emissao-certificacao" name="data_emissao" />
+              </div>
+
+              <!-- IDENTIFICAÇÃO DA VALIDADE -->
+              <div class="grupo-campo">
+                <label for="possui-validade">A certificação possui prazo de validade?</label>
+                <select id="possui-validade" name="possui_validade">
+                  <option value="">Selecione uma opção</option>
+                  <option value="sim">Sim, com data conhecida</option>
+                  <option value="nao">Não possui prazo de validade</option>
+                  <option value="desconhecido">Não sei informar</option>
+                </select>
+              </div>
+
+              <!-- DATA DE VALIDADE -->
+              <div class="grupo-campo" id="grupo-data-validade" hidden>
+                <label for="data-validade-certificacao">Data de validade *</label>
+                <input type="date" id="data-validade-certificacao" name="data_validade" disabled />
+              </div>
+
+              <!-- CÓDIGO DA CREDENCIAL -->
+              <div class="grupo-campo">
+                <label for="codigo-credencial">Código da credencial</label>
+                <input type="text" id="codigo-credencial" name="codigo_credencial" maxlength="150" />
+              </div>
+
+              <!-- LINK DE VERIFICAÇÃO -->
+              <div class="grupo-campo">
+                <label for="link-credencial">Link de verificação da credencial</label>
+                <input type="url" id="link-credencial" name="link_credencial" maxlength="2048" placeholder="https://..." />
+              </div>
+            </fieldset>
+
+            <!-- INFORMAÇÕES COMPLEMENTARES -->
+            <fieldset class="grupo-formulario">
+              <legend>Conhecimentos e comprovação</legend>
+
+              <!-- CONHECIMENTOS CERTIFICADOS -->
+              <div class="grupo-campo">
+                <label for="conhecimentos-certificacao">Conhecimentos certificados</label>
+                <textarea id="conhecimentos-certificacao" name="conhecimentos_certificados" rows="5" maxlength="3000"></textarea>
+              </div>
+
+              <!-- DOCUMENTO COMPROBATÓRIO -->
+              <div class="grupo-campo">
+                <label for="comprovante-certificacao">Documento comprobatório</label>
+                <input type="file" id="comprovante-certificacao" name="comprovante_certificacao" accept=".pdf,.jpg,.jpeg,.png" />
+                <small class="orientacao-campo">Opcional. Arquivos PDF, JPG ou PNG de até 5 MB.</small>
+              </div>
+
+              <!-- OBSERVAÇÕES -->
+              <div class="grupo-campo">
+                <label for="observacoes-certificacao">Observações</label>
+                <textarea id="observacoes-certificacao" name="observacoes" rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- MENSAGENS DO FORMULÁRIO -->
+            <div class="mensagem-formulario" id="mensagem-certificacao" aria-live="polite"></div>
+
+            <!-- BOTÕES DO FORMULÁRIO -->
+            <div class="botoes-formulario">
+              <button type="reset" class="botao botao-secundario" id="botao-limpar-certificacao">Limpar campos</button>
+              <button type="submit" class="botao botao-principal" id="botao-adicionar-certificacao" disabled>Adicionar certificação</button>
+            </div>
+          </form>
+
+          <!-- LISTAGEM DAS CERTIFICAÇÕES -->
+          <h3>Certificações cadastradas</h3>
+
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-certificacoes" aria-label="Certificações profissionais cadastradas">
+              <thead>
+                <tr>
+                  <th scope="col">Certificação</th>
+                  <th scope="col">Instituição</th>
+                  <th scope="col">Emissão</th>
+                  <th scope="col">Validade</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="lista-certificacoes">
+                <tr>
+                  <td colspan="6">Nenhuma certificação cadastrada.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mensagem-formulario" id="mensagem-lista-certificacoes" aria-live="polite"></div>
+        </section>
+
+        <!-- PROJETOS DE PESQUISA -->
+        <section class="cartao" id="secao-projetos-pesquisa" aria-labelledby="titulo-projetos-pesquisa">
+          <h2 class="titulo-secao" id="titulo-projetos-pesquisa">Projetos de pesquisa</h2>
+          <p>Registre projetos científicos, acadêmicos, tecnológicos ou de inovação dos quais tenha participado.</p>
+
+          <!-- IDENTIFICAÇÃO DA EXISTÊNCIA DE PROJETOS -->
+          <div class="grupo-campo">
+            <label for="possui-projetos-pesquisa">Possui projetos de pesquisa para registrar?</label>
+            <select id="possui-projetos-pesquisa" name="possui_projetos_pesquisa">
+              <option value="">Selecione uma opção</option>
+              <option value="sim">Sim</option>
+              <option value="nao">Não</option>
+              <option value="depois">Prefiro informar posteriormente</option>
+            </select>
+          </div>
+
+          <!-- FORMULÁRIO DE PROJETOS DE PESQUISA -->
+          <form class="formulario" id="formulario-projeto-pesquisa" method="post" action="projetos-pesquisa.php" enctype="multipart/form-data" hidden>
+            <!-- IDENTIFICADOR UTILIZADO NA EDIÇÃO -->
+            <input type="hidden" id="id-projeto-pesquisa" name="id_projeto_pesquisa" />
+
+            <!-- IDENTIFICAÇÃO DO PROJETO -->
+            <fieldset class="grupo-formulario">
+              <legend>Adicionar projeto de pesquisa</legend>
+
+              <!-- TÍTULO DO PROJETO -->
+              <div class="grupo-campo">
+                <label for="titulo-projeto">Título do projeto *</label>
+                <input type="text" id="titulo-projeto" name="titulo_projeto" maxlength="500" required />
+              </div>
+
+              <!-- TIPO DE PESQUISA -->
+              <div class="grupo-campo">
+                <label for="tipo-pesquisa">Tipo de pesquisa</label>
+                <select id="tipo-pesquisa" name="tipo_pesquisa">
+                  <option value="">Selecione o tipo</option>
+                  <option value="iniciacao_cientifica">Iniciação científica</option>
+                  <option value="iniciacao_tecnologica">Iniciação tecnológica</option>
+                  <option value="pesquisa_academica">Pesquisa acadêmica</option>
+                  <option value="pesquisa_aplicada">Pesquisa aplicada</option>
+                  <option value="pesquisa_independente">Pesquisa independente</option>
+                  <option value="pesquisa_desenvolvimento">Pesquisa e desenvolvimento</option>
+                  <option value="projeto_inovacao">Projeto de inovação</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- INSTITUIÇÃO VINCULADA -->
+              <div class="grupo-campo">
+                <label for="instituicao-projeto">Instituição vinculada</label>
+                <input type="text" id="instituicao-projeto" name="instituicao_vinculada" maxlength="200" />
+              </div>
+
+              <!-- ÁREA DO CONHECIMENTO -->
+              <div class="grupo-campo">
+                <label for="area-projeto">Área do conhecimento</label>
+                <select id="area-projeto" name="area_formacao">
+                  <option value="">Selecione a área</option>
+                  <option value="ciencias_exatas_terra">Ciências Exatas e da Terra</option>
+                  <option value="ciencias_biologicas">Ciências Biológicas</option>
+                  <option value="engenharias">Engenharias</option>
+                  <option value="ciencias_saude">Ciências da Saúde</option>
+                  <option value="ciencias_agrarias">Ciências Agrárias</option>
+                  <option value="ciencias_sociais_aplicadas">Ciências Sociais Aplicadas</option>
+                  <option value="ciencias_humanas">Ciências Humanas</option>
+                  <option value="linguistica_letras_artes">Linguística, Letras e Artes</option>
+                  <option value="multidisciplinar">Multidisciplinar</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- LINHA DE PESQUISA -->
+              <div class="grupo-campo">
+                <label for="linha-pesquisa-projeto">Linha de pesquisa</label>
+                <input type="text" id="linha-pesquisa-projeto" name="linha_pesquisa" maxlength="200" />
+              </div>
+
+              <!-- PAPEL DESEMPENHADO -->
+              <div class="grupo-campo">
+                <label for="papel-projeto">Papel desempenhado no projeto *</label>
+                <select id="papel-projeto" name="papel_projeto" required>
+                  <option value="">Selecione seu papel</option>
+                  <option value="coordenador">Coordenador</option>
+                  <option value="pesquisador">Pesquisador</option>
+                  <option value="pesquisador_independente">Pesquisador independente</option>
+                  <option value="orientador">Orientador</option>
+                  <option value="bolsista">Bolsista</option>
+                  <option value="estudante">Estudante</option>
+                  <option value="colaborador">Colaborador</option>
+                  <option value="voluntario">Voluntário</option>
+                  <option value="apoio_tecnico">Apoio técnico</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- COORDENADOR OU ORIENTADOR -->
+              <div class="grupo-campo">
+                <label for="orientador-projeto">Coordenador ou orientador</label>
+                <input type="text" id="orientador-projeto" name="orientador_projeto" maxlength="200" />
+              </div>
+
+              <!-- AGÊNCIA FINANCIADORA -->
+              <div class="grupo-campo">
+                <label for="agencia-financiadora">Agência financiadora</label>
+                <input type="text" id="agencia-financiadora" name="agencia_financiadora" maxlength="200" />
+              </div>
+            </fieldset>
+
+            <!-- SITUAÇÃO E PERÍODO DO PROJETO -->
+            <fieldset class="grupo-formulario">
+              <legend>Situação e período</legend>
+
+              <!-- SITUAÇÃO DO PROJETO -->
+              <div class="grupo-campo">
+                <label for="situacao-projeto">Situação do projeto *</label>
+                <select id="situacao-projeto" name="situacao_projeto" required>
+                  <option value="">Selecione a situação</option>
+                  <option value="em_andamento">Em andamento</option>
+                  <option value="concluido">Concluído</option>
+                  <option value="suspenso">Suspenso</option>
+                  <option value="interrompido">Interrompido</option>
+                </select>
+              </div>
+
+              <!-- PERÍODO DO PROJETO -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="ano-inicio-projeto">Ano de início</label>
+                  <input type="number" id="ano-inicio-projeto" name="ano_inicio" min="1900" step="1" />
+                </div>
+
+                <div class="grupo-campo" id="grupo-ano-conclusao-projeto" hidden>
+                  <label for="ano-conclusao-projeto">Ano de conclusão</label>
+                  <input type="number" id="ano-conclusao-projeto" name="ano_conclusao" min="1900" step="1" disabled />
+                </div>
+
+                <div class="grupo-campo" id="grupo-previsao-conclusao-projeto" hidden>
+                  <label for="previsao-conclusao-projeto">Previsão de conclusão</label>
+                  <input type="number" id="previsao-conclusao-projeto" name="previsao_conclusao" min="1900" step="1" disabled />
+                </div>
+
+                <div class="grupo-campo" id="grupo-ano-interrupcao-projeto" hidden>
+                  <label for="ano-interrupcao-projeto">Ano de suspensão ou interrupção</label>
+                  <input type="number" id="ano-interrupcao-projeto" name="ano_interrupcao" min="1900" step="1" disabled />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- DESENVOLVIMENTO DA PESQUISA -->
+            <fieldset class="grupo-formulario">
+              <legend>Desenvolvimento da pesquisa</legend>
+
+              <!-- OBJETIVO DA PESQUISA -->
+              <div class="grupo-campo">
+                <label for="objetivo-pesquisa">Objetivo da pesquisa *</label>
+                <textarea id="objetivo-pesquisa" name="objetivo_pesquisa" rows="5" maxlength="3000" required></textarea>
+              </div>
+
+              <!-- METODOLOGIA -->
+              <div class="grupo-campo">
+                <label for="metodologia-pesquisa">Metodologia utilizada</label>
+                <textarea id="metodologia-pesquisa" name="metodologia_pesquisa" rows="5" maxlength="3000"></textarea>
+              </div>
+
+              <!-- RESULTADOS ALCANÇADOS -->
+              <div class="grupo-campo">
+                <label for="resultados-pesquisa">Resultados alcançados</label>
+                <textarea id="resultados-pesquisa" name="resultados_pesquisa" rows="5" maxlength="3000"></textarea>
+              </div>
+
+              <!-- CONHECIMENTOS DESENVOLVIDOS -->
+              <div class="grupo-campo">
+                <label for="conhecimentos-projeto">Conhecimentos desenvolvidos</label>
+                <textarea id="conhecimentos-projeto" name="conhecimentos_desenvolvidos" rows="5" maxlength="3000"></textarea>
+              </div>
+
+              <!-- PALAVRAS-CHAVE -->
+              <div class="grupo-campo">
+                <label for="palavras-chave-projeto">Palavras-chave</label>
+                <input type="text" id="palavras-chave-projeto" name="palavras_chave" maxlength="500" />
+                <small class="orientacao-campo">Separe as palavras-chave por vírgulas.</small>
+              </div>
+            </fieldset>
+
+            <!-- INFORMAÇÕES COMPLEMENTARES -->
+            <fieldset class="grupo-formulario">
+              <legend>Informações complementares</legend>
+
+              <!-- LINK DO PROJETO -->
+              <div class="grupo-campo">
+                <label for="link-projeto">Link do projeto</label>
+                <input type="url" id="link-projeto" name="link_projeto" maxlength="2048" placeholder="https://..." />
+              </div>
+
+              <!-- DOCUMENTO COMPROBATÓRIO -->
+              <div class="grupo-campo">
+                <label for="comprovante-projeto">Documento comprobatório</label>
+                <input type="file" id="comprovante-projeto" name="comprovante_projeto" accept=".pdf,.jpg,.jpeg,.png" />
+                <small class="orientacao-campo">Opcional. Arquivos PDF, JPG ou PNG de até 5 MB.</small>
+              </div>
+
+              <!-- OBSERVAÇÕES -->
+              <div class="grupo-campo">
+                <label for="observacoes-projeto">Observações</label>
+                <textarea id="observacoes-projeto" name="observacoes" rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- MENSAGENS DO FORMULÁRIO -->
+            <div class="mensagem-formulario" id="mensagem-projeto-pesquisa" aria-live="polite"></div>
+
+            <!-- BOTÕES DO FORMULÁRIO -->
+            <div class="botoes-formulario">
+              <button type="reset" class="botao botao-secundario" id="botao-limpar-projeto">Limpar campos</button>
+              <button type="submit" class="botao botao-principal" id="botao-adicionar-projeto" disabled>Adicionar projeto</button>
+            </div>
+          </form>
+
+          <!-- LISTAGEM DOS PROJETOS -->
+          <h3>Projetos de pesquisa cadastrados</h3>
+
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-projetos-pesquisa" aria-label="Projetos de pesquisa cadastrados">
+              <thead>
+                <tr>
+                  <th scope="col">Projeto</th>
+                  <th scope="col">Instituição</th>
+                  <th scope="col">Papel desempenhado</th>
+                  <th scope="col">Período</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="lista-projetos-pesquisa">
+                <tr>
+                  <td colspan="6">Nenhum projeto de pesquisa cadastrado.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mensagem-formulario" id="mensagem-lista-projetos" aria-live="polite"></div>
+        </section>
+
+        <!-- CONCLUSÃO DA ETAPA -->
+        <section class="cartao" aria-labelledby="titulo-conclusao-etapa">
+          <h2 class="titulo-secao" id="titulo-conclusao-etapa">Concluir etapa</h2>
+          <p>Confira as informações registradas. Você poderá complementar sua trajetória acadêmica e científica posteriormente.</p>
+
+          <!-- FORMULÁRIO INDEPENDENTE DE CONCLUSÃO -->
+          <!-- A conclusão não depende da quantidade de registros cadastrados -->
+          <form class="formulario" id="formulario-concluir-formacao" method="post" action="concluir-formacao.php">
+            <!-- RESPOSTAS SOBRE A EXISTÊNCIA DE REGISTROS -->
+            <!-- Os valores serão atualizados posteriormente pelo JavaScript -->
+            <input type="hidden" id="resposta-possui-formacao" name="possui_formacao" />
+            <input type="hidden" id="resposta-possui-cursos" name="possui_cursos" />
+            <input type="hidden" id="resposta-possui-certificacoes" name="possui_certificacoes" />
+            <input type="hidden" id="resposta-possui-projetos-pesquisa" name="possui_projetos_pesquisa" />
+
+            <!-- CONFIRMAÇÃO DAS INFORMAÇÕES -->
+            <div class="grupo-termos">
+              <input type="checkbox" id="confirmar-formacoes" name="confirmar_formacoes" value="1" required />
+              <label for="confirmar-formacoes">Confirmo que revisei as informações registradas nesta etapa.</label>
+            </div>
+
+            <!-- MENSAGENS DE CONCLUSÃO -->
+            <div class="mensagem-formulario" id="mensagem-concluir-formacao" aria-live="polite"></div>
+
+            <!-- BOTÕES DE NAVEGAÇÃO -->
+            <div class="botoes-formulario">
+              <a href="perfil-profissional.html" class="botao botao-secundario">Voltar</a>
+              <button type="submit" class="botao botao-principal" id="botao-concluir-formacao" disabled>Salvar e continuar</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODELO DE REGISTRO PARA AS FORMAÇÕES -->
+    <!-- Será utilizado pelo JavaScript para apresentar os registros cadastrados -->
+    <template id="modelo-registro-formacao">
+      <tr>
+        <td data-campo="escolaridade"></td>
+        <td data-campo="nome-curso"></td>
+        <td data-campo="instituicao-ensino"></td>
+        <td data-campo="periodo"></td>
+        <td>
+          <span class="status" data-campo="situacao"></span>
+        </td>
+        <td>
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-secundario" data-acao="editar">Editar</button>
+            <button type="button" class="botao botao-secundario" data-acao="excluir">Excluir</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE REGISTRO PARA OS CURSOS -->
+    <template id="modelo-registro-curso">
+      <tr>
+        <td data-campo="nome-curso"></td>
+        <td data-campo="instituicao-ensino"></td>
+        <td data-campo="carga-horaria"></td>
+        <td data-campo="periodo"></td>
+        <td>
+          <span class="status" data-campo="situacao"></span>
+        </td>
+        <td>
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-secundario" data-acao="editar">Editar</button>
+            <button type="button" class="botao botao-secundario" data-acao="excluir">Excluir</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE REGISTRO PARA AS CERTIFICAÇÕES -->
+    <template id="modelo-registro-certificacao">
+      <tr>
+        <td data-campo="nome-certificacao"></td>
+        <td data-campo="instituicao-certificadora"></td>
+        <td data-campo="data-emissao"></td>
+        <td data-campo="data-validade"></td>
+        <td>
+          <span class="status" data-campo="situacao"></span>
+        </td>
+        <td>
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-secundario" data-acao="editar">Editar</button>
+            <button type="button" class="botao botao-secundario" data-acao="excluir">Excluir</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE REGISTRO PARA OS PROJETOS -->
+    <template id="modelo-registro-projeto">
+      <tr>
+        <td data-campo="titulo-projeto"></td>
+        <td data-campo="instituicao-vinculada"></td>
+        <td data-campo="papel-projeto"></td>
+        <td data-campo="periodo"></td>
+        <td>
+          <span class="status" data-campo="situacao"></span>
+        </td>
+        <td>
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-secundario" data-acao="editar">Editar</button>
+            <button type="button" class="botao botao-secundario" data-acao="excluir">Excluir</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <!-- JANELA COMPARTILHADA DE CONFIRMAÇÃO DE EXCLUSÃO -->
+    <dialog class="janela-dialogo" id="dialogo-confirmacao" aria-labelledby="titulo-confirmacao">
+      <h2 class="titulo-secao" id="titulo-confirmacao">Confirmar exclusão</h2>
+      <p id="texto-confirmacao">Deseja realmente excluir este registro?</p>
+
+      <!-- FORMULÁRIO DE CONFIRMAÇÃO -->
+      <form class="formulario" id="formulario-confirmacao" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="cancelar">Cancelar</button>
+          <button type="submit" class="botao botao-principal" value="confirmar">Confirmar exclusão</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

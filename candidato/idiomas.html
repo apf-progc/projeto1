@@ -1,0 +1,1026 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Idiomas</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Mapeie seus conhecimentos linguísticos e demonstre suas habilidades de comunicação em diferentes idiomas." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-candidato.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-pessoais.html" class="item-menu">Dados pessoais</a>
+              </li>
+              <li>
+                <a href="perfil-profissional.html" class="item-menu">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu">Experiências profissionais</a>
+              </li>
+              <li>
+                <a href="idiomas.html" class="item-menu ativo" aria-current="page">Idiomas</a>
+              </li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu">Competências técnicas</a>
+              </li>
+              <li>
+                <a href="competencias-comportamentais.html" class="item-menu">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="perfil-consolidado.html" class="item-menu">Perfil consolidado</a>
+              </li>
+              <li>
+                <span class="item-menu item-bloqueado" id="menu-oportunidades" aria-disabled="true">Oportunidades profissionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <div class="grupo-menu">
+            <a href="login-candidato.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Idiomas</h1>
+          <p>Registre seus conhecimentos linguísticos e demonstre suas habilidades de comunicação em diferentes idiomas.</p>
+        </section>
+
+        <!-- ORIENTAÇÕES DE PREENCHIMENTO -->
+        <section class="cartao" aria-labelledby="titulo-orientacoes">
+          <h2 class="titulo-secao" id="titulo-orientacoes">Orientações de preenchimento</h2>
+          <p>Você poderá cadastrar seu idioma materno e outros idiomas que conhece ou está aprendendo.</p>
+          <p>Informe o nível de conhecimento correspondente a cada habilidade, considerando sua capacidade atual de utilização do idioma.</p>
+          <p>Ao declarar conhecimento em conversação ou expressão em Libras, será necessário realizar uma demonstração prática de proficiência por meio de um vídeo com duração mínima de 5 minutos.</p>
+          <p>Caso não possua conhecimento em outros idiomas, poderá concluir esta etapa normalmente.</p>
+          <p class="orientacao-campo">Os campos identificados com * são obrigatórios somente quando aplicáveis ao idioma cadastrado.</p>
+        </section>
+
+        <!-- INDICADORES DOS IDIOMAS -->
+        <section class="secao-indicadores" aria-labelledby="titulo-indicadores">
+          <h2 class="titulo-secao" id="titulo-indicadores">Meus conhecimentos linguísticos</h2>
+
+          <div class="grade-indicadores">
+            <!-- TOTAL DE IDIOMAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Idiomas cadastrados</h3>
+              <strong class="valor-indicador" id="total-idiomas">0</strong>
+              <p class="descricao-indicador">Total de idiomas registrados</p>
+            </article>
+
+            <!-- IDIOMAS UTILIZADOS PROFISSIONALMENTE -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Utilização profissional</h3>
+              <strong class="valor-indicador" id="total-idiomas-profissionais">0</strong>
+              <p class="descricao-indicador">Idiomas utilizados no trabalho</p>
+            </article>
+
+            <!-- CERTIFICAÇÕES DE PROFICIÊNCIA -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Certificações</h3>
+              <strong class="valor-indicador" id="total-certificacoes-idiomas">0</strong>
+              <p class="descricao-indicador">Idiomas com certificação informada</p>
+            </article>
+
+            <!-- INTERESSE EM DESENVOLVIMENTO -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Interesse em aprimoramento</h3>
+              <strong class="valor-indicador" id="total-idiomas-interesse">0</strong>
+              <p class="descricao-indicador">Idiomas que deseja desenvolver</p>
+            </article>
+
+            <!-- DEMONSTRAÇÕES PRÁTICAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Demonstrações práticas</h3>
+              <strong class="valor-indicador" id="total-videos-proficiencia">0</strong>
+              <p class="descricao-indicador">Vídeos encaminhados para avaliação</p>
+            </article>
+
+            <!-- CONHECIMENTOS VALIDADOS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Proficiências validadas</h3>
+              <strong class="valor-indicador" id="total-idiomas-validados">0</strong>
+              <p class="descricao-indicador">Idiomas com avaliação concluída e proficiência validada</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- CADASTRO DOS IDIOMAS -->
+        <section class="cartao" aria-labelledby="titulo-idiomas">
+          <h2 class="titulo-secao" id="titulo-idiomas">Cadastrar idiomas</h2>
+
+          <!-- IDENTIFICAÇÃO DA EXISTÊNCIA DE IDIOMAS -->
+          <div class="grupo-campo">
+            <label for="possui-idiomas">Deseja registrar seus conhecimentos em idiomas?</label>
+            <select id="possui-idiomas" name="possui_idiomas">
+              <option value="">Selecione uma opção</option>
+              <option value="sim">Sim</option>
+              <option value="nao">Não</option>
+              <option value="depois">Prefiro informar posteriormente</option>
+            </select>
+          </div>
+
+          <!-- FORMULÁRIO DE CADASTRO DOS IDIOMAS -->
+          <!-- Será apresentado quando o candidato selecionar Sim -->
+          <form class="formulario" id="formulario-idiomas" method="post" action="idiomas.php" enctype="multipart/form-data" hidden>
+            <!-- IDENTIFICADOR UTILIZADO NA EDIÇÃO -->
+            <input type="hidden" id="id-idioma" name="id_idioma" />
+
+            <!-- IDENTIFICAÇÃO DO IDIOMA -->
+            <fieldset class="grupo-formulario">
+              <legend>Identificação do idioma</legend>
+
+              <!-- IDIOMA -->
+              <div class="grupo-campo">
+                <label for="idioma">Idioma *</label>
+                <select id="idioma" name="idioma" required>
+                  <option value="">Selecione o idioma</option>
+                  <option value="portugues">Português</option>
+                  <option value="ingles">Inglês</option>
+                  <option value="espanhol">Espanhol</option>
+                  <option value="frances">Francês</option>
+                  <option value="alemao">Alemão</option>
+                  <option value="italiano">Italiano</option>
+                  <option value="mandarim">Mandarim</option>
+                  <option value="japones">Japonês</option>
+                  <option value="libras">Libras</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- OUTRO IDIOMA -->
+              <!-- Será apresentado quando o candidato selecionar Outros -->
+              <div class="grupo-campo" id="grupo-outro-idioma" hidden>
+                <label for="outro-idioma">Informe o idioma *</label>
+                <input type="text" id="outro-idioma" name="outro_idioma" maxlength="100" disabled />
+              </div>
+
+              <!-- IDIOMA MATERNO -->
+              <div class="grupo-termos">
+                <input type="checkbox" id="idioma-materno" name="idioma_materno" value="1" />
+                <label for="idioma-materno">Este é um dos meus idiomas maternos.</label>
+              </div>
+            </fieldset>
+
+            <!-- NÍVEIS DE CONHECIMENTO -->
+            <fieldset class="grupo-formulario" id="grupo-proficiencia">
+              <legend>Níveis de conhecimento</legend>
+
+              <!-- ORIENTAÇÕES SOBRE OS NÍVEIS -->
+              <p class="orientacao-campo">Selecione o nível que melhor representa sua capacidade atual em cada habilidade.</p>
+
+              <!-- LEITURA E ESCRITA -->
+              <div class="linha-formulario">
+                <!-- NÍVEL DE LEITURA -->
+                <div class="grupo-campo">
+                  <label for="nivel-leitura">Leitura *</label>
+                  <select id="nivel-leitura" name="nivel_leitura" required>
+                    <option value="">Selecione o nível</option>
+                    <option value="sem_conhecimento">Não possui conhecimento</option>
+                    <option value="basico">Básico</option>
+                    <option value="intermediario">Intermediário</option>
+                    <option value="avancado">Avançado</option>
+                    <option value="fluente">Fluente</option>
+                    <option value="nao_se_aplica">Não se aplica</option>
+                  </select>
+                  <small class="orientacao-campo">Compreensão de textos escritos.</small>
+                </div>
+
+                <!-- NÍVEL DE ESCRITA -->
+                <div class="grupo-campo">
+                  <label for="nivel-escrita">Escrita *</label>
+                  <select id="nivel-escrita" name="nivel_escrita" required>
+                    <option value="">Selecione o nível</option>
+                    <option value="sem_conhecimento">Não possui conhecimento</option>
+                    <option value="basico">Básico</option>
+                    <option value="intermediario">Intermediário</option>
+                    <option value="avancado">Avançado</option>
+                    <option value="fluente">Fluente</option>
+                    <option value="nao_se_aplica">Não se aplica</option>
+                  </select>
+                  <small class="orientacao-campo">Produção de textos escritos.</small>
+                </div>
+              </div>
+
+              <!-- COMPREENSÃO ORAL E CONVERSAÇÃO -->
+              <div class="linha-formulario">
+                <!-- NÍVEL DE COMPREENSÃO ORAL -->
+                <div class="grupo-campo">
+                  <label for="nivel-compreensao">Compreensão oral *</label>
+                  <select id="nivel-compreensao" name="nivel_compreensao" required>
+                    <option value="">Selecione o nível</option>
+                    <option value="sem_conhecimento">Não possui conhecimento</option>
+                    <option value="basico">Básico</option>
+                    <option value="intermediario">Intermediário</option>
+                    <option value="avancado">Avançado</option>
+                    <option value="fluente">Fluente</option>
+                    <option value="nao_se_aplica">Não se aplica</option>
+                  </select>
+                  <small class="orientacao-campo">Compreensão de diálogos e informações faladas.</small>
+                </div>
+
+                <!-- NÍVEL DE CONVERSAÇÃO -->
+                <div class="grupo-campo">
+                  <label for="nivel-conversacao">Conversação *</label>
+                  <select id="nivel-conversacao" name="nivel_conversacao" aria-describedby="orientacao-conversacao" required>
+                    <option value="">Selecione o nível</option>
+                    <option value="sem_conhecimento">Não possui conhecimento</option>
+                    <option value="basico">Básico</option>
+                    <option value="intermediario">Intermediário</option>
+                    <option value="avancado">Avançado</option>
+                    <option value="fluente">Fluente</option>
+                    <option value="nao_se_aplica">Não se aplica</option>
+                  </select>
+                  <small class="orientacao-campo" id="orientacao-conversacao">Ao declarar conhecimento em conversação, será necessária uma demonstração prática com duração mínima de 5 minutos.</small>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- PROFICIÊNCIA EM LÍNGUA DE SINAIS -->
+            <!-- Será apresentada quando o idioma selecionado for Libras -->
+            <fieldset class="grupo-formulario" id="grupo-proficiencia-libras" hidden disabled>
+              <legend>Conhecimento em língua de sinais</legend>
+
+              <div class="linha-formulario">
+                <!-- COMPREENSÃO EM LIBRAS -->
+                <div class="grupo-campo">
+                  <label for="nivel-compreensao-libras">Compreensão em Libras *</label>
+                  <select id="nivel-compreensao-libras" name="nivel_compreensao_libras" required>
+                    <option value="">Selecione o nível</option>
+                    <option value="sem_conhecimento">Não possui conhecimento</option>
+                    <option value="basico">Básico</option>
+                    <option value="intermediario">Intermediário</option>
+                    <option value="avancado">Avançado</option>
+                    <option value="fluente">Fluente</option>
+                  </select>
+                  <small class="orientacao-campo">Capacidade de compreender informações expressas em Libras.</small>
+                </div>
+
+                <!-- EXPRESSÃO EM LIBRAS -->
+                <div class="grupo-campo">
+                  <label for="nivel-expressao-libras">Expressão em Libras *</label>
+                  <select id="nivel-expressao-libras" name="nivel_expressao_libras" aria-describedby="orientacao-expressao-libras" required>
+                    <option value="">Selecione o nível</option>
+                    <option value="sem_conhecimento">Não possui conhecimento</option>
+                    <option value="basico">Básico</option>
+                    <option value="intermediario">Intermediário</option>
+                    <option value="avancado">Avançado</option>
+                    <option value="fluente">Fluente</option>
+                  </select>
+                  <small class="orientacao-campo" id="orientacao-expressao-libras"
+                    >Ao declarar conhecimento em expressão em Libras, será necessária uma demonstração prática em língua de sinais.</small
+                  >
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- DEMONSTRAÇÃO PRÁTICA DE PROFICIÊNCIA -->
+            <!-- Será apresentada quando o candidato declarar conhecimento em conversação ou expressão em Libras -->
+            <fieldset class="grupo-formulario" id="grupo-demonstracao-proficiencia" hidden disabled>
+              <legend>Demonstração prática de proficiência *</legend>
+
+              <!-- APRESENTAÇÃO DA AVALIAÇÃO -->
+              <p>Realize uma gravação demonstrando sua capacidade de comunicação no idioma selecionado.</p>
+              <p>
+                O vídeo deverá possuir duração mínima de
+                <strong>5 minutos</strong>.
+              </p>
+
+              <!-- IDENTIFICAÇÃO DA AVALIAÇÃO -->
+              <div class="linha-formulario">
+                <!-- IDIOMA AVALIADO -->
+                <div class="grupo-campo">
+                  <label for="idioma-avaliacao">Idioma avaliado</label>
+                  <input type="text" id="idioma-avaliacao" readonly />
+                </div>
+
+                <!-- NÍVEL DECLARADO -->
+                <div class="grupo-campo">
+                  <label for="nivel-avaliacao">Nível de conhecimento declarado</label>
+                  <input type="text" id="nivel-avaliacao" readonly />
+                </div>
+              </div>
+
+              <!-- INSTRUÇÕES GERAIS -->
+              <div class="grupo-formulario">
+                <h3>Orientações para a gravação</h3>
+                <ul>
+                  <li>Escolha um ambiente tranquilo e com iluminação adequada.</li>
+                  <li>Verifique o funcionamento da câmera e do microfone, quando aplicável.</li>
+                  <li>Utilize o idioma selecionado durante toda a demonstração.</li>
+                  <li>Realize a apresentação utilizando seus próprios conhecimentos.</li>
+                  <li>Evite utilizar tradutores ou respostas previamente elaboradas durante a etapa de comunicação espontânea.</li>
+                  <li>Não informe documentos pessoais, endereço residencial ou informações confidenciais.</li>
+                  <li>Confira a gravação antes de encaminhá-la para avaliação.</li>
+                </ul>
+              </div>
+
+              <!-- INSTRUÇÕES PARA AVALIAÇÃO ORAL -->
+              <div class="grupo-formulario" id="grupo-instrucoes-avaliacao-oral">
+                <h3>Etapas da demonstração</h3>
+
+                <!-- APRESENTAÇÃO PESSOAL E PROFISSIONAL -->
+                <div class="grupo-campo">
+                  <h4>Etapa 1 — Apresentação pessoal e profissional</h4>
+                  <p>Tempo sugerido: 2 minutos.</p>
+                  <p>Apresente-se no idioma selecionado, abordando os seguintes assuntos, conforme sua trajetória:</p>
+                  <ul>
+                    <li>Nome pelo qual deseja ser identificado.</li>
+                    <li>Formação acadêmica ou escolaridade.</li>
+                    <li>Experiências profissionais, acadêmicas ou pessoais relevantes.</li>
+                    <li>Conhecimentos e habilidades desenvolvidos.</li>
+                    <li>Interesses e objetivos profissionais.</li>
+                    <li>Motivação para aprender ou utilizar o idioma.</li>
+                  </ul>
+                </div>
+
+                <!-- LEITURA DO TEXTO -->
+                <div class="grupo-campo">
+                  <h4>Etapa 2 — Leitura do texto</h4>
+                  <p>Tempo sugerido: 2 minutos.</p>
+                  <p>Leia em voz alta o texto disponibilizado pelo sistema, procurando demonstrar clareza, pronúncia, ritmo e compreensão.</p>
+                </div>
+
+                <!-- COMUNICAÇÃO ESPONTÂNEA -->
+                <div class="grupo-campo">
+                  <h4>Etapa 3 — Comunicação espontânea</h4>
+                  <p>Tempo sugerido: 1 minuto.</p>
+                  <p>Apresente sua interpretação ou opinião sobre o texto, utilizando suas próprias palavras no idioma selecionado.</p>
+                </div>
+              </div>
+
+              <!-- INSTRUÇÕES PARA AVALIAÇÃO EM LIBRAS -->
+              <!-- Serão apresentadas quando o candidato selecionar Libras -->
+              <div class="grupo-formulario" id="grupo-instrucoes-avaliacao-libras" hidden>
+                <h3>Etapas da demonstração em Libras</h3>
+
+                <!-- APRESENTAÇÃO EM LIBRAS -->
+                <div class="grupo-campo">
+                  <h4>Etapa 1 — Apresentação pessoal e profissional</h4>
+                  <p>Tempo sugerido: 2 minutos.</p>
+                  <p>Apresente-se utilizando Libras, abordando sua formação, experiências, conhecimentos e interesses profissionais.</p>
+                </div>
+
+                <!-- COMPREENSÃO E EXPRESSÃO EM LIBRAS -->
+                <div class="grupo-campo">
+                  <h4>Etapa 2 — Compreensão e expressão</h4>
+                  <p>Tempo sugerido: 2 minutos.</p>
+                  <p>Observe o conteúdo disponibilizado pelo sistema em Libras e apresente sua compreensão utilizando a língua de sinais.</p>
+                </div>
+
+                <!-- EXPRESSÃO ESPONTÂNEA -->
+                <div class="grupo-campo">
+                  <h4>Etapa 3 — Expressão espontânea</h4>
+                  <p>Tempo sugerido: 1 minuto.</p>
+                  <p>Apresente sua interpretação ou opinião sobre o conteúdo utilizando Libras.</p>
+                </div>
+
+                <!-- ORIENTAÇÃO ESPECÍFICA -->
+                <p class="orientacao-campo">Posicione a câmera de maneira que as mãos, o rosto e a parte superior do corpo estejam visíveis durante a gravação. Não será exigida comunicação oral.</p>
+              </div>
+
+              <!-- IDENTIFICADOR DO CONTEÚDO DA AVALIAÇÃO -->
+              <!-- Será utilizado para relacionar a gravação ao conteúdo apresentado -->
+              <input type="hidden" id="id-texto-proficiencia" name="id_texto_proficiencia" />
+
+              <!-- TEXTO PARA LEITURA -->
+              <!-- O texto será recuperado conforme o idioma e o nível de conhecimento -->
+              <div class="grupo-formulario" id="grupo-texto-proficiencia">
+                <h3>Texto para leitura</h3>
+                <p id="idioma-texto-proficiencia"></p>
+                <p id="titulo-texto-proficiencia"></p>
+                <p id="texto-proficiencia" aria-live="polite">O texto será disponibilizado após a identificação do idioma e do nível de conhecimento.</p>
+              </div>
+
+              <!-- CONTEÚDO DA AVALIAÇÃO EM LIBRAS -->
+              <!-- Será disponibilizado posteriormente pelo sistema -->
+              <div class="grupo-formulario" id="grupo-conteudo-libras" hidden>
+                <h3>Conteúdo para demonstração em Libras</h3>
+                <video id="video-conteudo-libras" controls playsinline hidden></video>
+                <p id="orientacao-conteudo-libras">O conteúdo em Libras será disponibilizado pelo sistema.</p>
+              </div>
+
+              <!-- INFORMAÇÕES SOBRE PRIVACIDADE -->
+              <div class="grupo-formulario">
+                <h3>Privacidade e utilização da gravação</h3>
+                <p>A gravação será utilizada para avaliação dos conhecimentos linguísticos declarados pelo candidato.</p>
+                <p>O acesso ao vídeo deverá ser restrito aos responsáveis autorizados pela avaliação.</p>
+                <p>
+                  As informações sobre tratamento, armazenamento e utilização dos dados estarão disponíveis na
+                  <a href="../politica-privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
+                </p>
+              </div>
+
+              <!-- SOLICITAÇÃO DE AVALIAÇÃO ACESSÍVEL -->
+              <div class="grupo-campo">
+                <label for="necessita-adaptacao-avaliacao">Necessita de uma adaptação para realizar esta avaliação?</label>
+                <select id="necessita-adaptacao-avaliacao" name="necessita_adaptacao_avaliacao">
+                  <option value="">Selecione uma opção</option>
+                  <option value="nao">Não</option>
+                  <option value="sim">Sim</option>
+                </select>
+              </div>
+
+              <!-- DESCRIÇÃO DA ADAPTAÇÃO -->
+              <!-- Será apresentada quando o candidato solicitar uma adaptação -->
+              <div class="grupo-campo" id="grupo-adaptacao-avaliacao" hidden>
+                <label for="adaptacao-avaliacao">Informe a adaptação necessária</label>
+                <textarea
+                  id="adaptacao-avaliacao"
+                  name="adaptacao_avaliacao"
+                  rows="4"
+                  maxlength="2000"
+                  placeholder="Descreva o recurso ou a adaptação necessária para realizar a avaliação."
+                  disabled
+                ></textarea>
+                <small class="orientacao-campo">Não é necessário informar diagnóstico médico ou apresentar documentos de saúde neste campo.</small>
+                <button type="button" class="botao botao-secundario" id="botao-solicitar-adaptacao" disabled>Solicitar adaptação</button>
+              </div>
+
+              <!-- ÁREA DE GRAVAÇÃO -->
+              <div class="grupo-formulario" id="grupo-gravacao-proficiencia">
+                <h3>Gravação do vídeo</h3>
+
+                <!-- ORIENTAÇÃO SOBRE A CÂMERA -->
+                <p class="orientacao-campo">Ao iniciar a gravação, o navegador solicitará autorização para utilizar a câmera e, quando necessário, o microfone.</p>
+
+                <!-- VISUALIZAÇÃO DA CÂMERA -->
+                <div class="grupo-campo">
+                  <video id="visualizacao-camera" autoplay muted playsinline hidden></video>
+                  <p id="estado-camera" aria-live="polite">A câmera ainda não foi ativada.</p>
+                </div>
+
+                <!-- TEMPO DE GRAVAÇÃO -->
+                <div class="linha-formulario">
+                  <!-- CRONÔMETRO -->
+                  <div class="grupo-campo">
+                    <span>Tempo de gravação</span>
+                    <strong class="valor-indicador" id="tempo-gravacao">00:00</strong>
+                  </div>
+
+                  <!-- TEMPO MÍNIMO -->
+                  <div class="grupo-campo">
+                    <span>Tempo mínimo exigido</span>
+                    <strong class="valor-indicador">05:00</strong>
+                  </div>
+                </div>
+
+                <!-- PROGRESSO DA GRAVAÇÃO -->
+                <div class="grupo-campo">
+                  <label for="progresso-gravacao">Progresso do tempo mínimo</label>
+                  <progress class="barra-progresso" id="progresso-gravacao" value="0" max="300">0%</progress>
+                  <p class="descricao-progresso" id="descricao-progresso-gravacao">0 de 300 segundos registrados.</p>
+                </div>
+
+                <!-- BOTÕES DE CONTROLE DA GRAVAÇÃO -->
+                <div class="botoes-formulario">
+                  <button type="button" class="botao botao-principal" id="botao-iniciar-gravacao" disabled>Iniciar gravação</button>
+                  <button type="button" class="botao botao-secundario" id="botao-finalizar-gravacao" disabled>Finalizar gravação</button>
+                  <button type="button" class="botao botao-secundario" id="botao-cancelar-gravacao" disabled>Cancelar gravação</button>
+                </div>
+
+                <!-- ORIENTAÇÃO SOBRE O TEMPO MÍNIMO -->
+                <p class="orientacao-campo">Gravações com duração inferior a 5 minutos não serão aceitas como demonstração concluída.</p>
+              </div>
+
+              <!-- VISUALIZAÇÃO DO VÍDEO GRAVADO -->
+              <!-- Será apresentada após a finalização da gravação -->
+              <div class="grupo-formulario" id="grupo-video-gravado" hidden>
+                <h3>Visualizar gravação</h3>
+
+                <!-- REPRODUÇÃO DO VÍDEO -->
+                <div class="grupo-campo">
+                  <video id="video-gravado" controls playsinline></video>
+                </div>
+
+                <!-- INFORMAÇÕES SOBRE A GRAVAÇÃO -->
+                <div class="linha-formulario">
+                  <!-- DURAÇÃO DO VÍDEO -->
+                  <div class="grupo-campo">
+                    <span>Duração do vídeo</span>
+                    <strong id="duracao-video-gravado">00:00</strong>
+                  </div>
+
+                  <!-- SITUAÇÃO DA GRAVAÇÃO -->
+                  <div class="grupo-campo">
+                    <span>Situação da gravação</span>
+                    <span class="status status-pendente" id="status-video-gravado">Aguardando validação</span>
+                  </div>
+                </div>
+
+                <!-- BOTÃO PARA REGRAVAÇÃO -->
+                <div class="botoes-formulario">
+                  <button type="button" class="botao botao-secundario" id="botao-regravar-video" disabled>Gravar novamente</button>
+                </div>
+              </div>
+
+              <!-- IDENTIFICAÇÃO DO VÍDEO -->
+              <!-- Será preenchido após o armazenamento seguro da gravação -->
+              <input type="hidden" id="id-video-proficiencia" name="id_video_proficiencia" />
+
+              <!-- DURAÇÃO DA GRAVAÇÃO -->
+              <!-- Será preenchida pelo JavaScript e conferida posteriormente no servidor -->
+              <input type="hidden" id="duracao-gravacao" name="duracao_gravacao" />
+
+              <!-- CONFIRMAÇÃO DA AUTORIA -->
+              <div class="grupo-termos">
+                <input type="checkbox" id="confirmar-autoria-video" name="confirmar_autoria_video" value="1" required />
+                <label for="confirmar-autoria-video">Declaro que a gravação foi realizada por mim e representa meus conhecimentos no idioma selecionado. *</label>
+              </div>
+
+              <!-- CIÊNCIA SOBRE O TRATAMENTO DOS DADOS -->
+              <div class="grupo-termos">
+                <input type="checkbox" id="ciencia-tratamento-video" name="ciencia_tratamento_video" value="1" required />
+                <label for="ciencia-tratamento-video">Declaro estar ciente da finalidade da gravação e das informações sobre tratamento dos dados apresentadas na Política de Privacidade. *</label>
+              </div>
+
+              <!-- MENSAGENS DA GRAVAÇÃO -->
+              <div class="mensagem-formulario" id="mensagem-gravacao" aria-live="polite"></div>
+            </fieldset>
+
+            <!-- EXPERIÊNCIA COM O IDIOMA -->
+            <fieldset class="grupo-formulario">
+              <legend>Experiência e utilização do idioma</legend>
+
+              <!-- TEMPO DE ESTUDO -->
+              <div class="grupo-campo">
+                <label for="tempo-estudo">Tempo de estudo ou aprendizagem</label>
+                <select id="tempo-estudo" name="tempo_estudo">
+                  <option value="">Selecione uma opção</option>
+                  <option value="menos_6_meses">Menos de 6 meses</option>
+                  <option value="6_12_meses">De 6 meses a menos de 1 ano</option>
+                  <option value="1_2_anos">De 1 a menos de 2 anos</option>
+                  <option value="2_5_anos">De 2 a menos de 5 anos</option>
+                  <option value="5_10_anos">De 5 a menos de 10 anos</option>
+                  <option value="10_mais">10 anos ou mais</option>
+                  <option value="desde_infancia">Desde a infância</option>
+                  <option value="nao_se_aplica">Não se aplica</option>
+                </select>
+              </div>
+
+              <!-- ÚLTIMA UTILIZAÇÃO -->
+              <div class="grupo-campo">
+                <label for="ultima-utilizacao">Última utilização do idioma</label>
+                <select id="ultima-utilizacao" name="ultima_utilizacao">
+                  <option value="">Selecione uma opção</option>
+                  <option value="atualmente">Utilizo atualmente</option>
+                  <option value="menos_6_meses">Há menos de 6 meses</option>
+                  <option value="6_12_meses">De 6 meses a menos de 1 ano</option>
+                  <option value="1_2_anos">De 1 a menos de 2 anos</option>
+                  <option value="2_5_anos">De 2 a menos de 5 anos</option>
+                  <option value="5_mais">Há 5 anos ou mais</option>
+                  <option value="nunca_utilizou">Nunca utilizei na prática</option>
+                </select>
+              </div>
+
+              <!-- UTILIZAÇÃO PROFISSIONAL -->
+              <div class="grupo-campo">
+                <label for="utilizacao-profissional">Utiliza ou já utilizou este idioma profissionalmente?</label>
+                <select id="utilizacao-profissional" name="utilizacao_profissional">
+                  <option value="">Selecione uma opção</option>
+                  <option value="atualmente">Sim, utilizo atualmente</option>
+                  <option value="anteriormente">Sim, utilizei anteriormente</option>
+                  <option value="nao">Não</option>
+                </select>
+              </div>
+
+              <!-- CONTEXTO DE UTILIZAÇÃO -->
+              <div class="grupo-campo">
+                <label for="contexto-utilizacao">Contextos de utilização do idioma</label>
+                <textarea
+                  id="contexto-utilizacao"
+                  name="contexto_utilizacao"
+                  rows="4"
+                  maxlength="2000"
+                  placeholder="Ex.: Leitura de documentação técnica, reuniões, atendimento, viagens ou atividades acadêmicas."
+                ></textarea>
+              </div>
+
+              <!-- INTERESSE EM APRIMORAMENTO -->
+              <div class="grupo-campo">
+                <label for="interesse-aprimoramento">Possui interesse em aprimorar seus conhecimentos neste idioma?</label>
+                <select id="interesse-aprimoramento" name="interesse_aprimoramento">
+                  <option value="">Selecione uma opção</option>
+                  <option value="sim">Sim</option>
+                  <option value="nao">Não</option>
+                  <option value="futuramente">Futuramente</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- CERTIFICAÇÃO DE PROFICIÊNCIA -->
+            <fieldset class="grupo-formulario">
+              <legend>Certificação de proficiência</legend>
+
+              <!-- EXISTÊNCIA DE CERTIFICAÇÃO -->
+              <div class="grupo-campo">
+                <label for="possui-certificacao">Possui certificação de proficiência neste idioma?</label>
+                <select id="possui-certificacao" name="possui_certificacao">
+                  <option value="">Selecione uma opção</option>
+                  <option value="sim">Sim</option>
+                  <option value="nao">Não</option>
+                </select>
+              </div>
+
+              <!-- INFORMAÇÕES DA CERTIFICAÇÃO -->
+              <!-- Será apresentado quando o candidato selecionar Sim -->
+              <fieldset class="grupo-formulario" id="grupo-certificacao-idioma" hidden disabled>
+                <legend>Informações da certificação</legend>
+
+                <!-- NOME DA CERTIFICAÇÃO -->
+                <div class="grupo-campo">
+                  <label for="nome-certificacao">Nome da certificação</label>
+                  <input type="text" id="nome-certificacao" name="nome_certificacao" maxlength="200" placeholder="Ex.: TOEFL, IELTS, Cambridge ou DELE" />
+                </div>
+
+                <!-- INSTITUIÇÃO CERTIFICADORA -->
+                <div class="grupo-campo">
+                  <label for="instituicao-certificadora">Instituição certificadora</label>
+                  <input type="text" id="instituicao-certificadora" name="instituicao_certificadora" maxlength="200" />
+                </div>
+
+                <!-- ANO E RESULTADO DA CERTIFICAÇÃO -->
+                <div class="linha-formulario">
+                  <!-- ANO DA CERTIFICAÇÃO -->
+                  <div class="grupo-campo">
+                    <label for="ano-certificacao">Ano da certificação</label>
+                    <input type="number" id="ano-certificacao" name="ano_certificacao" min="1900" step="1" placeholder="Ex.: 2025" />
+                  </div>
+
+                  <!-- RESULTADO DA CERTIFICAÇÃO -->
+                  <div class="grupo-campo">
+                    <label for="resultado-certificacao">Nível ou resultado obtido</label>
+                    <input type="text" id="resultado-certificacao" name="resultado_certificacao" maxlength="100" placeholder="Ex.: B2, C1 ou 100 pontos" />
+                  </div>
+                </div>
+
+                <!-- VALIDADE DA CERTIFICAÇÃO -->
+                <div class="grupo-campo">
+                  <label for="validade-certificacao">Data de validade</label>
+                  <input type="date" id="validade-certificacao" name="validade_certificacao" />
+                  <small class="orientacao-campo">Informe somente quando a certificação possuir prazo de validade.</small>
+                </div>
+
+                <!-- LINK DA CERTIFICAÇÃO -->
+                <div class="grupo-campo">
+                  <label for="link-certificacao">Link de verificação da certificação</label>
+                  <input type="url" id="link-certificacao" name="link_certificacao" maxlength="2048" placeholder="https://..." />
+                </div>
+
+                <!-- COMPROVANTE DA CERTIFICAÇÃO -->
+                <div class="grupo-campo">
+                  <label for="comprovante-certificacao">Comprovante da certificação</label>
+                  <input type="file" id="comprovante-certificacao" name="comprovante_certificacao" accept=".pdf,.jpg,.jpeg,.png" />
+                  <small class="orientacao-campo">Opcional. Arquivos PDF, JPG ou PNG de até 5 MB.</small>
+                </div>
+
+                <!-- ORIENTAÇÃO SOBRE PRIVACIDADE -->
+                <p class="orientacao-campo">Os documentos comprobatórios deverão permanecer em área restrita e não serão disponibilizados automaticamente às empresas.</p>
+              </fieldset>
+            </fieldset>
+
+            <!-- INFORMAÇÕES COMPLEMENTARES -->
+            <fieldset class="grupo-formulario">
+              <legend>Informações complementares</legend>
+
+              <!-- OBSERVAÇÕES -->
+              <div class="grupo-campo">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" name="observacoes" rows="4" maxlength="2000" placeholder="Informe outras informações relevantes sobre seus conhecimentos neste idioma."></textarea>
+              </div>
+            </fieldset>
+
+            <!-- MENSAGENS DO FORMULÁRIO -->
+            <div class="mensagem-formulario" id="mensagem-idiomas" aria-live="polite"></div>
+
+            <!-- BOTÕES DO FORMULÁRIO -->
+            <div class="botoes-formulario">
+              <button type="reset" class="botao botao-secundario" id="botao-limpar-idioma">Limpar campos</button>
+              <button type="submit" class="botao botao-principal" id="botao-adicionar-idioma" disabled>Adicionar idioma</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- LISTAGEM DOS IDIOMAS -->
+        <section class="cartao" aria-labelledby="titulo-lista-idiomas">
+          <div class="cabecalho-cartao">
+            <h2 class="titulo-secao" id="titulo-lista-idiomas">Meus idiomas</h2>
+          </div>
+
+          <!-- QUANTIDADE DE REGISTROS -->
+          <p class="descricao-progresso" id="total-resultados-idiomas" aria-live="polite">0 idiomas cadastrados.</p>
+
+          <!-- CONTAINER DA TABELA -->
+          <div class="container-tabela">
+            <!-- TABELA DE IDIOMAS -->
+            <table class="tabela-registros" id="tabela-idiomas" aria-labelledby="titulo-lista-idiomas">
+              <!-- CABEÇALHO DA TABELA -->
+              <thead>
+                <tr>
+                  <th scope="col">Idioma</th>
+                  <th scope="col">Leitura</th>
+                  <th scope="col">Escrita</th>
+                  <th scope="col">Compreensão</th>
+                  <th scope="col">Expressão</th>
+                  <th scope="col">Certificação</th>
+                  <th scope="col">Demonstração prática</th>
+                  <th scope="col">Situação da avaliação</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+
+              <!-- CORPO DA TABELA -->
+              <!-- Os registros serão inseridos posteriormente pelo JavaScript -->
+              <tbody id="lista-idiomas">
+                <tr>
+                  <td colspan="9">Nenhum idioma cadastrado.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- MENSAGENS DA LISTAGEM -->
+          <div class="mensagem-formulario" id="mensagem-lista-idiomas" aria-live="polite"></div>
+        </section>
+
+        <!-- CONCLUSÃO DA ETAPA -->
+        <section class="cartao" aria-labelledby="titulo-conclusao-etapa">
+          <h2 class="titulo-secao" id="titulo-conclusao-etapa">Concluir etapa</h2>
+          <p>Confira as informações registradas. Não é necessário possuir conhecimento em idiomas estrangeiros para continuar.</p>
+          <p class="orientacao-campo">Os idiomas que exigirem demonstração prática deverão possuir uma gravação válida ou uma solicitação de avaliação adaptada devidamente registrada.</p>
+
+          <!-- FORMULÁRIO INDEPENDENTE DE CONCLUSÃO -->
+          <form class="formulario" id="formulario-concluir-idiomas" method="post" action="concluir-idiomas.php">
+            <!-- RESPOSTA SOBRE O REGISTRO DE IDIOMAS -->
+            <!-- Será atualizada posteriormente pelo JavaScript -->
+            <input type="hidden" id="resposta-possui-idiomas" name="possui_idiomas" />
+
+            <!-- CONFIRMAÇÃO DAS INFORMAÇÕES -->
+            <div class="grupo-termos">
+              <input type="checkbox" id="confirmar-idiomas" name="confirmar_idiomas" value="1" required />
+              <label for="confirmar-idiomas">Confirmo que revisei as informações registradas nesta etapa.</label>
+            </div>
+
+            <!-- MENSAGENS DE CONCLUSÃO -->
+            <div class="mensagem-formulario" id="mensagem-concluir-idiomas" aria-live="polite"></div>
+
+            <!-- BOTÕES DE NAVEGAÇÃO -->
+            <div class="botoes-formulario">
+              <a href="experiencias-profissionais.html" class="botao botao-secundario">Voltar</a>
+              <button type="submit" class="botao botao-principal" id="botao-concluir-idiomas" disabled>Salvar e continuar</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODELO DE REGISTRO DO IDIOMA -->
+    <!-- Será utilizado pelo JavaScript para apresentar os registros cadastrados -->
+    <template id="modelo-registro-idioma">
+      <tr>
+        <td data-campo="idioma"></td>
+        <td data-campo="nivel-leitura"></td>
+        <td data-campo="nivel-escrita"></td>
+        <td data-campo="nivel-compreensao"></td>
+        <td data-campo="nivel-expressao"></td>
+        <td data-campo="certificacao"></td>
+        <td data-campo="demonstracao-pratica"></td>
+
+        <!-- SITUAÇÃO DA AVALIAÇÃO -->
+        <td>
+          <span class="status" data-campo="situacao-avaliacao"></span>
+        </td>
+
+        <!-- AÇÕES DISPONÍVEIS -->
+        <td>
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-secundario" data-acao="visualizar">Visualizar</button>
+            <button type="button" class="botao botao-secundario" data-acao="editar">Editar</button>
+            <button type="button" class="botao botao-secundario" data-acao="visualizar-video">Visualizar vídeo</button>
+            <button type="button" class="botao botao-secundario" data-acao="excluir">Excluir</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <!-- JANELA DE VISUALIZAÇÃO DO IDIOMA -->
+    <dialog class="janela-dialogo" id="dialogo-idioma" aria-labelledby="titulo-dialogo-idioma">
+      <h2 class="titulo-secao" id="titulo-dialogo-idioma">Detalhes do idioma</h2>
+
+      <!-- IDENTIFICAÇÃO DO IDIOMA -->
+      <div class="grupo-formulario">
+        <h3 id="detalhe-idioma">Idioma</h3>
+        <p id="detalhe-idioma-materno"></p>
+      </div>
+
+      <!-- NÍVEIS DE CONHECIMENTO -->
+      <div class="grupo-formulario" id="detalhe-grupo-proficiencia">
+        <h3>Níveis de conhecimento declarados</h3>
+        <p id="detalhe-nivel-leitura"></p>
+        <p id="detalhe-nivel-escrita"></p>
+        <p id="detalhe-nivel-compreensao"></p>
+        <p id="detalhe-nivel-conversacao"></p>
+      </div>
+
+      <!-- PROFICIÊNCIA EM LIBRAS -->
+      <div class="grupo-formulario" id="detalhe-grupo-proficiencia-libras" hidden>
+        <h3>Conhecimento em Libras</h3>
+        <p id="detalhe-nivel-compreensao-libras"></p>
+        <p id="detalhe-nivel-expressao-libras"></p>
+      </div>
+
+      <!-- DEMONSTRAÇÃO PRÁTICA -->
+      <div class="grupo-formulario" id="detalhe-grupo-demonstracao">
+        <h3>Demonstração prática de proficiência</h3>
+        <p id="detalhe-demonstracao-pratica"></p>
+        <p id="detalhe-duracao-video"></p>
+        <p id="detalhe-data-gravacao"></p>
+        <p id="detalhe-situacao-avaliacao"></p>
+        <p id="detalhe-situacao-adaptacao"></p>
+      </div>
+
+      <!-- RESULTADO DA AVALIAÇÃO -->
+      <!-- Será apresentado após a conclusão da avaliação linguística -->
+      <div class="grupo-formulario" id="detalhe-grupo-resultado-avaliacao" hidden>
+        <h3>Resultado da avaliação</h3>
+        <p id="detalhe-nivel-avaliado"></p>
+        <p id="detalhe-data-avaliacao"></p>
+        <p id="detalhe-metodologia-avaliacao"></p>
+        <p id="detalhe-parecer-avaliacao"></p>
+      </div>
+
+      <!-- EXPERIÊNCIA COM O IDIOMA -->
+      <div class="grupo-formulario">
+        <h3>Experiência e utilização</h3>
+        <p id="detalhe-tempo-estudo"></p>
+        <p id="detalhe-ultima-utilizacao"></p>
+        <p id="detalhe-utilizacao-profissional"></p>
+        <p id="detalhe-contexto-utilizacao"></p>
+        <p id="detalhe-interesse-aprimoramento"></p>
+      </div>
+
+      <!-- CERTIFICAÇÃO DE PROFICIÊNCIA -->
+      <div class="grupo-formulario" id="detalhe-grupo-certificacao">
+        <h3>Certificação de proficiência</h3>
+        <p id="detalhe-possui-certificacao"></p>
+        <p id="detalhe-nome-certificacao"></p>
+        <p id="detalhe-instituicao-certificadora"></p>
+        <p id="detalhe-ano-certificacao"></p>
+        <p id="detalhe-resultado-certificacao"></p>
+        <p id="detalhe-validade-certificacao"></p>
+        <p id="detalhe-link-certificacao"></p>
+        <p id="detalhe-comprovante-certificacao"></p>
+      </div>
+
+      <!-- INFORMAÇÕES COMPLEMENTARES -->
+      <div class="grupo-formulario">
+        <h3>Observações</h3>
+        <p id="detalhe-observacoes"></p>
+      </div>
+
+      <!-- FORMULÁRIO DE FECHAMENTO -->
+      <form class="formulario" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario">Fechar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JANELA DE VISUALIZAÇÃO DO VÍDEO -->
+    <dialog class="janela-dialogo" id="dialogo-video-proficiencia" aria-labelledby="titulo-dialogo-video">
+      <h2 class="titulo-secao" id="titulo-dialogo-video">Demonstração prática de proficiência</h2>
+
+      <!-- IDENTIFICAÇÃO DA GRAVAÇÃO -->
+      <div class="grupo-formulario">
+        <p id="visualizar-video-idioma"></p>
+        <p id="visualizar-video-nivel"></p>
+        <p id="visualizar-video-duracao"></p>
+        <p id="visualizar-video-data"></p>
+      </div>
+
+      <!-- REPRODUÇÃO DA GRAVAÇÃO -->
+      <!-- O endereço do vídeo será disponibilizado somente após a verificação das permissões de acesso -->
+      <div class="grupo-campo">
+        <video id="visualizar-video-proficiencia" controls playsinline></video>
+      </div>
+
+      <!-- SITUAÇÃO DA AVALIAÇÃO -->
+      <div class="grupo-campo">
+        <span>Situação da avaliação</span>
+        <span class="status status-pendente" id="visualizar-video-situacao">Aguardando avaliação</span>
+      </div>
+
+      <!-- MENSAGENS DA VISUALIZAÇÃO -->
+      <div class="mensagem-formulario" id="mensagem-visualizar-video" aria-live="polite"></div>
+
+      <!-- FORMULÁRIO DE FECHAMENTO -->
+      <form class="formulario" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario">Fechar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JANELA DE CONFIRMAÇÃO DE REGRAVAÇÃO -->
+    <dialog class="janela-dialogo" id="dialogo-regravacao" aria-labelledby="titulo-dialogo-regravacao">
+      <h2 class="titulo-secao" id="titulo-dialogo-regravacao">Confirmar nova gravação</h2>
+      <p>Deseja realizar uma nova gravação? A gravação anterior será substituída somente após o envio bem-sucedido do novo vídeo.</p>
+
+      <!-- FORMULÁRIO DE CONFIRMAÇÃO -->
+      <form class="formulario" id="formulario-confirmar-regravacao" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="cancelar">Cancelar</button>
+          <button type="submit" class="botao botao-principal" value="confirmar">Gravar novamente</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JANELA DE CONFIRMAÇÃO DE EXCLUSÃO -->
+    <dialog class="janela-dialogo" id="dialogo-confirmacao" aria-labelledby="titulo-confirmacao">
+      <h2 class="titulo-secao" id="titulo-confirmacao">Confirmar exclusão</h2>
+      <p id="texto-confirmacao">Deseja realmente excluir este idioma e os registros de demonstração prática associados?</p>
+
+      <!-- FORMULÁRIO DE CONFIRMAÇÃO -->
+      <form class="formulario" id="formulario-confirmacao" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="cancelar">Cancelar</button>
+          <button type="submit" class="botao botao-principal" value="confirmar">Confirmar exclusão</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

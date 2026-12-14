@@ -1,0 +1,159 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Cadastro de Candidato</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Crie sua conta no Ânamo e conecte suas competências a oportunidades profissionais." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body>
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <!-- Direciona o usuário para a página inicial -->
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+        <nav class="menu" aria-label="Menu principal">
+          <ul class="lista-menu">
+            <li><a href="../index.html">Voltar ao início</a></li>
+          </ul>
+        </nav>
+
+        <!-- ÁREA DE ACESSO -->
+        <!-- Direciona os candidatos que já possuem cadastro para a página de login -->
+        <div class="acesso">
+          <a href="login-candidato.html" class="botao botao-secundario">Entrar</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal">
+      <!-- SEÇÃO DO FORMULÁRIO -->
+      <!-- Reutilizando a estrutura compartilhada dos formulários do sistema -->
+      <section class="secao-formulario" aria-labelledby="titulo-cadastro">
+        <!-- Container responsável por organizar os elementos do formulário -->
+        <div class="container-formulario">
+          <!-- APRESENTAÇÃO DO FORMULÁRIO -->
+          <div class="apresentacao-formulario">
+            <span class="identificacao-formulario">Área do candidato</span>
+            <h1 id="titulo-cadastro">Crie sua conta</h1>
+            <p>Conecte suas competências a novas oportunidades profissionais.</p>
+          </div>
+
+          <!-- FORMULÁRIO DE CADASTRO -->
+          <!-- form é utilizado para agrupar os campos de um formulário -->
+          <!-- class formulario permite compartilhar a formatação entre diferentes formulários -->
+          <!-- id identifica o formulário para as funções de validação do JavaScript -->
+          <!-- method post é utilizado para enviar os dados no corpo da requisição -->
+          <!-- action informa o destino dos dados enviados pelo formulário -->
+          <form class="formulario" id="formulario-candidato" method="post" action="cadastro-candidato.php">
+            <!-- NOME COMPLETO -->
+            <div class="grupo-campo">
+              <!-- label identifica a finalidade do campo -->
+              <!-- for relaciona o label ao id do campo correspondente -->
+              <label for="nome-completo">Nome completo</label>
+
+              <!-- type text permite inserir informações textuais -->
+              <!-- name identifica o campo durante o envio dos dados -->
+              <!-- placeholder apresenta uma orientação dentro do campo -->
+              <!-- autocomplete name permite o preenchimento automático do nome -->
+              <!-- maxlength define a quantidade máxima de caracteres -->
+              <!-- required torna obrigatório o preenchimento do campo -->
+              <input type="text" id="nome-completo" name="nome_completo" placeholder="Digite seu nome completo" autocomplete="name" maxlength="150" required />
+            </div>
+
+            <!-- E-MAIL -->
+            <div class="grupo-campo">
+              <label for="email">E-mail</label>
+
+              <!-- type email permite inserir e verificar o formato de um endereço de e-mail -->
+              <input type="email" id="email" name="email" placeholder="Digite seu e-mail" autocomplete="email" maxlength="254" required />
+            </div>
+
+            <!-- SENHA -->
+            <div class="grupo-campo">
+              <label for="senha">Senha</label>
+
+              <!-- type password oculta visualmente os caracteres digitados -->
+              <!-- minlength define a quantidade mínima de caracteres -->
+              <!-- autocomplete new-password identifica a criação de uma nova senha -->
+              <!-- aria-describedby relaciona o campo ao texto de orientação -->
+              <input type="password" id="senha" name="senha" placeholder="Crie uma senha" autocomplete="new-password" minlength="12" maxlength="128" aria-describedby="orientacao-senha" required />
+
+              <!-- small apresenta um texto complementar -->
+              <small id="orientacao-senha" class="orientacao-campo">A senha deve possuir pelo menos 12 caracteres.</small>
+            </div>
+
+            <!-- CONFIRMAÇÃO DA SENHA -->
+            <div class="grupo-campo">
+              <label for="confirmar-senha">Confirmar senha</label>
+
+              <!-- A correspondência entre as senhas será verificada pelo JavaScript -->
+              <input type="password" id="confirmar-senha" name="confirmar_senha" placeholder="Confirme sua senha" autocomplete="new-password" minlength="12" maxlength="128" required />
+            </div>
+
+            <!-- ACEITE DOS TERMOS DE USO -->
+            <div class="grupo-termos">
+              <!-- type checkbox permite selecionar ou desmarcar uma opção -->
+              <!-- value define o valor enviado quando a opção estiver selecionada -->
+              <input type="checkbox" id="aceite-termos" name="aceite_termos" value="1" required />
+
+              <label for="aceite-termos">
+                Li e aceito os
+                <a href="../termos-de-uso.html">Termos de Uso</a> e declaro estar ciente da <a href="../politica-privacidade.html">Política de Privacidade</a>.
+              </label>
+            </div>
+
+            <!-- ÁREA DE MENSAGENS DO FORMULÁRIO -->
+            <!-- aria-live permite anunciar alterações no conteúdo aos leitores de tela -->
+            <div class="mensagem-formulario" id="mensagem-cadastro" aria-live="polite"></div>
+
+            <!-- BOTÃO DE CADASTRO -->
+            <!-- type submit é utilizado para enviar os dados do formulário -->
+            <!-- botao define as características compartilhadas dos botões -->
+            <!-- botao-principal define a aparência das ações principais -->
+            <!-- botao-largura-total permite ocupar toda a largura disponível -->
+            <!-- disabled mantém o botão inicialmente desabilitado -->
+            <button type="submit" class="botao botao-principal botao-largura-total" disabled>Criar minha conta</button>
+          </form>
+
+          <!-- DIRECIONAMENTO PARA A PÁGINA DE LOGIN -->
+          <div class="acesso-existente">
+            <p>Já possui uma conta? <a href="login-candidato.html">Entrar</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

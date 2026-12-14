@@ -1,0 +1,590 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Oportunidades Profissionais</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Consulte oportunidades profissionais compatíveis com seus conhecimentos e competências, analise lacunas de desenvolvimento e acompanhe suas candidaturas." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome do candidato será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-candidato.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-pessoais.html" class="item-menu">Dados pessoais</a>
+              </li>
+              <li>
+                <a href="perfil-profissional.html" class="item-menu">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu">Experiências profissionais</a>
+              </li>
+              <li>
+                <a href="idiomas.html" class="item-menu">Idiomas</a>
+              </li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu">Competências técnicas</a>
+              </li>
+              <li>
+                <a href="competencias-comportamentais.html" class="item-menu">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="perfil-consolidado.html" class="item-menu">Perfil consolidado</a>
+              </li>
+              <li>
+                <!-- ativo identifica visualmente a página atual -->
+                <!-- aria-current informa qual página está aberta -->
+                <a href="oportunidades-profissionais.html" class="item-menu ativo" id="menu-oportunidades" aria-current="page">Oportunidades profissionais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <!-- O encerramento da sessão será implementado posteriormente no PHP -->
+          <div class="grupo-menu">
+            <a href="login-candidato.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Oportunidades profissionais</h1>
+          <p>Explore vagas alinhadas aos seus conhecimentos, compreenda os fatores de compatibilidade e acompanhe o andamento das suas candidaturas.</p>
+        </section>
+
+        <!-- TRANSPARÊNCIA DA COMPATIBILIDADE -->
+        <section class="cartao cartao-oportunidades" aria-labelledby="titulo-transparencia-compatibilidade">
+          <h2 id="titulo-transparencia-compatibilidade">Como funciona a análise de compatibilidade</h2>
+          <p>
+            A análise cruza seus conhecimentos, competências técnicas, tendências comportamentais, formações, experiências, idiomas e interesses profissionais com os requisitos das vagas e as
+            características culturais das organizações.
+          </p>
+          <p class="orientacao-campo">
+            O sistema diferencia requisitos obrigatórios e desejáveis, bem como conhecimentos autodeclarados e validados. A ausência de informação ou de avaliação técnica não é interpretada
+            automaticamente como ausência de competência e não gera exclusão automática.
+          </p>
+        </section>
+
+        <!-- INDICADORES DAS OPORTUNIDADES -->
+        <section class="secao-indicadores" aria-labelledby="titulo-indicadores-oportunidades">
+          <h2 class="titulo-secao" id="titulo-indicadores-oportunidades">Resumo das oportunidades</h2>
+
+          <div class="grade-indicadores">
+            <!-- OPORTUNIDADES DISPONÍVEIS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Oportunidades abertas</h3>
+              <strong class="valor-indicador" id="total-oportunidades-disponiveis">0</strong>
+              <p class="descricao-indicador">Vagas disponíveis para consulta</p>
+            </article>
+
+            <!-- OPORTUNIDADES COM ALTA COMPATIBILIDADE -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Alta compatibilidade</h3>
+              <strong class="valor-indicador" id="total-oportunidades-compativeis">0</strong>
+              <p class="descricao-indicador">Vagas com maior aderência ao seu perfil</p>
+            </article>
+
+            <!-- CANDIDATURAS ATIVAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Candidaturas enviadas</h3>
+              <strong class="valor-indicador" id="total-candidaturas-ativas">0</strong>
+              <p class="descricao-indicador">Inscrições ativas no momento</p>
+            </article>
+
+            <!-- PROCESSOS EM ANDAMENTO -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Em acompanhamento</h3>
+              <strong class="valor-indicador" id="total-processos-andamento">0</strong>
+              <p class="descricao-indicador">Processos seletivos em avaliação</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- FILTROS DE PESQUISA -->
+        <section class="cartao" aria-labelledby="titulo-filtros-oportunidades">
+          <h2 class="titulo-secao" id="titulo-filtros-oportunidades">Pesquisar oportunidades</h2>
+
+          <!-- Formulário de filtragem das oportunidades profissionais -->
+          <form class="formulario" id="formulario-filtros-oportunidades" method="get" action="oportunidades-profissionais.html">
+            <div class="linha-formulario">
+              <!-- BUSCA TEXTUAL -->
+              <div class="grupo-campo">
+                <label for="busca-oportunidade">Cargo, competência ou organização</label>
+                <input type="search" id="busca-oportunidade" name="busca_oportunidade" placeholder="Ex.: Analista de dados, Excel, Power BI" maxlength="120" />
+              </div>
+
+              <!-- ÁREA DE ATUAÇÃO -->
+              <div class="grupo-campo">
+                <label for="filtro-area">Área de atuação</label>
+                <select id="filtro-area" name="filtro_area">
+                  <option value="">Todas as áreas</option>
+                  <option value="tecnologia">Tecnologia e Sistemas</option>
+                  <option value="dados">Dados e Inteligência</option>
+                  <option value="gestao">Gestão e Processos</option>
+                  <option value="pessoas">Gestão de Pessoas e Educação</option>
+                  <option value="administracao">Administração e Finanças</option>
+                  <option value="operacoes">Operações e Logística</option>
+                  <option value="comercial">Comercial e Atendimento</option>
+                  <option value="outras">Outras áreas</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="linha-formulario">
+              <!-- MODALIDADE DE TRABALHO -->
+              <div class="grupo-campo">
+                <label for="filtro-modalidade">Modalidade de trabalho</label>
+                <select id="filtro-modalidade" name="filtro_modalidade">
+                  <option value="">Todas as modalidades</option>
+                  <option value="presencial">Presencial</option>
+                  <option value="hibrido">Híbrido</option>
+                  <option value="remoto">Remoto</option>
+                </select>
+              </div>
+
+              <!-- TIPO DE CONTRATAÇÃO -->
+              <div class="grupo-campo">
+                <label for="filtro-contratacao">Tipo de contratação</label>
+                <select id="filtro-contratacao" name="filtro_contratacao">
+                  <option value="">Todos os tipos</option>
+                  <option value="clt">CLT</option>
+                  <option value="estagio">Estágio</option>
+                  <option value="aprendiz">Aprendiz</option>
+                  <option value="pj">Prestação de serviços (PJ)</option>
+                  <option value="temporario">Temporário</option>
+                  <option value="autonomo">Autônomo / Projeto</option>
+                </select>
+              </div>
+
+              <!-- NÍVEL PROFISSIONAL -->
+              <div class="grupo-campo">
+                <label for="filtro-nivel">Nível profissional</label>
+                <select id="filtro-nivel" name="filtro_nivel">
+                  <option value="">Todos os níveis</option>
+                  <option value="estagio_aprendiz">Estágio / Aprendiz</option>
+                  <option value="junior">Júnior</option>
+                  <option value="pleno">Pleno</option>
+                  <option value="senior">Sênior</option>
+                  <option value="especialista">Especialista</option>
+                  <option value="lideranca">Liderança / Gestão</option>
+                </select>
+              </div>
+
+              <!-- ORDENAÇÃO -->
+              <div class="grupo-campo">
+                <label for="ordenacao-oportunidades">Ordenar por</label>
+                <select id="ordenacao-oportunidades" name="ordenacao_oportunidades">
+                  <option value="compatibilidade">Maior compatibilidade</option>
+                  <option value="recentes">Publicadas recentemente</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ÁREA DE MENSAGENS DOS FILTROS -->
+            <div class="mensagem-formulario" id="mensagem-filtros-oportunidades" aria-live="polite"></div>
+
+            <!-- BOTÕES DOS FILTROS -->
+            <div class="botoes-formulario">
+              <button type="reset" class="botao botao-secundario" id="botao-limpar-filtros">Limpar filtros</button>
+              <button type="submit" class="botao botao-principal" id="botao-aplicar-filtros">Aplicar filtros</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- LISTA DE OPORTUNIDADES DISPONÍVEIS -->
+        <section class="cartao" aria-labelledby="titulo-lista-oportunidades">
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-lista-oportunidades">Oportunidades disponíveis</h2>
+            <span class="descricao-progresso" id="resumo-resultados-oportunidades" aria-live="polite">0 oportunidades encontradas.</span>
+          </div>
+
+          <!-- Tabela de oportunidades compatíveis -->
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-oportunidades" aria-labelledby="titulo-lista-oportunidades">
+              <thead>
+                <tr>
+                  <th scope="col">Oportunidade</th>
+                  <th scope="col">Organização</th>
+                  <th scope="col">Modalidade e local</th>
+                  <th scope="col">Compatibilidade geral</th>
+                  <th scope="col">Compatibilidade técnica</th>
+                  <th scope="col">Compatibilidade cultural</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-tabela-oportunidades">
+                <tr>
+                  <td colspan="7">Nenhuma oportunidade disponível no momento.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Paginação das oportunidades -->
+          <nav class="paginacao" id="paginacao-oportunidades" aria-label="Paginação das oportunidades">
+            <button type="button" class="botao botao-secundario" id="botao-pagina-anterior" disabled>Anterior</button>
+            <span class="descricao-progresso" id="pagina-atual" aria-live="polite">Página 1 de 1</span>
+            <button type="button" class="botao botao-secundario" id="botao-proxima-pagina" disabled>Próxima</button>
+          </nav>
+        </section>
+
+        <!-- MINHAS CANDIDATURAS -->
+        <section class="cartao" aria-labelledby="titulo-minhas-candidaturas">
+          <h2 class="titulo-secao" id="titulo-minhas-candidaturas">Minhas candidaturas</h2>
+          <p>Acompanhe a situação das candidaturas realizadas e consulte os registros de compatibilidade de cada processo seletivo.</p>
+
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-minhas-candidaturas" aria-labelledby="titulo-minhas-candidaturas">
+              <thead>
+                <tr>
+                  <th scope="col">Oportunidade</th>
+                  <th scope="col">Organização</th>
+                  <th scope="col">Data da candidatura</th>
+                  <th scope="col">Compatibilidade</th>
+                  <th scope="col">Situação do processo</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-minhas-candidaturas">
+                <tr>
+                  <td colspan="6">Você ainda não realizou nenhuma candidatura.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODELO DE REGISTRO DE OPORTUNIDADE -->
+    <template id="modelo-registro-oportunidade">
+      <tr>
+        <td>
+          <strong data-campo="titulo-vaga"></strong>
+          <p class="orientacao-campo" data-campo="nivel-contratacao"></p>
+        </td>
+        <td data-campo="nome-organizacao"></td>
+        <td data-campo="modalidade-local"></td>
+        <td>
+          <strong data-campo="compatibilidade-geral">Não calculada</strong>
+        </td>
+        <td data-campo="compatibilidade-tecnica">Não calculada</td>
+        <td data-campo="compatibilidade-cultural">Não calculada</td>
+        <td>
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-secundario" data-acao="visualizar-vaga">Detalhes</button>
+            <button type="button" class="botao botao-secundario" data-acao="analisar-compatibilidade">Compatibilidade</button>
+            <button type="button" class="botao botao-principal" data-acao="candidatar">Candidatar-se</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE REGISTRO DE CANDIDATURA -->
+    <template id="modelo-registro-candidatura">
+      <tr>
+        <td data-campo="titulo-vaga"></td>
+        <td data-campo="nome-organizacao"></td>
+        <td data-campo="data-candidatura"></td>
+        <td data-campo="compatibilidade-registrada"></td>
+        <td>
+          <span class="status" data-campo="situacao-candidatura"></span>
+        </td>
+        <td>
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-secundario" data-acao="visualizar-vaga">Detalhes</button>
+            <button type="button" class="botao botao-secundario" data-acao="analisar-compatibilidade">Compatibilidade</button>
+            <button type="button" class="botao botao-secundario" data-acao="cancelar-candidatura">Cancelar</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <!-- JANELA DE DETALHES DA OPORTUNIDADE -->
+    <dialog class="janela-dialogo" id="dialogo-detalhes-vaga" aria-labelledby="titulo-dialogo-vaga">
+      <h2 class="titulo-secao" id="titulo-dialogo-vaga">Detalhes da oportunidade</h2>
+
+      <!-- Identificação da vaga e da organização -->
+      <div class="grupo-formulario">
+        <h3 id="detalhe-titulo-vaga">Título da oportunidade</h3>
+        <p id="detalhe-nome-organizacao"></p>
+        <p id="detalhe-modalidade-local"></p>
+        <p id="detalhe-contratacao-remuneracao"></p>
+        <p id="detalhe-reputacao-organizacao" class="orientacao-campo"></p>
+      </div>
+
+      <!-- Responsabilidades e objetivos -->
+      <div class="grupo-formulario">
+        <h3>Responsabilidades e objetivos da função</h3>
+        <p id="detalhe-responsabilidades-vaga"></p>
+      </div>
+
+      <!-- Competências e requisitos -->
+      <div class="grupo-formulario">
+        <h3>Requisitos obrigatórios</h3>
+        <ul class="lista-registros" id="detalhe-requisitos-obrigatorios"></ul>
+      </div>
+
+      <div class="grupo-formulario">
+        <h3>Requisitos desejáveis</h3>
+        <ul class="lista-registros" id="detalhe-requisitos-desejaveis"></ul>
+      </div>
+
+      <!-- Acessibilidade e benefícios -->
+      <div class="grupo-formulario">
+        <h3>Benefícios e acessibilidade</h3>
+        <p id="detalhe-beneficios-vaga"></p>
+        <p id="detalhe-acessibilidade-vaga"></p>
+      </div>
+
+      <!-- Ações do diálogo -->
+      <form class="formulario" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="fechar">Fechar</button>
+          <button type="button" class="botao botao-principal" id="botao-candidatar-detalhes">Candidatar-se a esta oportunidade</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JANELA DE ANÁLISE EXPLICATIVA DE COMPATIBILIDADE -->
+    <dialog class="janela-dialogo" id="dialogo-analise-compatibilidade" aria-labelledby="titulo-dialogo-compatibilidade">
+      <h2 class="titulo-secao" id="titulo-dialogo-compatibilidade">Análise de compatibilidade profissional</h2>
+      <p id="compatibilidade-identificacao-vaga"></p>
+
+      <!-- Dimensões avaliadas -->
+      <div class="grupo-formulario">
+        <h3>Indicadores por dimensão</h3>
+
+        <div class="grupo-campo">
+          <div class="cabecalho-cartao">
+            <span>Compatibilidade técnica</span>
+            <strong id="valor-compatibilidade-tecnica">0%</strong>
+          </div>
+          <progress class="barra-progresso" id="progresso-compatibilidade-tecnica" value="0" max="100"></progress>
+        </div>
+
+        <div class="grupo-campo">
+          <div class="cabecalho-cartao">
+            <span>Compatibilidade comportamental</span>
+            <strong id="valor-compatibilidade-comportamental">0%</strong>
+          </div>
+          <progress class="barra-progresso" id="progresso-compatibilidade-comportamental" value="0" max="100"></progress>
+        </div>
+
+        <div class="grupo-campo">
+          <div class="cabecalho-cartao">
+            <span>Compatibilidade cultural</span>
+            <strong id="valor-compatibilidade-cultural">0%</strong>
+          </div>
+          <progress class="barra-progresso" id="progresso-compatibilidade-cultural" value="0" max="100"></progress>
+        </div>
+
+        <div class="grupo-campo">
+          <div class="cabecalho-cartao">
+            <span>Formação, experiências, idiomas e interesses</span>
+            <strong id="valor-compatibilidade-complementar">0%</strong>
+          </div>
+          <progress class="barra-progresso" id="progresso-compatibilidade-complementar" value="0" max="100"></progress>
+        </div>
+      </div>
+
+      <!-- Conhecimentos compatíveis -->
+      <div class="grupo-formulario">
+        <h3>Conhecimentos compatíveis</h3>
+        <ul class="lista-registros" id="lista-conhecimentos-compativeis"></ul>
+      </div>
+
+      <!-- Lacunas identificadas e sugestões de desenvolvimento -->
+      <div class="grupo-formulario">
+        <h3>Lacunas de conhecimento e recomendações</h3>
+        <ul class="lista-registros" id="lista-lacunas-vaga"></ul>
+      </div>
+
+      <p class="orientacao-campo">Os percentuais são indicadores explicáveis de apoio à decisão humana e diferenciam conhecimentos autodeclarados, validados e informações ainda não preenchidas.</p>
+
+      <!-- Fechamento do diálogo -->
+      <form class="formulario" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario">Fechar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JANELA DE CONFIRMAÇÃO DE CANDIDATURA -->
+    <dialog class="janela-dialogo" id="dialogo-confirmar-candidatura" aria-labelledby="titulo-confirmar-candidatura">
+      <h2 class="titulo-secao" id="titulo-confirmar-candidatura">Confirmar candidatura</h2>
+      <p id="confirmacao-vaga-selecionada">Confirme o envio da sua candidatura para esta oportunidade profissional.</p>
+
+      <!-- Formulário de envio da candidatura -->
+      <form class="formulario" id="formulario-candidatura" method="post" action="candidatar-vaga.php">
+        <input type="hidden" id="id-vaga-candidatura" name="id_vaga" value="" />
+
+        <!-- MENSAGEM COMPLEMENTAR OPCIONAL -->
+        <div class="grupo-campo">
+          <label for="mensagem-apresentacao">Mensagem de apresentação (opcional)</label>
+          <textarea
+            id="mensagem-apresentacao"
+            name="mensagem_apresentacao"
+            rows="4"
+            maxlength="1000"
+            placeholder="Destaque interesses, experiências ou conhecimentos relevantes para esta oportunidade."
+          ></textarea>
+        </div>
+
+        <!-- NECESSIDADE DE ACESSIBILIDADE NO PROCESSO SELETIVO -->
+        <div class="grupo-campo">
+          <label for="adaptacao-processo-seletivo">Necessita de alguma adaptação de acessibilidade nas etapas do processo seletivo? (opcional)</label>
+          <textarea
+            id="adaptacao-processo-seletivo"
+            name="adaptacao_processo_seletivo"
+            rows="3"
+            maxlength="500"
+            placeholder="Informe recursos de acessibilidade ou comunicação necessários, caso deseje."
+          ></textarea>
+        </div>
+
+        <!-- CIÊNCIA DO COMPARTILHAMENTO DE PERFIL -->
+        <div class="grupo-termos">
+          <input type="checkbox" id="aceite-compartilhamento-vaga" name="aceite_compartilhamento" value="1" required />
+          <label for="aceite-compartilhamento-vaga">
+            Autorizo o compartilhamento do meu perfil profissional consolidado com a organização responsável por esta vaga, mantendo protegidos meus documentos pessoais e gravações integrais conforme
+            a
+            <a href="../politica-privacidade.html">Política de Privacidade</a>.
+          </label>
+        </div>
+
+        <div class="mensagem-formulario" id="mensagem-candidatura" aria-live="polite"></div>
+
+        <div class="botoes-formulario">
+          <button type="button" class="botao botao-secundario" id="botao-cancelar-dialogo-candidatura">Cancelar</button>
+          <button type="submit" class="botao botao-principal" id="botao-enviar-candidatura">Confirmar candidatura</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JANELA DE CANCELAMENTO DE CANDIDATURA -->
+    <dialog class="janela-dialogo" id="dialogo-cancelar-candidatura" aria-labelledby="titulo-cancelar-candidatura">
+      <h2 class="titulo-secao" id="titulo-cancelar-candidatura">Cancelar candidatura</h2>
+      <p>Deseja encerrar sua participação nesta oportunidade profissional?</p>
+      <p class="orientacao-campo">O registro histórico da candidatura será preservado conforme as regras de auditoria da plataforma.</p>
+
+      <form class="formulario" id="formulario-cancelar-candidatura" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="manter">Manter candidatura</button>
+          <button type="submit" class="botao botao-principal" value="confirmar">Confirmar cancelamento</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>
+
+<!-- DICIONÁRIO DE ELEMENTOS E ATRIBUTOS HTML
+    DOCTYPE: informa ao navegador que o documento utiliza HTML5.
+    html: representa o elemento principal do documento HTML.
+    lang: define o idioma principal da página.
+    head: armazena metadados, título e vínculo do CSS.
+    meta: informa codificação de caracteres, viewport e descrição.
+    title: define o título exibido na aba do navegador.
+    link: vincula o arquivo compartilhado de estilos CSS.
+    body: contém todo o conteúdo visível da página.
+    header: estrutura o cabeçalho da área interna do candidato.
+    aside: agrupa o menu lateral de navegação.
+    nav: identifica áreas de navegação e paginação.
+    main: concentra o conteúdo principal das oportunidades profissionais.
+    section: organiza o conteúdo em seções temáticas.
+    article: representa cartões de indicadores independentes.
+    h1 a h3: estruturam a hierarquia de títulos.
+    p: exibe textos explicativos e orientações.
+    strong: destaca títulos, percentuais e números relevantes.
+    span: exibe indicadores de estado e textos curtos.
+    a: cria links de navegação interna e institucional.
+    button: aciona filtros, paginação, diálogos e ações de candidatura.
+    form: agrupa filtros de busca e formulários de candidatura.
+    label: associa rótulos acessíveis aos campos do formulário.
+    input: permite busca textual, checkbox de ciência e armazenamento de identificadores ocultos.
+    select e option: permitem filtrar oportunidades por critérios estruturados.
+    textarea: permite inserir textos complementares de apresentação e acessibilidade.
+    progress: apresenta visualmente os percentuais de compatibilidade por dimensão.
+    ul e li: listam requisitos, conhecimentos compatíveis e lacunas de desenvolvimento.
+    table, thead, tbody, tr, th e td: estruturam as tabelas de oportunidades e candidaturas.
+    template: armazena modelos HTML reutilizáveis para renderização dinâmica pelo JavaScript.
+    dialog: cria janelas modais nativas para detalhes, compatibilidade e confirmação.
+    footer: estrutura o rodapé institucional.
+    script: vincula o arquivo JavaScript compartilhado.
+    aria-label e aria-labelledby: oferecem contexto acessível a leitores de tela.
+    aria-current: identifica a página ativa no menu lateral.
+    aria-live: anuncia atualizações dinâmicas de resultados e mensagens.
+    data-campo e data-acao: identificam dados e ações manipuladas pelo JavaScript.
+-->

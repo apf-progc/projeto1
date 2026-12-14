@@ -1,0 +1,390 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Gerenciamento de Vagas</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Gerencie as oportunidades profissionais cadastradas pela sua empresa e acompanhe os processos seletivos." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome da empresa será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área da empresa</span>
+          <span class="nome-usuario" id="nome-usuario">Empresa</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <!-- Agrupa o menu lateral e o conteúdo principal da página -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <!-- Área de navegação da empresa -->
+        <nav class="navegacao-painel" aria-label="Menu da empresa">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-empresa.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- INFORMAÇÕES DA EMPRESA -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Minha empresa</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-empresariais.html" class="item-menu">Dados empresariais</a>
+              </li>
+              <li>
+                <a href="perfil-institucional.html" class="item-menu">Perfil institucional</a>
+              </li>
+              <li>
+                <a href="cultura-organizacional.html" class="item-menu">Cultura organizacional</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="cadastro-vaga.html" class="item-menu">Cadastrar vagas</a>
+              </li>
+              <li>
+                <!-- ativo identifica visualmente a página atual -->
+                <!-- aria-current informa qual página está aberta -->
+                <a href="gerenciar-vagas.html" class="item-menu ativo" aria-current="page">Gerenciar vagas</a>
+              </li>
+              <li>
+                <a href="candidatos.html" class="item-menu">Candidatos</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <!-- O encerramento da sessão será implementado posteriormente no PHP -->
+          <div class="grupo-menu">
+            <a href="login-empresa.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Gerenciar vagas</h1>
+          <p>Acompanhe as oportunidades profissionais cadastradas e gerencie os processos seletivos da sua organização.</p>
+        </section>
+
+        <!-- INDICADORES DAS VAGAS -->
+        <section class="secao-indicadores" aria-labelledby="titulo-indicadores">
+          <h2 class="titulo-secao" id="titulo-indicadores">Resumo das oportunidades</h2>
+
+          <!-- Organiza os cartões de indicadores -->
+          <div class="grade-indicadores">
+            <!-- TOTAL DE VAGAS CADASTRADAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Vagas cadastradas</h3>
+              <strong class="valor-indicador" id="total-vagas-cadastradas">0</strong>
+              <p class="descricao-indicador">Total de oportunidades registradas</p>
+            </article>
+
+            <!-- TOTAL DE VAGAS ABERTAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Vagas abertas</h3>
+              <strong class="valor-indicador" id="total-vagas-abertas">0</strong>
+              <p class="descricao-indicador">Recebendo inscrições</p>
+            </article>
+
+            <!-- TOTAL DE VAGAS SUSPENSAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Vagas suspensas</h3>
+              <strong class="valor-indicador" id="total-vagas-suspensas">0</strong>
+              <p class="descricao-indicador">Temporariamente interrompidas</p>
+            </article>
+
+            <!-- TOTAL DE VAGAS ENCERRADAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Vagas encerradas</h3>
+              <strong class="valor-indicador" id="total-vagas-encerradas">0</strong>
+              <p class="descricao-indicador">Inscrições finalizadas</p>
+            </article>
+
+            <!-- TOTAL DE RASCUNHOS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Rascunhos</h3>
+              <strong class="valor-indicador" id="total-vagas-rascunho">0</strong>
+              <p class="descricao-indicador">Oportunidades não publicadas</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- FILTROS DE PESQUISA -->
+        <section class="cartao" aria-labelledby="titulo-filtros">
+          <h2 class="titulo-secao" id="titulo-filtros">Pesquisar oportunidades</h2>
+
+          <!-- FORMULÁRIO DE PESQUISA -->
+          <!-- method get permite enviar os parâmetros de pesquisa pela URL -->
+          <form class="formulario" id="formulario-filtros-vagas" method="get" action="gerenciar-vagas.html">
+            <!-- PESQUISA PELO TÍTULO DA VAGA -->
+            <div class="grupo-campo">
+              <label for="pesquisa-vaga">Pesquisar vaga</label>
+
+              <!-- type search identifica um campo destinado à pesquisa -->
+              <input type="search" id="pesquisa-vaga" name="pesquisa_vaga" placeholder="Digite o título da vaga" maxlength="150" />
+            </div>
+
+            <!-- FILTROS DE SITUAÇÃO E DEPARTAMENTO -->
+            <div class="linha-formulario">
+              <!-- SITUAÇÃO DA VAGA -->
+              <div class="grupo-campo">
+                <label for="situacao-vaga">Situação da vaga</label>
+                <select id="situacao-vaga" name="situacao_vaga">
+                  <option value="">Todas as situações</option>
+                  <option value="rascunho">Rascunho</option>
+                  <option value="programada">Programada</option>
+                  <option value="aberta">Aberta</option>
+                  <option value="suspensa">Suspensa</option>
+                  <option value="encerrada">Encerrada</option>
+                  <option value="cancelada">Cancelada</option>
+                </select>
+              </div>
+
+              <!-- DEPARTAMENTO -->
+              <div class="grupo-campo">
+                <label for="departamento">Departamento</label>
+
+                <!-- As opções serão recuperadas posteriormente do banco de dados -->
+                <select id="departamento" name="departamento">
+                  <option value="">Todos os departamentos</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- FILTROS DE CONTRATO E MODALIDADE -->
+            <div class="linha-formulario">
+              <!-- TIPO DE CONTRATO -->
+              <div class="grupo-campo">
+                <label for="tipo-contrato">Tipo de contrato</label>
+                <select id="tipo-contrato" name="tipo_contrato">
+                  <option value="">Todos os contratos</option>
+                  <option value="clt">CLT</option>
+                  <option value="pj">Pessoa jurídica</option>
+                  <option value="estagio">Estágio</option>
+                  <option value="aprendizagem">Aprendizagem</option>
+                  <option value="temporario">Temporário</option>
+                  <option value="estatutario">Estatutário</option>
+                  <option value="autonomo">Autônomo</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- MODALIDADE DE TRABALHO -->
+              <div class="grupo-campo">
+                <label for="modalidade-trabalho">Modalidade de trabalho</label>
+                <select id="modalidade-trabalho" name="modalidade_trabalho">
+                  <option value="">Todas as modalidades</option>
+                  <option value="presencial">Presencial</option>
+                  <option value="hibrido">Híbrido</option>
+                  <option value="remoto">Remoto</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- ORDENAÇÃO DOS RESULTADOS -->
+            <div class="grupo-campo">
+              <label for="ordenacao-vagas">Ordenar resultados</label>
+              <select id="ordenacao-vagas" name="ordenacao_vagas">
+                <option value="recentes">Mais recentes</option>
+                <option value="antigas">Mais antigas</option>
+                <option value="titulo_asc">Título de A a Z</option>
+                <option value="titulo_desc">Título de Z a A</option>
+                <option value="mais_candidatos">Maior número de candidatos</option>
+                <option value="encerramento_proximo">Encerramento mais próximo</option>
+              </select>
+            </div>
+
+            <!-- BOTÕES DO FORMULÁRIO -->
+            <div class="botoes-formulario">
+              <!-- LIMPAR FILTROS -->
+              <!-- type reset restaura os valores iniciais dos campos -->
+              <button type="reset" class="botao botao-secundario" id="botao-limpar-filtros">Limpar filtros</button>
+
+              <!-- APLICAR FILTROS -->
+              <!-- A pesquisa será implementada posteriormente -->
+              <button type="submit" class="botao botao-principal" id="botao-pesquisar-vagas" disabled>Pesquisar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- LISTAGEM DAS VAGAS -->
+        <section class="cartao" aria-labelledby="titulo-lista-vagas">
+          <!-- CABEÇALHO DA LISTAGEM -->
+          <div class="cabecalho-cartao">
+            <h2 class="titulo-secao" id="titulo-lista-vagas">Minhas vagas</h2>
+            <a href="cadastro-vaga.html" class="botao botao-principal">Cadastrar nova vaga</a>
+          </div>
+
+          <!-- QUANTIDADE DE RESULTADOS -->
+          <!-- O conteúdo será atualizado após a aplicação dos filtros -->
+          <p class="descricao-progresso" id="total-resultados-vagas" aria-live="polite">0 vagas encontradas.</p>
+
+          <!-- CONTAINER DA TABELA -->
+          <!-- Permite organizar a tabela em dispositivos com telas menores -->
+          <div class="container-tabela">
+            <!-- TABELA DE VAGAS -->
+            <!-- table permite apresentar informações organizadas em linhas e colunas -->
+            <table class="tabela-registros" id="tabela-vagas" aria-labelledby="titulo-lista-vagas">
+              <!-- CABEÇALHO DA TABELA -->
+              <!-- thead agrupa as linhas do cabeçalho -->
+              <thead>
+                <tr>
+                  <th scope="col">Código</th>
+                  <th scope="col">Título da vaga</th>
+                  <th scope="col">Departamento</th>
+                  <th scope="col">Modalidade</th>
+                  <th scope="col">Candidatos</th>
+                  <th scope="col">Encerramento</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+
+              <!-- CORPO DA TABELA -->
+              <!-- Os registros serão recuperados posteriormente do banco de dados -->
+              <tbody id="lista-vagas">
+                <tr>
+                  <!-- colspan permite ocupar mais de uma coluna da tabela -->
+                  <td colspan="8">Nenhuma vaga cadastrada.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ÁREA DE MENSAGENS -->
+          <div class="mensagem-formulario" id="mensagem-gerenciar-vagas" aria-live="polite"></div>
+
+          <!-- PAGINAÇÃO DOS RESULTADOS -->
+          <!-- Permite distribuir os registros em diferentes páginas -->
+          <nav class="paginacao" id="paginacao-vagas" aria-label="Paginação das vagas">
+            <!-- PÁGINA ANTERIOR -->
+            <button type="button" class="botao botao-secundario" id="botao-pagina-anterior" disabled>Anterior</button>
+
+            <!-- IDENTIFICAÇÃO DA PÁGINA ATUAL -->
+            <span class="descricao-progresso" id="pagina-atual" aria-live="polite">Página 1 de 1</span>
+
+            <!-- PRÓXIMA PÁGINA -->
+            <button type="button" class="botao botao-secundario" id="botao-proxima-pagina" disabled>Próxima</button>
+          </nav>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODELO DE REGISTRO DA VAGA -->
+    <!-- template armazena uma estrutura HTML que não é exibida inicialmente -->
+    <!-- O JavaScript utilizará essa estrutura para inserir os registros na tabela -->
+    <template id="modelo-registro-vaga">
+      <tr>
+        <td data-campo="codigo-vaga"></td>
+        <td data-campo="titulo-vaga"></td>
+        <td data-campo="departamento"></td>
+        <td data-campo="modalidade-trabalho"></td>
+        <td data-campo="total-candidatos"></td>
+        <td data-campo="data-encerramento"></td>
+
+        <!-- SITUAÇÃO DA VAGA -->
+        <td>
+          <span class="status" data-campo="situacao-vaga"></span>
+        </td>
+
+        <!-- AÇÕES DISPONÍVEIS -->
+        <td>
+          <div class="botoes-formulario">
+            <!-- VISUALIZAR VAGA -->
+            <button type="button" class="botao botao-secundario" data-acao="visualizar">Visualizar</button>
+
+            <!-- EDITAR VAGA -->
+            <button type="button" class="botao botao-secundario" data-acao="editar">Editar</button>
+
+            <!-- VISUALIZAR CANDIDATOS -->
+            <button type="button" class="botao botao-secundario" data-acao="candidatos">Candidatos</button>
+
+            <!-- ANALISAR COMPATIBILIDADE -->
+            <button type="button" class="botao botao-principal" data-acao="compatibilidade">Compatibilidade</button>
+
+            <!-- ALTERAR A SITUAÇÃO DA VAGA -->
+            <button type="button" class="botao botao-secundario" data-acao="publicar" hidden disabled>Publicar</button>
+            <button type="button" class="botao botao-secundario" data-acao="suspender" hidden disabled>Suspender</button>
+            <button type="button" class="botao botao-secundario" data-acao="reativar" hidden disabled>Reativar</button>
+            <button type="button" class="botao botao-secundario" data-acao="encerrar" hidden disabled>Encerrar</button>
+            <button type="button" class="botao botao-secundario" data-acao="cancelar" hidden disabled>Cancelar vaga</button>
+            <button type="button" class="botao botao-secundario" data-acao="excluir" hidden disabled>Excluir rascunho</button>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <!-- JANELA DE CONFIRMAÇÃO -->
+    <!-- dialog representa uma janela de diálogo -->
+    <!-- Será utilizada para confirmar alterações na situação das vagas -->
+    <dialog class="janela-dialogo" id="dialogo-confirmacao" aria-labelledby="titulo-confirmacao">
+      <!-- TÍTULO DA JANELA -->
+      <h2 class="titulo-secao" id="titulo-confirmacao">Confirmar ação</h2>
+
+      <!-- MENSAGEM DE CONFIRMAÇÃO -->
+      <!-- O conteúdo será definido conforme a ação selecionada -->
+      <p id="texto-confirmacao">Deseja realmente realizar esta ação?</p>
+
+      <!-- FORMULÁRIO DE CONFIRMAÇÃO -->
+      <!-- method dialog permite fechar a janela sem enviar uma requisição -->
+      <form class="formulario" id="formulario-confirmacao" method="dialog">
+        <!-- BOTÕES DE CONFIRMAÇÃO -->
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="cancelar">Cancelar</button>
+          <button type="submit" class="botao botao-principal" value="confirmar">Confirmar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

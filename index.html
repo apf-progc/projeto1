@@ -1,0 +1,160 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Gestão do Conhecimento Organizacional</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Plataforma de Gestão do Conhecimento Organizacional aplicada ao mapeamento de competências e ao direcionamento de talentos." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+
+  <body>
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <!-- Direciona o usuário para a página inicial -->
+          <a href="index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+        <!-- nav identifica uma área de navegação -->
+        <!-- aria-label identifica a finalidade do elemento para os recursos de acessibilidade -->
+        <nav class="menu" aria-label="Menu principal">
+          <!-- ul é utilizada para criar uma lista não ordenada -->
+          <!-- li representa cada elemento da lista -->
+          <ul class="lista-menu">
+            <li><a href="#quem-somos">Quem somos</a></li>
+            <li><a href="#missao">Nossa missão</a></li>
+            <li><a href="#valores">Valores</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+
+        <!-- ÁREA DE ACESSO -->
+        <div class="acesso">
+          <!-- ACESSO DO CANDIDATO -->
+          <!-- details permite criar uma área de conteúdo expansível -->
+          <details class="menu-acesso">
+            <!-- summary apresenta o título clicável da área expansível -->
+            <!-- Reutilizando as classes compartilhadas dos botões -->
+            <summary class="botao botao-secundario">Candidatos</summary>
+
+            <!-- OPÇÕES DE ACESSO DO CANDIDATO -->
+            <div class="opcoes-acesso">
+              <a href="candidato/login-candidato.html">Entrar</a>
+              <a href="candidato/cadastro-candidato.html">Criar meu perfil</a>
+            </div>
+          </details>
+
+          <!-- ACESSO DA EMPRESA -->
+          <details class="menu-acesso">
+            <!-- Reutilizando as classes compartilhadas dos botões -->
+            <summary class="botao botao-principal">Empresas</summary>
+
+            <!-- OPÇÕES DE ACESSO DA EMPRESA -->
+            <div class="opcoes-acesso">
+              <a href="organizacao/login-empresa.html">Entrar</a>
+              <a href="organizacao/cadastro-empresa.html">Cadastrar empresa</a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal">
+      <!-- BANNER PRINCIPAL -->
+      <!-- section permite organizar o conteúdo da página em seções temáticas -->
+      <!-- id identifica a seção de maneira única dentro do HTML -->
+      <!-- aria-labelledby relaciona a seção ao título que a identifica -->
+      <section class="banner-principal" id="inicio" aria-labelledby="titulo-banner">
+        <!-- Container responsável por organizar os elementos do banner -->
+        <div class="container-banner">
+          <!-- CONTEÚDO TEXTUAL DO BANNER -->
+          <div class="conteudo-banner">
+            <!-- Identificação da área de atuação da empresa -->
+            <span class="identificacao-banner">Gestão Inteligente do Conhecimento</span>
+
+            <!-- h1 representa o título principal da página -->
+            <h1 id="titulo-banner">Conectando competências a oportunidades, talentos a propósitos.</h1>
+
+            <!-- p representa um parágrafo -->
+            <p class="descricao-banner">Identifique seus conhecimentos, mapeie suas competências e encontre oportunidades profissionais alinhadas ao seu perfil.</p>
+
+            <!-- BOTÕES DO BANNER -->
+            <div class="botoes-banner">
+              <!-- Direciona o candidato para a página de cadastro -->
+              <a href="candidato/cadastro-candidato.html" class="botao botao-principal">Criar meu perfil</a>
+
+              <!-- Direciona o usuário para a seção de soluções -->
+              <a href="#contato" class="botao botao-secundario">Soluções para empresas</a>
+            </div>
+          </div>
+
+          <!-- IMAGEM DO BANNER -->
+          <div class="imagem-banner">
+            <!-- img permite inserir uma imagem -->
+            <!-- src informa o caminho e o nome do arquivo -->
+            <!-- alt apresenta uma descrição alternativa da imagem -->
+            <img src="assets/images/conhecimento.jpeg" alt="Representação da conexão entre conhecimentos, competências e oportunidades profissionais." />
+          </div>
+        </div>
+      </section>
+
+      <section class="secao-institucional" id="quem-somos" aria-labelledby="titulo-quem-somos">
+        <div class="container-secao">
+          <h2 id="titulo-quem-somos">Quem somos</h2>
+          <p>A Ânamo Intelligence é uma plataforma voltada à gestão do conhecimento organizacional, ao mapeamento de competências e ao direcionamento de talentos.</p>
+        </div>
+      </section>
+
+      <section class="secao-institucional secao-suave" id="missao" aria-labelledby="titulo-missao">
+        <div class="container-secao">
+          <h2 id="titulo-missao">Nossa missão</h2>
+          <p>Conectar pessoas e organizações por meio de competências valorizadas, oportunidades alinhadas e decisões profissionais fundamentadas em conhecimento.</p>
+        </div>
+      </section>
+
+      <section class="secao-institucional" id="valores" aria-labelledby="titulo-valores">
+        <div class="container-secao">
+          <h2 id="titulo-valores">Valores</h2>
+          <p>Atuamos com ética, transparência, inclusão, responsabilidade no tratamento de dados e compromisso com o desenvolvimento de pessoas e organizações.</p>
+        </div>
+      </section>
+
+      <section class="secao-institucional secao-contato" id="contato" aria-labelledby="titulo-contato">
+        <div class="container-secao">
+          <h2 id="titulo-contato">Contato</h2>
+          <p>Conheça nossas soluções para empresas e candidatos ou fale conosco para saber como a Ânamo Intelligence pode apoiar sua organização.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <!-- Reutilizando a estrutura compartilhada das demais páginas -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="assets/js/script.js"></script>
+  </body>
+</html>

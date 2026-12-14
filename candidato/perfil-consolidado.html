@@ -1,0 +1,523 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Perfil Consolidado</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Consulte seu passaporte digital de conhecimentos, competências autodeclaradas, validações técnicas, perfil comportamental e evolução profissional." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome do candidato será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-candidato.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-pessoais.html" class="item-menu">Dados pessoais</a>
+              </li>
+              <li>
+                <a href="perfil-profissional.html" class="item-menu">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu">Experiências profissionais</a>
+              </li>
+              <li>
+                <a href="idiomas.html" class="item-menu">Idiomas</a>
+              </li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu">Competências técnicas</a>
+              </li>
+              <li>
+                <a href="competencias-comportamentais.html" class="item-menu">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <!-- ativo identifica visualmente a página atual -->
+                <!-- aria-current informa qual página está aberta -->
+                <a href="perfil-consolidado.html" class="item-menu ativo" aria-current="page">Perfil consolidado</a>
+              </li>
+              <li>
+                <span class="item-menu item-bloqueado" id="menu-oportunidades" aria-disabled="true">Oportunidades profissionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <!-- O encerramento da sessão será implementado posteriormente no PHP -->
+          <div class="grupo-menu">
+            <a href="login-candidato.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Perfil consolidado</h1>
+          <p>Visualize seu passaporte digital de conhecimentos, distinguindo competências autodeclaradas, evidências registradas e validações técnicas concluídas.</p>
+        </section>
+
+        <!-- CONCLUSÃO E PRIVACIDADE DO PASSAPORTE -->
+        <section class="cartao" aria-labelledby="titulo-status-passaporte">
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-status-passaporte">Passaporte de conhecimentos</h2>
+            <span class="status status-pendente" id="status-perfil-consolidado">Em construção</span>
+          </div>
+
+          <!-- Progresso geral do preenchimento das etapas -->
+          <div class="cabecalho-cartao">
+            <span class="descricao-progresso" id="descricao-progresso-consolidado">0 de 7 etapas concluídas.</span>
+            <strong class="percentual-progresso" id="percentual-perfil-consolidado">0%</strong>
+          </div>
+
+          <progress class="barra-progresso" id="barra-progresso-consolidado" value="0" max="100" aria-label="Percentual de conclusão do perfil consolidado"></progress>
+
+          <p class="orientacao-campo">
+            Somente informações pertinentes à finalidade profissional são apresentadas às organizações autorizadas. Documentos pessoais, CPF, endereço residencial e gravações integrais permanecem
+            protegidos conforme a
+            <a href="../politica-privacidade.html">Política de Privacidade</a>.
+          </p>
+
+          <!-- Ações principais do passaporte -->
+          <div class="botoes-formulario">
+            <a href="painel-candidato.html" class="botao botao-secundario">Atualizar etapas do perfil</a>
+            <button type="button" class="botao botao-secundario" id="botao-privacidade-perfil">Ver regras de visibilidade</button>
+            <button type="button" class="botao botao-secundario" id="botao-imprimir-perfil">Imprimir resumo</button>
+            <a href="oportunidades-profissionais.html" class="botao botao-principal" id="link-acessar-oportunidades">Explorar oportunidades</a>
+          </div>
+        </section>
+
+        <!-- INDICADORES DO CONHECIMENTO CONSOLIDADO -->
+        <section class="secao-indicadores" aria-labelledby="titulo-indicadores-consolidados">
+          <h2 class="titulo-secao" id="titulo-indicadores-consolidados">Indicadores do seu conhecimento</h2>
+
+          <div class="grade-indicadores">
+            <!-- FORMAÇÕES E CERTIFICAÇÕES -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Formações e certificações</h3>
+              <strong class="valor-indicador" id="total-formacoes-consolidadas">0</strong>
+              <p class="descricao-indicador">Formações, cursos, certificações e pesquisas</p>
+            </article>
+
+            <!-- EXPERIÊNCIAS E PROJETOS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Experiências profissionais</h3>
+              <strong class="valor-indicador" id="total-experiencias-consolidadas">0</strong>
+              <p class="descricao-indicador">Atuações formais, práticas e projetos</p>
+            </article>
+
+            <!-- IDIOMAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Idiomas mapeados</h3>
+              <strong class="valor-indicador" id="total-idiomas-consolidados">0</strong>
+              <p class="descricao-indicador">Idiomas cadastrados no perfil</p>
+            </article>
+
+            <!-- COMPETÊNCIAS TÉCNICAS DECLARADAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Competências técnicas</h3>
+              <strong class="valor-indicador" id="total-tecnicas-declaradas">0</strong>
+              <p class="descricao-indicador">Conhecimentos técnicos autodeclarados</p>
+            </article>
+
+            <!-- COMPETÊNCIAS TÉCNICAS VALIDADAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Competências validadas</h3>
+              <strong class="valor-indicador" id="total-tecnicas-validadas">0</strong>
+              <p class="descricao-indicador">Domínios confirmados em avaliação</p>
+            </article>
+
+            <!-- COMPETÊNCIAS COMPORTAMENTAIS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Perfil comportamental</h3>
+              <strong class="valor-indicador" id="total-comportamentais-consolidadas">0</strong>
+              <p class="descricao-indicador">Competências comportamentais mapeadas</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- IDENTIFICAÇÃO PROFISSIONAL E INTERESSES -->
+        <section class="cartao" aria-labelledby="titulo-identificacao-profissional">
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-identificacao-profissional">Identificação profissional e interesses</h2>
+            <a href="perfil-profissional.html" class="botao botao-secundario">Editar perfil profissional</a>
+          </div>
+
+          <!-- Síntese profissional carregada a partir do banco de dados -->
+          <div class="grupo-formulario">
+            <h3 id="perfil-nome-completo">Nome do candidato</h3>
+            <p id="perfil-titulo-profissional">Título profissional: aguardando preenchimento.</p>
+            <p id="perfil-localizacao">Localização: aguardando preenchimento.</p>
+            <p id="perfil-resumo">Resumo profissional: complete a etapa de perfil profissional para apresentar sua trajetória e seus objetivos.</p>
+          </div>
+
+          <div class="linha-formulario">
+            <div class="grupo-campo">
+              <h3>Objetivos e interesses</h3>
+              <p id="perfil-objetivos">Não informado.</p>
+            </div>
+
+            <div class="grupo-campo">
+              <h3>Modalidade e disponibilidade</h3>
+              <p id="perfil-disponibilidade">Não informado.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- COMPETÊNCIAS TÉCNICAS CONSOLIDADAS -->
+        <section class="cartao" aria-labelledby="titulo-competencias-tecnicas-consolidadas">
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-competencias-tecnicas-consolidadas">Competências técnicas</h2>
+            <a href="competencias-tecnicas.html" class="botao botao-secundario">Gerenciar competências</a>
+          </div>
+
+          <p class="orientacao-campo">O sistema apresenta separadamente o nível autodeclarado, o nível avaliado e o nível validado. A ausência de avaliação não representa ausência de conhecimento.</p>
+
+          <!-- Filtros para consulta rápida no passaporte -->
+          <form class="formulario" id="formulario-filtro-consolidado" method="get" action="perfil-consolidado.html">
+            <div class="linha-formulario">
+              <div class="grupo-campo">
+                <label for="filtro-categoria-consolidado">Filtrar por categoria</label>
+                <select id="filtro-categoria-consolidado" name="categoria_consolidado">
+                  <option value="">Todas as categorias</option>
+                </select>
+              </div>
+
+              <div class="grupo-campo">
+                <label for="filtro-validacao-consolidado">Filtrar por situação da validação</label>
+                <select id="filtro-validacao-consolidado" name="situacao_validacao">
+                  <option value="">Todas as situações</option>
+                  <option value="autodeclarada">Autodeclarada</option>
+                  <option value="em_analise">Em análise</option>
+                  <option value="validada">Validada</option>
+                  <option value="em_revisao">Em revisão</option>
+                </select>
+              </div>
+            </div>
+          </form>
+
+          <!-- Tabela consolidada de competências técnicas -->
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-competencias-consolidadas" aria-label="Competências técnicas consolidadas">
+              <thead>
+                <tr>
+                  <th scope="col">Competência</th>
+                  <th scope="col">Categoria</th>
+                  <th scope="col">Nível autodeclarado</th>
+                  <th scope="col">Nível avaliado</th>
+                  <th scope="col">Nível validado</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-competencias-consolidadas">
+                <tr>
+                  <td colspan="7">Nenhuma competência técnica cadastrada até o momento.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- COMPETÊNCIAS COMPORTAMENTAIS -->
+        <section class="cartao" aria-labelledby="titulo-comportamental-consolidado">
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-comportamental-consolidado">Competências comportamentais</h2>
+            <a href="competencias-comportamentais.html" class="botao botao-secundario">Acessar mapeamento</a>
+          </div>
+
+          <p class="orientacao-campo">As tendências comportamentais abaixo auxiliam na análise de compatibilidade profissional e não representam diagnóstico psicológico ou clínico.</p>
+
+          <ul class="lista-registros" id="lista-perfil-comportamental">
+            <li>Mapeamento comportamental ainda não concluído.</li>
+          </ul>
+        </section>
+
+        <!-- FORMAÇÃO ACADÊMICA, CIENTÍFICA, CURSOS E CERTIFICAÇÕES -->
+        <section class="cartao" aria-labelledby="titulo-formacao-consolidada">
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-formacao-consolidada">Formação acadêmica, científica, cursos e certificações</h2>
+            <a href="formacao-academica.html" class="botao botao-secundario">Gerenciar formações</a>
+          </div>
+
+          <ul class="lista-registros" id="lista-formacao-consolidada">
+            <li>Nenhum registro de formação acadêmica, curso, certificação ou projeto de pesquisa cadastrado.</li>
+          </ul>
+        </section>
+
+        <!-- EXPERIÊNCIAS PROFISSIONAIS E PROJETOS -->
+        <section class="cartao" aria-labelledby="titulo-experiencias-consolidadas">
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-experiencias-consolidadas">Experiências profissionais e projetos relevantes</h2>
+            <a href="experiencias-profissionais.html" class="botao botao-secundario">Gerenciar experiências</a>
+          </div>
+
+          <ul class="lista-registros" id="lista-experiencias-consolidadas">
+            <li>Nenhuma experiência profissional cadastrada até o momento.</li>
+          </ul>
+        </section>
+
+        <!-- IDIOMAS -->
+        <section class="cartao" aria-labelledby="titulo-idiomas-consolidados">
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-idiomas-consolidados">Idiomas</h2>
+            <a href="idiomas.html" class="botao botao-secundario">Gerenciar idiomas</a>
+          </div>
+
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-idiomas-consolidados" aria-label="Idiomas consolidados">
+              <thead>
+                <tr>
+                  <th scope="col">Idioma</th>
+                  <th scope="col">Leitura</th>
+                  <th scope="col">Escrita</th>
+                  <th scope="col">Compreensão</th>
+                  <th scope="col">Conversação</th>
+                  <th scope="col">Situação</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-idiomas-consolidados">
+                <tr>
+                  <td colspan="6">Nenhum idioma cadastrado até o momento.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- HISTÓRICO DE AVALIAÇÕES E EVOLUÇÃO -->
+        <section class="cartao" aria-labelledby="titulo-historico-evolucao">
+          <h2 class="titulo-secao" id="titulo-historico-evolucao">Histórico de avaliações e evolução do conhecimento</h2>
+          <p>Acompanhe todas as avaliações técnicas realizadas, os níveis validados e a evolução dos seus conhecimentos ao longo do tempo.</p>
+
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-historico-evolucao" aria-label="Histórico de avaliações técnicas">
+              <thead>
+                <tr>
+                  <th scope="col">Data</th>
+                  <th scope="col">Competência</th>
+                  <th scope="col">Metodologia</th>
+                  <th scope="col">Nível avaliado</th>
+                  <th scope="col">Nível validado</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-historico-evolucao">
+                <tr>
+                  <td colspan="7">Nenhuma avaliação técnica registrada até o momento.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- DESENVOLVIMENTO PROFISSIONAL E LACUNAS DE CONHECIMENTO -->
+        <section class="cartao cartao-oportunidades" aria-labelledby="titulo-desenvolvimento-profissional">
+          <h2 id="titulo-desenvolvimento-profissional">Desenvolvimento profissional e lacunas de conhecimento</h2>
+          <p>Identifique conhecimentos prioritários para desenvolvimento com base nos seus interesses profissionais, nas avaliações realizadas e nas demandas das oportunidades consultadas.</p>
+
+          <ul class="lista-registros" id="lista-lacunas-desenvolvimento">
+            <li>As recomendações de desenvolvimento serão apresentadas conforme o mapeamento das suas competências e das oportunidades analisadas.</li>
+          </ul>
+
+          <p class="orientacao-campo">Recomendações automatizadas de trilhas de aprendizagem e conteúdos educacionais serão incorporadas nas próximas evoluções da plataforma.</p>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODELO DE COMPETÊNCIA TÉCNICA CONSOLIDADA -->
+    <template id="modelo-competencia-consolidada">
+      <tr>
+        <td data-campo="nome-competencia"></td>
+        <td data-campo="categoria"></td>
+        <td data-campo="nivel-declarado"></td>
+        <td data-campo="nivel-avaliado"></td>
+        <td data-campo="nivel-validado"></td>
+        <td>
+          <span class="status" data-campo="situacao-validacao"></span>
+        </td>
+        <td>
+          <div class="botoes-formulario">
+            <a href="resultado-avaliacao.html" class="botao botao-secundario" data-acao="ver-resultado">Resultado</a>
+            <a href="avaliacao-tecnica.html" class="botao botao-principal" data-acao="avaliar-competencia">Avaliar</a>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE ITEM CONSOLIDADO EM LISTA -->
+    <template id="modelo-item-consolidado">
+      <li>
+        <strong data-campo="titulo-item"></strong>
+        <p data-campo="subtitulo-item"></p>
+        <p class="orientacao-campo" data-campo="detalhes-item"></p>
+      </li>
+    </template>
+
+    <!-- MODELO DE IDIOMA CONSOLIDADO -->
+    <template id="modelo-idioma-consolidado">
+      <tr>
+        <td data-campo="nome-idioma"></td>
+        <td data-campo="leitura"></td>
+        <td data-campo="escrita"></td>
+        <td data-campo="compreensao"></td>
+        <td data-campo="conversacao"></td>
+        <td>
+          <span class="status" data-campo="situacao-idioma"></span>
+        </td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE HISTÓRICO DE EVOLUÇÃO -->
+    <template id="modelo-historico-evolucao">
+      <tr>
+        <td data-campo="data-avaliacao"></td>
+        <td data-campo="nome-competencia"></td>
+        <td data-campo="metodologia"></td>
+        <td data-campo="nivel-avaliado"></td>
+        <td data-campo="nivel-validado"></td>
+        <td>
+          <span class="status" data-campo="situacao-avaliacao"></span>
+        </td>
+        <td>
+          <a href="resultado-avaliacao.html" class="botao botao-secundario" data-acao="consultar-resultado">Consultar</a>
+        </td>
+      </tr>
+    </template>
+
+    <!-- JANELA DE REGRAS DE PRIVACIDADE E VISIBILIDADE DO PERFIL -->
+    <dialog class="janela-dialogo" id="dialogo-privacidade-perfil" aria-labelledby="titulo-dialogo-privacidade">
+      <h2 class="titulo-secao" id="titulo-dialogo-privacidade">Regras de visibilidade e privacidade</h2>
+
+      <!-- Informações visíveis para organizações -->
+      <div class="grupo-formulario">
+        <h3>Informações compartilhadas com organizações em candidaturas</h3>
+        <ul class="lista-registros">
+          <li>Nome profissional, cidade, estado, objetivos, disponibilidade e resumo profissional.</li>
+          <li>Formações acadêmicas, cursos, certificações, projetos, experiências profissionais e idiomas.</li>
+          <li>Competências técnicas (níveis declarados e validados), perfil comportamental mapeado e indicadores de compatibilidade.</li>
+        </ul>
+      </div>
+
+      <!-- Informações protegidas -->
+      <div class="grupo-formulario">
+        <h3>Informações mantidas sob acesso restrito</h3>
+        <ul class="lista-registros">
+          <li>CPF, documentos pessoais e endereço residencial completo não são exibidos automaticamente às organizações.</li>
+          <li>Gravações de tela, câmera e áudio das avaliações permanecem em armazenamento privado, com acesso restrito ao candidato, aos avaliadores habilitados e à supervisão administrativa.</li>
+        </ul>
+      </div>
+
+      <!-- Fechamento do diálogo -->
+      <form class="formulario" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-principal">Entendi</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>
+
+<!-- DICIONÁRIO DE ELEMENTOS E ATRIBUTOS HTML
+    DOCTYPE: informa ao navegador que o documento utiliza HTML5.
+    html: representa o elemento principal do documento HTML.
+    lang: define o idioma principal da página.
+    head: contém metadados, título e vínculos de estilo.
+    meta: informa codificação de caracteres, viewport e descrição da página.
+    title: define o texto exibido na aba do navegador.
+    link: vincula o arquivo CSS compartilhado.
+    body: contém todo o conteúdo visível da página.
+    header: estrutura o cabeçalho interno do painel.
+    aside: agrupa o menu lateral de navegação do candidato.
+    nav: identifica áreas de navegação.
+    main: concentra o conteúdo principal do perfil consolidado.
+    section: divide o passaporte digital em blocos temáticos.
+    article: representa cada indicador quantitativo do conhecimento.
+    h1 a h3: estruturam a hierarquia de títulos.
+    p: representa textos descritivos e orientações.
+    strong: destaca valores numéricos e informações principais.
+    span: exibe etiquetas de estado e textos curtos.
+    a: cria links de navegação entre telas do sistema.
+    button: executa ações de interface como visualização de regras e impressão.
+    progress: exibe o percentual geral de preenchimento do perfil.
+    form: agrupa os filtros de visualização do passaporte.
+    label e select: permitem selecionar critérios de filtragem de forma acessível.
+    ul e li: exibem listas de registros consolidados e orientações de privacidade.
+    table, thead, tbody, tr, th e td: estruturam as tabelas de competências, idiomas e histórico.
+    template: armazena modelos HTML reutilizados pelo JavaScript na renderização dos dados.
+    dialog: apresenta a janela modal com regras de visibilidade e privacidade.
+    footer: estrutura o rodapé institucional.
+    script: vincula o arquivo JavaScript compartilhado.
+    aria-label e aria-labelledby: oferecem contexto acessível a leitores de tela.
+    aria-current: identifica o item ativo no menu lateral.
+    aria-disabled: informa quando um item está bloqueado.
+    data-campo e data-acao: identificam dados e ações dinâmicas para o JavaScript.
+-->

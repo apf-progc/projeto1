@@ -1,0 +1,530 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Perfil Profissional</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Apresente seu perfil profissional, seus objetivos de carreira e suas preferências de atuação." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome do candidato será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <!-- Agrupa o menu lateral e o conteúdo principal da página -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <!-- Área de navegação do candidato -->
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-candidato.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-pessoais.html" class="item-menu">Dados pessoais</a>
+              </li>
+              <li>
+                <!-- ativo identifica visualmente a página atual -->
+                <!-- aria-current informa qual página está aberta -->
+                <a href="perfil-profissional.html" class="item-menu ativo" aria-current="page">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu">Experiências profissionais</a>
+              </li>
+              <li>
+                <a href="idiomas.html" class="item-menu">Idiomas</a>
+              </li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu">Competências técnicas</a>
+              </li>
+              <li>
+                <a href="competencias-comportamentais.html" class="item-menu">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="perfil-consolidado.html" class="item-menu">Perfil consolidado</a>
+              </li>
+              <li>
+                <!-- O acesso será disponibilizado após a conclusão do perfil -->
+                <span class="item-menu item-bloqueado" id="menu-oportunidades" aria-disabled="true">Oportunidades profissionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <!-- O encerramento da sessão será implementado posteriormente no PHP -->
+          <div class="grupo-menu">
+            <a href="login-candidato.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Perfil profissional</h1>
+          <p>Apresente sua identidade profissional, seus objetivos de carreira e suas preferências de atuação.</p>
+        </section>
+
+        <!-- CARTÃO DO PERFIL PROFISSIONAL -->
+        <section class="cartao" aria-labelledby="titulo-perfil-profissional">
+          <h2 class="titulo-secao" id="titulo-perfil-profissional">Informações profissionais</h2>
+
+          <!-- FORMULÁRIO DO PERFIL PROFISSIONAL -->
+          <!-- class formulario reutiliza a formatação compartilhada -->
+          <!-- id identifica o formulário para as funções do JavaScript -->
+          <!-- method post envia os dados no corpo da requisição -->
+          <!-- action identifica o arquivo responsável pelo processamento -->
+          <form class="formulario" id="formulario-perfil-profissional" method="post" action="perfil-profissional.php">
+            <!-- IDENTIFICAÇÃO PROFISSIONAL -->
+            <fieldset class="grupo-formulario">
+              <legend>Identificação profissional</legend>
+
+              <!-- TÍTULO PROFISSIONAL -->
+              <div class="grupo-campo">
+                <label for="titulo-profissional">Título profissional</label>
+                <input
+                  type="text"
+                  id="titulo-profissional"
+                  name="titulo_profissional"
+                  placeholder="Ex.: Analista de Sistemas"
+                  maxlength="150"
+                  aria-describedby="orientacao-titulo-profissional"
+                  required
+                />
+                <small class="orientacao-campo" id="orientacao-titulo-profissional">Informe o título que melhor representa seu perfil profissional.</small>
+              </div>
+
+              <!-- ÁREA DE ATUAÇÃO -->
+              <div class="grupo-campo">
+                <label for="area-atuacao">Área principal de atuação</label>
+
+                <!-- As opções serão recuperadas posteriormente do catálogo de áreas profissionais -->
+                <select id="area-atuacao" name="area_atuacao" required>
+                  <option value="">Selecione a área de atuação</option>
+                </select>
+              </div>
+
+              <!-- NÍVEL PROFISSIONAL -->
+              <!-- Utiliza as mesmas opções do cadastro de vagas -->
+              <div class="grupo-campo">
+                <label for="nivel-profissional">Nível profissional</label>
+                <select id="nivel-profissional" name="nivel_profissional" required>
+                  <option value="">Selecione o nível profissional</option>
+                  <option value="aprendiz">Aprendiz</option>
+                  <option value="estagio">Estágio</option>
+                  <option value="auxiliar">Auxiliar</option>
+                  <option value="assistente">Assistente</option>
+                  <option value="junior">Júnior</option>
+                  <option value="pleno">Pleno</option>
+                  <option value="senior">Sênior</option>
+                  <option value="especialista">Especialista</option>
+                  <option value="supervisao">Supervisão</option>
+                  <option value="coordenacao">Coordenação</option>
+                  <option value="gerencia">Gerência</option>
+                  <option value="diretoria">Diretoria</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- SITUAÇÃO PROFISSIONAL -->
+              <div class="grupo-campo">
+                <label for="situacao-profissional">Situação profissional atual</label>
+                <select id="situacao-profissional" name="situacao_profissional">
+                  <option value="">Selecione a situação</option>
+                  <option value="empregado">Empregado</option>
+                  <option value="desempregado">Desempregado</option>
+                  <option value="autonomo">Autônomo</option>
+                  <option value="empreendedor">Empreendedor</option>
+                  <option value="servidor_publico">Servidor público</option>
+                  <option value="estudante">Estudante</option>
+                  <option value="transicao_carreira">Em transição de carreira</option>
+                  <option value="primeiro_emprego">Em busca do primeiro emprego</option>
+                  <option value="outros">Outros</option>
+                  <option value="nao_informar">Prefiro não informar</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- APRESENTAÇÃO PROFISSIONAL -->
+            <fieldset class="grupo-formulario">
+              <legend>Apresentação profissional</legend>
+
+              <!-- RESUMO PROFISSIONAL -->
+              <div class="grupo-campo">
+                <label for="resumo-profissional">Resumo profissional</label>
+                <textarea
+                  id="resumo-profissional"
+                  name="resumo_profissional"
+                  placeholder="Apresente sua trajetória, seus principais conhecimentos e suas experiências profissionais."
+                  rows="6"
+                  maxlength="3000"
+                  aria-describedby="orientacao-resumo-profissional"
+                  required
+                ></textarea>
+                <small class="orientacao-campo" id="orientacao-resumo-profissional">Destaque as informações que melhor representam sua trajetória profissional.</small>
+              </div>
+
+              <!-- OBJETIVOS DE CARREIRA -->
+              <div class="grupo-campo">
+                <label for="objetivo-profissional">Objetivos profissionais</label>
+                <textarea
+                  id="objetivo-profissional"
+                  name="objetivo_profissional"
+                  placeholder="Descreva seus objetivos de carreira e suas expectativas de desenvolvimento profissional."
+                  rows="5"
+                  maxlength="2000"
+                  required
+                ></textarea>
+              </div>
+            </fieldset>
+
+            <!-- INTERESSES PROFISSIONAIS -->
+            <fieldset class="grupo-formulario">
+              <legend>Interesses profissionais</legend>
+
+              <!-- CARGOS DE INTERESSE -->
+              <div class="grupo-campo">
+                <label for="cargo-interesse">Cargo de interesse</label>
+                <input type="text" id="cargo-interesse" name="cargo_interesse" placeholder="Ex.: Analista de Requisitos" maxlength="150" />
+              </div>
+
+              <!-- ADICIONAR CARGO DE INTERESSE -->
+              <!-- O comportamento do botão será implementado posteriormente -->
+              <div>
+                <button type="button" class="botao botao-secundario" id="adicionar-cargo-interesse" disabled>Adicionar cargo</button>
+              </div>
+
+              <!-- LISTA DE CARGOS ADICIONADOS -->
+              <ul class="lista-registros" id="lista-cargos-interesse" aria-label="Cargos de interesse adicionados"></ul>
+
+              <p class="orientacao-campo" id="mensagem-cargos-interesse" aria-live="polite">Nenhum cargo de interesse adicionado.</p>
+
+              <!-- ÁREAS DE INTERESSE -->
+              <div class="grupo-campo">
+                <label for="area-interesse">Área de interesse profissional</label>
+
+                <!-- Utilizará o mesmo catálogo do campo área de atuação -->
+                <select id="area-interesse" name="area_interesse">
+                  <option value="">Selecione uma área de interesse</option>
+                </select>
+              </div>
+
+              <!-- ADICIONAR ÁREA DE INTERESSE -->
+              <div>
+                <button type="button" class="botao botao-secundario" id="adicionar-area-interesse" disabled>Adicionar área</button>
+              </div>
+
+              <!-- LISTA DE ÁREAS ADICIONADAS -->
+              <ul class="lista-registros" id="lista-areas-interesse" aria-label="Áreas de interesse adicionadas"></ul>
+
+              <p class="orientacao-campo" id="mensagem-areas-interesse" aria-live="polite">Nenhuma área de interesse adicionada.</p>
+            </fieldset>
+
+            <!-- PREFERÊNCIAS DE CONTRATAÇÃO -->
+            <fieldset class="grupo-formulario">
+              <legend>Preferências de contratação</legend>
+
+              <!-- TIPOS DE CONTRATO -->
+              <!-- Os valores correspondem às opções utilizadas no cadastro de vagas -->
+              <fieldset class="grupo-formulario">
+                <legend>Tipos de contrato de interesse</legend>
+
+                <!-- O uso de colchetes no name permite enviar múltiplos valores ao PHP -->
+                <div class="grupo-termos">
+                  <input type="checkbox" id="contrato-clt" name="tipo_contrato[]" value="clt" />
+                  <label for="contrato-clt">CLT</label>
+                </div>
+                <div class="grupo-termos">
+                  <input type="checkbox" id="contrato-pj" name="tipo_contrato[]" value="pj" />
+                  <label for="contrato-pj">Pessoa jurídica</label>
+                </div>
+                <div class="grupo-termos">
+                  <input type="checkbox" id="contrato-estagio" name="tipo_contrato[]" value="estagio" />
+                  <label for="contrato-estagio">Estágio</label>
+                </div>
+                <div class="grupo-termos">
+                  <input type="checkbox" id="contrato-aprendizagem" name="tipo_contrato[]" value="aprendizagem" />
+                  <label for="contrato-aprendizagem">Aprendizagem</label>
+                </div>
+                <div class="grupo-termos">
+                  <input type="checkbox" id="contrato-temporario" name="tipo_contrato[]" value="temporario" />
+                  <label for="contrato-temporario">Temporário</label>
+                </div>
+                <div class="grupo-termos">
+                  <input type="checkbox" id="contrato-estatutario" name="tipo_contrato[]" value="estatutario" />
+                  <label for="contrato-estatutario">Estatutário</label>
+                </div>
+                <div class="grupo-termos">
+                  <input type="checkbox" id="contrato-autonomo" name="tipo_contrato[]" value="autonomo" />
+                  <label for="contrato-autonomo">Autônomo</label>
+                </div>
+                <div class="grupo-termos">
+                  <input type="checkbox" id="contrato-outros" name="tipo_contrato[]" value="outros" />
+                  <label for="contrato-outros">Outros</label>
+                </div>
+              </fieldset>
+
+              <!-- MODALIDADES DE TRABALHO -->
+              <fieldset class="grupo-formulario">
+                <legend>Modalidades de trabalho de interesse</legend>
+
+                <div class="grupo-termos">
+                  <input type="checkbox" id="modalidade-presencial" name="modalidade_trabalho[]" value="presencial" />
+                  <label for="modalidade-presencial">Presencial</label>
+                </div>
+                <div class="grupo-termos">
+                  <input type="checkbox" id="modalidade-hibrido" name="modalidade_trabalho[]" value="hibrido" />
+                  <label for="modalidade-hibrido">Híbrido</label>
+                </div>
+                <div class="grupo-termos">
+                  <input type="checkbox" id="modalidade-remoto" name="modalidade_trabalho[]" value="remoto" />
+                  <label for="modalidade-remoto">Remoto</label>
+                </div>
+              </fieldset>
+
+              <!-- JORNADA DE TRABALHO -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="jornada-minima">Jornada semanal mínima em horas</label>
+                  <input type="number" id="jornada-minima" name="jornada_minima" placeholder="Ex.: 20" min="1" max="168" step="0.5" />
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="jornada-maxima">Jornada semanal máxima em horas</label>
+                  <input type="number" id="jornada-maxima" name="jornada_maxima" placeholder="Ex.: 40" min="1" max="168" step="0.5" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- DISPONIBILIDADE PROFISSIONAL -->
+            <fieldset class="grupo-formulario">
+              <legend>Disponibilidade profissional</legend>
+
+              <!-- DISPONIBILIDADE PARA INÍCIO -->
+              <div class="grupo-campo">
+                <label for="disponibilidade-inicio">Disponibilidade para início das atividades</label>
+                <select id="disponibilidade-inicio" name="disponibilidade_inicio" required>
+                  <option value="">Selecione a disponibilidade</option>
+                  <option value="imediata">Imediata</option>
+                  <option value="15_dias">Em até 15 dias</option>
+                  <option value="30_dias">Em até 30 dias</option>
+                  <option value="60_dias">Em até 60 dias</option>
+                  <option value="90_dias">Em até 90 dias</option>
+                  <option value="negociavel">A combinar</option>
+                </select>
+              </div>
+
+              <!-- DISPONIBILIDADE PARA VIAGENS -->
+              <div class="grupo-campo">
+                <label for="disponibilidade-viagens">Disponibilidade para viagens profissionais</label>
+                <select id="disponibilidade-viagens" name="disponibilidade_viagens">
+                  <option value="">Selecione uma opção</option>
+                  <option value="sim">Sim</option>
+                  <option value="nao">Não</option>
+                  <option value="eventualmente">Eventualmente</option>
+                  <option value="negociavel">A combinar</option>
+                </select>
+              </div>
+
+              <!-- DISPONIBILIDADE PARA MUDANÇA -->
+              <div class="grupo-campo">
+                <label for="disponibilidade-mudanca">Disponibilidade para mudança de cidade</label>
+                <select id="disponibilidade-mudanca" name="disponibilidade_mudanca">
+                  <option value="">Selecione uma opção</option>
+                  <option value="sim">Sim</option>
+                  <option value="nao">Não</option>
+                  <option value="negociavel">A combinar</option>
+                </select>
+              </div>
+
+              <!-- ABRANGÊNCIA GEOGRÁFICA -->
+              <div class="grupo-campo">
+                <label for="abrangencia-geografica">Abrangência geográfica de interesse</label>
+                <select id="abrangencia-geografica" name="abrangencia_geografica">
+                  <option value="">Selecione a abrangência</option>
+                  <option value="municipal">Municipal</option>
+                  <option value="regional">Regional</option>
+                  <option value="estadual">Estadual</option>
+                  <option value="nacional">Nacional</option>
+                  <option value="internacional">Internacional</option>
+                </select>
+              </div>
+
+              <!-- REGIÕES DE INTERESSE -->
+              <div class="grupo-campo">
+                <label for="regioes-interesse">Cidades, estados ou regiões de interesse</label>
+                <textarea id="regioes-interesse" name="regioes_interesse" placeholder="Ex.: Curitiba e Região Metropolitana, Paraná." rows="3" maxlength="1000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- PRETENSÃO SALARIAL -->
+            <fieldset class="grupo-formulario">
+              <legend>Pretensão salarial</legend>
+
+              <!-- ORIENTAÇÃO SOBRE A PRETENSÃO SALARIAL -->
+              <p class="orientacao-campo">Informe sua expectativa de remuneração mensal, caso deseje utilizar essa informação na identificação de oportunidades.</p>
+
+              <!-- REMUNERAÇÃO MÍNIMA E DESEJADA -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="salario-minimo">Remuneração mínima mensal (R$)</label>
+                  <input type="number" id="salario-minimo" name="salario_minimo" placeholder="Ex.: 3000,00" min="0" step="0.01" />
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="salario-desejado">Remuneração desejada mensal (R$)</label>
+                  <input type="number" id="salario-desejado" name="salario_desejado" placeholder="Ex.: 5000,00" min="0" step="0.01" />
+                </div>
+              </div>
+
+              <!-- FLEXIBILIDADE DA PRETENSÃO SALARIAL -->
+              <div class="grupo-campo">
+                <label for="salario-negociavel">Pretensão salarial negociável?</label>
+                <select id="salario-negociavel" name="salario_negociavel">
+                  <option value="">Selecione uma opção</option>
+                  <option value="1">Sim</option>
+                  <option value="0">Não</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- PRESENÇA PROFISSIONAL -->
+            <fieldset class="grupo-formulario">
+              <legend>Presença profissional</legend>
+
+              <!-- ORIENTAÇÃO SOBRE OS LINKS -->
+              <p class="orientacao-campo">Adicione links que complementem sua apresentação profissional. Todos os campos desta seção são opcionais.</p>
+
+              <!-- LINKEDIN -->
+              <div class="grupo-campo">
+                <label for="link-linkedin">LinkedIn</label>
+                <input type="url" id="link-linkedin" name="link_linkedin" placeholder="https://www.linkedin.com/in/..." maxlength="2048" />
+              </div>
+
+              <!-- PORTFÓLIO PROFISSIONAL -->
+              <div class="grupo-campo">
+                <label for="link-portfolio">Site ou portfólio profissional</label>
+                <input type="url" id="link-portfolio" name="link_portfolio" placeholder="https://..." maxlength="2048" />
+              </div>
+
+              <!-- GITHUB -->
+              <div class="grupo-campo">
+                <label for="link-github">GitHub</label>
+                <input type="url" id="link-github" name="link_github" placeholder="https://github.com/..." maxlength="2048" />
+              </div>
+
+              <!-- CURRÍCULO LATTES -->
+              <div class="grupo-campo">
+                <label for="link-lattes">Currículo Lattes</label>
+                <input type="url" id="link-lattes" name="link_lattes" placeholder="https://lattes.cnpq.br/..." maxlength="2048" />
+              </div>
+            </fieldset>
+
+            <!-- PREFERÊNCIAS DE OPORTUNIDADES -->
+            <fieldset class="grupo-formulario">
+              <legend>Preferências de oportunidades</legend>
+
+              <!-- INTERESSE EM NOVAS OPORTUNIDADES -->
+              <div class="grupo-campo">
+                <label for="interesse-oportunidades">Interesse em novas oportunidades profissionais</label>
+                <select id="interesse-oportunidades" name="interesse_oportunidades" required>
+                  <option value="">Selecione uma opção</option>
+                  <option value="busca_ativa">Estou buscando novas oportunidades</option>
+                  <option value="aberto_propostas">Estou aberto a propostas</option>
+                  <option value="sem_interesse">Não estou buscando oportunidades no momento</option>
+                </select>
+              </div>
+
+              <!-- RECEBIMENTO DE NOTIFICAÇÕES -->
+              <div class="grupo-termos">
+                <input type="checkbox" id="receber-notificacoes" name="receber_notificacoes" value="1" />
+                <label for="receber-notificacoes">Desejo receber notificações sobre oportunidades compatíveis com meu perfil profissional.</label>
+              </div>
+
+              <!-- INFORMAÇÕES COMPLEMENTARES -->
+              <div class="grupo-campo">
+                <label for="observacoes">Observações profissionais</label>
+                <textarea id="observacoes" name="observacoes" placeholder="Informe outras informações relevantes sobre seus interesses e objetivos profissionais." rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- ÁREA DE MENSAGENS DO FORMULÁRIO -->
+            <!-- aria-live permite anunciar alterações de conteúdo aos leitores de tela -->
+            <div class="mensagem-formulario" id="mensagem-perfil-profissional" aria-live="polite"></div>
+
+            <!-- BOTÕES DO FORMULÁRIO -->
+            <div class="botoes-formulario">
+              <!-- RETORNAR À ETAPA ANTERIOR -->
+              <a href="dados-pessoais.html" class="botao botao-secundario">Voltar</a>
+
+              <!-- SALVAR INFORMAÇÕES -->
+              <button type="submit" class="botao botao-principal" id="botao-salvar-perfil-profissional" disabled>Salvar e continuar</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

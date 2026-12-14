@@ -1,0 +1,326 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Dados Pessoais</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Cadastre e atualize seus dados pessoais no Ânamo Intelligence." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <!-- A classe pagina-painel identifica as páginas da área interna do sistema -->
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <!-- Reutilizando a estrutura de cabeçalho do painel do candidato -->
+    <header class="cabecalho cabecalho-painel">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome do usuário será recuperado posteriormente a partir da sessão -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA PRINCIPAL DO PAINEL -->
+    <!-- Container responsável por organizar o menu lateral e o conteúdo principal -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <!-- Reutilizando a estrutura de navegação do painel do candidato -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <!-- Área de navegação interna do painel -->
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-candidato.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- IDENTIFICAÇÃO E MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+
+            <ul class="lista-menu-lateral">
+              <li>
+                <!-- ativo identifica visualmente o item selecionado -->
+                <!-- aria-current identifica a página atualmente selecionada -->
+                <a href="dados-pessoais.html" class="item-menu ativo" aria-current="page">Dados pessoais</a>
+              </li>
+              <li>
+                <a href="perfil-profissional.html" class="item-menu">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu">Experiências profissionais</a>
+              </li>
+              <li>
+                <a href="idiomas.html" class="item-menu">Idiomas</a>
+              </li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu">Competências técnicas</a>
+              </li>
+              <li>
+                <a href="competencias-comportamentais.html" class="item-menu">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- PERFIL CONSOLIDADO E OPORTUNIDADES -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="perfil-consolidado.html" class="item-menu">Perfil consolidado</a>
+              </li>
+              <li>
+                <!-- Mantém as oportunidades indisponíveis durante o preenchimento do perfil -->
+                <span class="item-menu item-bloqueado" id="menu-oportunidades" aria-disabled="true">Oportunidades profissionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ENCERRAMENTO DO ACESSO -->
+          <div class="grupo-menu">
+            <!-- O encerramento real da sessão será implementado posteriormente no PHP -->
+            <a href="login-candidato.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <!-- Reutilizando a estrutura de apresentação das páginas internas -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Dados pessoais</h1>
+          <p>Preencha e mantenha atualizadas suas informações pessoais e de contato.</p>
+        </section>
+
+        <!-- SEÇÃO DO FORMULÁRIO -->
+        <!-- cartao permite reutilizar a formatação dos cartões do sistema -->
+        <section class="cartao" aria-labelledby="titulo-dados-pessoais">
+          <h2 class="titulo-secao" id="titulo-dados-pessoais">Minhas informações</h2>
+
+          <!-- FORMULÁRIO DE DADOS PESSOAIS -->
+          <!-- class formulario permite compartilhar a formatação dos formulários -->
+          <!-- id identifica o formulário para as funções do JavaScript -->
+          <!-- method post envia os dados no corpo da requisição -->
+          <!-- enctype multipart/form-data permite enviar dados e arquivos -->
+          <!-- action informa o arquivo responsável pelo processamento dos dados -->
+          <form class="formulario" id="formulario-dados-pessoais" action="dados-pessoais.php" method="post" enctype="multipart/form-data">
+            <!-- FOTO DO CANDIDATO -->
+            <!-- upload-foto permite aplicar características específicas ao campo de imagem -->
+            <div class="grupo-campo upload-foto">
+              <label for="foto">Foto do candidato</label>
+
+              <!-- type file permite selecionar um arquivo armazenado no dispositivo -->
+              <!-- accept image/* orienta o navegador a apresentar arquivos de imagem -->
+              <input type="file" id="foto" name="foto" accept="image/*" />
+            </div>
+
+            <!-- INFORMAÇÕES PESSOAIS -->
+            <!-- fieldset permite agrupar campos relacionados dentro do formulário -->
+            <fieldset class="grupo-formulario">
+              <!-- legend apresenta o título do grupo de campos -->
+              <legend>Informações pessoais</legend>
+
+              <!-- NOME COMPLETO -->
+              <div class="grupo-campo">
+                <label for="nome-completo">Nome completo</label>
+
+                <!-- Reutilizando os atributos definidos no cadastro do candidato -->
+                <input type="text" id="nome-completo" name="nome_completo" placeholder="Digite seu nome completo" autocomplete="name" maxlength="150" required />
+              </div>
+
+              <!-- LINHA DE INFORMAÇÕES PESSOAIS -->
+              <!-- linha-formulario permite organizar campos lado a lado -->
+              <div class="linha-formulario">
+                <!-- DATA DE NASCIMENTO -->
+                <div class="grupo-campo">
+                  <label for="data-nascimento">Data de nascimento</label>
+
+                  <!-- type date permite selecionar uma data -->
+                  <!-- autocomplete bday identifica o campo destinado à data de nascimento -->
+                  <input type="date" id="data-nascimento" name="data_nascimento" autocomplete="bday" required />
+                </div>
+
+                <!-- GÊNERO -->
+                <div class="grupo-campo">
+                  <label for="genero">Gênero</label>
+
+                  <!-- select permite selecionar uma opção em uma lista -->
+                  <!-- option representa cada opção disponível -->
+                  <select id="genero" name="genero">
+                    <option value="feminino">Feminino</option>
+                    <option value="masculino">Masculino</option>
+                    <option value="outros">Outros</option>
+                  </select>
+                </div>
+
+                <!-- CPF -->
+                <div class="grupo-campo">
+                  <label for="cpf">CPF</label>
+
+                  <!-- type text permite preservar os zeros iniciais do CPF -->
+                  <!-- inputmode numeric sugere a utilização do teclado numérico -->
+                  <!-- maxlength considera os números e os caracteres de formatação -->
+                  <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" required />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- INFORMAÇÕES DE CONTATO -->
+            <fieldset class="grupo-formulario">
+              <legend>Informações de contato</legend>
+
+              <!-- LINHA DE INFORMAÇÕES DE CONTATO -->
+              <div class="linha-formulario">
+                <!-- TELEFONE -->
+                <div class="grupo-campo">
+                  <label for="telefone">Telefone</label>
+
+                  <!-- type tel identifica um campo destinado a números de telefone -->
+                  <!-- autocomplete tel permite o preenchimento automático do telefone -->
+                  <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" autocomplete="tel" maxlength="15" required />
+                </div>
+
+                <!-- E-MAIL -->
+                <div class="grupo-campo">
+                  <label for="email">E-mail</label>
+
+                  <!-- readonly permite visualizar o conteúdo sem alterar seu valor -->
+                  <!-- O e-mail será recuperado posteriormente a partir do cadastro do candidato -->
+                  <input type="email" id="email" name="email" placeholder="email@dominio.com.br" autocomplete="email" maxlength="254" readonly />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- INFORMAÇÕES DE ENDEREÇO -->
+            <fieldset class="grupo-formulario">
+              <legend>Endereço</legend>
+
+              <!-- ENDEREÇO COMPLETO -->
+              <div class="grupo-campo">
+                <label for="endereco">Endereço</label>
+
+                <!-- autocomplete street-address identifica o campo destinado ao endereço -->
+                <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro, cidade, estado, país" autocomplete="street-address" required />
+              </div>
+
+              <!-- LINHA DE LOCALIZAÇÃO -->
+              <div class="linha-formulario">
+                <!-- CIDADE -->
+                <div class="grupo-campo">
+                  <label for="cidade">Cidade</label>
+
+                  <!-- autocomplete address-level2 identifica o campo destinado à cidade -->
+                  <input type="text" id="cidade" name="cidade" placeholder="Digite a sua cidade" autocomplete="address-level2" required />
+                </div>
+
+                <!-- ESTADO -->
+                <div class="grupo-campo">
+                  <label for="estado">Estado</label>
+
+                  <!-- autocomplete address-level1 identifica o campo destinado ao estado -->
+                  <!-- value define o valor enviado quando uma opção é selecionada -->
+                  <select id="estado" name="estado" autocomplete="address-level1">
+                    <option value="">Selecione um estado</option>
+                    <option value="AC">Acre</option>
+                    <option value="AL">Alagoas</option>
+                    <option value="AP">Amapá</option>
+                    <option value="AM">Amazonas</option>
+                    <option value="BA">Bahia</option>
+                    <option value="CE">Ceará</option>
+                    <option value="DF">Distrito Federal</option>
+                    <option value="ES">Espírito Santo</option>
+                    <option value="GO">Goiás</option>
+                    <option value="MA">Maranhão</option>
+                    <option value="MT">Mato Grosso</option>
+                    <option value="MS">Mato Grosso do Sul</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PA">Pará</option>
+                    <option value="PB">Paraíba</option>
+                    <option value="PR">Paraná</option>
+                    <option value="PE">Pernambuco</option>
+                    <option value="PI">Piauí</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="RN">Rio Grande do Norte</option>
+                    <option value="RS">Rio Grande do Sul</option>
+                    <option value="RO">Rondônia</option>
+                    <option value="RR">Roraima</option>
+                    <option value="SC">Santa Catarina</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="SE">Sergipe</option>
+                    <option value="TO">Tocantins</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- INFORMAÇÕES COMPLEMENTARES -->
+            <fieldset class="grupo-formulario">
+              <legend>Informações complementares</legend>
+
+              <!-- OBSERVAÇÕES -->
+              <div class="grupo-campo">
+                <label for="observacoes">Observações</label>
+
+                <!-- textarea permite inserir textos com várias linhas -->
+                <!-- rows define a quantidade inicial de linhas visíveis -->
+                <textarea id="observacoes" name="observacoes" rows="4" placeholder="Insira informações adicionais, se necessário"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- ÁREA DE MENSAGENS DO FORMULÁRIO -->
+            <!-- aria-live permite anunciar alterações no conteúdo aos leitores de tela -->
+            <div class="mensagem-formulario" id="mensagem-dados-pessoais" aria-live="polite"></div>
+
+            <!-- BOTÃO DE SALVAMENTO -->
+            <!-- type submit é utilizado para enviar os dados do formulário -->
+            <!-- Reutilizando as classes compartilhadas dos botões -->
+            <button type="submit" class="botao botao-principal">Salvar</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- RODAPÉ -->
+    <!-- Reutilizando a estrutura compartilhada das páginas anteriores -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

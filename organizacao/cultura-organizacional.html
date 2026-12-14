@@ -1,0 +1,235 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Cultura Organizacional</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Mapeie as práticas, os comportamentos e as características da cultura organizacional da sua empresa." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome da empresa será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área da empresa</span>
+          <span class="nome-usuario" id="nome-usuario">Empresa</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <!-- Agrupa o menu lateral e o conteúdo principal da página -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <!-- Área de navegação da empresa -->
+        <nav class="navegacao-painel" aria-label="Menu da empresa">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-empresa.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- INFORMAÇÕES DA EMPRESA -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Minha empresa</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-empresariais.html" class="item-menu">Dados empresariais</a>
+              </li>
+              <li>
+                <a href="perfil-institucional.html" class="item-menu">Perfil institucional</a>
+              </li>
+              <li>
+                <!-- ativo identifica visualmente a página atual -->
+                <!-- aria-current informa qual página está aberta -->
+                <a href="cultura-organizacional.html" class="item-menu ativo" aria-current="page">Cultura organizacional</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="cadastro-vaga.html" class="item-menu">Cadastrar vagas</a>
+              </li>
+              <li>
+                <a href="gerenciar-vagas.html" class="item-menu">Gerenciar vagas</a>
+              </li>
+              <li>
+                <a href="candidatos.html" class="item-menu">Candidatos</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <!-- O encerramento da sessão será implementado posteriormente no PHP -->
+          <div class="grupo-menu">
+            <a href="login-empresa.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Cultura organizacional</h1>
+          <p>Identifique as práticas, os comportamentos e as características presentes na sua organização.</p>
+        </section>
+
+        <!-- ORIENTAÇÕES PARA O PREENCHIMENTO -->
+        <section class="cartao" aria-labelledby="titulo-orientacoes">
+          <h2 class="titulo-secao" id="titulo-orientacoes">Orientações para o preenchimento</h2>
+          <p>Leia atentamente cada situação apresentada e selecione a alternativa que melhor representa a maneira como sua organização atua atualmente.</p>
+          <p>Considere as práticas efetivamente realizadas no ambiente de trabalho, e não apenas aquelas consideradas ideais.</p>
+          <p>Não existem respostas certas ou erradas. O objetivo é compreender as características da cultura organizacional.</p>
+        </section>
+
+        <!-- PROGRESSO DO MAPEAMENTO -->
+        <section class="cartao" aria-labelledby="titulo-progresso">
+          <!-- Cabeçalho do cartão de progresso -->
+          <div class="cabecalho-cartao">
+            <h2 id="titulo-progresso">Progresso do mapeamento</h2>
+            <strong class="percentual-progresso" id="percentual-progresso-cultura">0%</strong>
+          </div>
+
+          <!-- BARRA DE PROGRESSO -->
+          <!-- O valor será atualizado posteriormente pelo JavaScript -->
+          <progress class="barra-progresso" id="barra-progresso-cultura" value="0" max="100" aria-label="Percentual de conclusão do mapeamento da cultura organizacional"></progress>
+
+          <!-- DESCRIÇÃO DO PROGRESSO -->
+          <p class="descricao-progresso" id="descricao-progresso-cultura" aria-live="polite">0 de 14 situações respondidas.</p>
+        </section>
+
+        <!-- CARTÃO DE MAPEAMENTO DA CULTURA ORGANIZACIONAL -->
+        <section class="cartao" aria-labelledby="titulo-mapeamento">
+          <h2 class="titulo-secao" id="titulo-mapeamento">Mapeamento da cultura organizacional</h2>
+
+          <!-- FORMULÁRIO DE MAPEAMENTO -->
+          <!-- method post envia os dados no corpo da requisição -->
+          <!-- action identifica o arquivo responsável pelo processamento -->
+          <form class="formulario" id="formulario-cultura-organizacional" method="post" action="cultura-organizacional.php">
+            <!-- IDENTIFICAÇÃO DA SITUAÇÃO -->
+            <!-- O conteúdo será atualizado posteriormente pelo JavaScript -->
+            <div class="grupo-campo">
+              <p class="orientacao-campo" id="contador-situacao">Situação 1 de 14</p>
+            </div>
+
+            <!-- CÓDIGO DA SITUAÇÃO -->
+            <!-- type hidden permite armazenar uma informação sem exibi-la na tela -->
+            <input type="hidden" id="codigo-situacao" name="codigo_situacao" value="CO01" />
+
+            <!-- SITUAÇÃO-PROBLEMA E ALTERNATIVAS -->
+            <!-- fieldset agrupa as alternativas relacionadas à mesma situação -->
+            <fieldset class="grupo-formulario" id="grupo-situacao">
+              <!-- SITUAÇÃO-PROBLEMA -->
+              <!-- O legend identifica a pergunta associada às alternativas -->
+              <legend id="titulo-situacao">
+                <strong>Situação-problema:</strong>
+                Durante a execução de um projeto, a equipe identifica um problema que exige mudanças nas atividades planejadas. Como as lideranças normalmente atuam?
+              </legend>
+
+              <!-- ORIENTAÇÃO PARA A RESPOSTA -->
+              <p class="orientacao-campo" id="orientacao-resposta">Selecione a alternativa que melhor representa a prática da organização.</p>
+
+              <!-- GRUPO DE ALTERNATIVAS -->
+              <!-- O conteúdo será substituído conforme a situação apresentada -->
+              <div class="grupo-alternativas" id="grupo-alternativas">
+                <!-- PRIMEIRA ALTERNATIVA -->
+                <!-- type radio permite selecionar apenas uma opção do grupo -->
+                <!-- name deve ser igual em todas as alternativas da mesma situação -->
+                <!-- value identifica a alternativa selecionada -->
+                <div class="grupo-alternativa">
+                  <input type="radio" id="alternativa-1" name="resposta" value="1" aria-describedby="orientacao-resposta" required />
+                  <label for="alternativa-1" id="texto-alternativa-1">A liderança define individualmente as mudanças necessárias.</label>
+                </div>
+
+                <!-- SEGUNDA ALTERNATIVA -->
+                <div class="grupo-alternativa">
+                  <input type="radio" id="alternativa-2" name="resposta" value="2" />
+                  <label for="alternativa-2" id="texto-alternativa-2">A liderança consulta a equipe antes de decidir.</label>
+                </div>
+
+                <!-- TERCEIRA ALTERNATIVA -->
+                <div class="grupo-alternativa">
+                  <input type="radio" id="alternativa-3" name="resposta" value="3" />
+                  <label for="alternativa-3" id="texto-alternativa-3">A liderança analisa as contribuições e constrói uma decisão conjunta.</label>
+                </div>
+
+                <!-- QUARTA ALTERNATIVA -->
+                <div class="grupo-alternativa">
+                  <input type="radio" id="alternativa-4" name="resposta" value="4" />
+                  <label for="alternativa-4" id="texto-alternativa-4">A equipe possui autonomia para decidir, com acompanhamento da liderança.</label>
+                </div>
+
+                <!-- QUINTA ALTERNATIVA -->
+                <div class="grupo-alternativa">
+                  <input type="radio" id="alternativa-5" name="resposta" value="5" />
+                  <label for="alternativa-5" id="texto-alternativa-5">A liderança delega decisões dentro dos limites acordados e atua como facilitadora.</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- ÁREA DE MENSAGENS DO FORMULÁRIO -->
+            <!-- aria-live permite anunciar alterações de conteúdo aos leitores de tela -->
+            <div class="mensagem-formulario" id="mensagem-cultura-organizacional" aria-live="polite"></div>
+
+            <!-- BOTÕES DE NAVEGAÇÃO -->
+            <!-- type button permite executar ações sem enviar o formulário -->
+            <div class="botoes-formulario">
+              <!-- RETORNAR À SITUAÇÃO ANTERIOR -->
+              <button type="button" class="botao botao-secundario" id="botao-anterior" disabled>Anterior</button>
+
+              <!-- AVANÇAR PARA A PRÓXIMA SITUAÇÃO -->
+              <button type="button" class="botao botao-principal" id="botao-proximo" disabled>Próxima</button>
+
+              <!-- FINALIZAR O MAPEAMENTO -->
+              <!-- hidden mantém o botão oculto até a última situação -->
+              <button type="submit" class="botao botao-principal" id="botao-finalizar" hidden disabled>Finalizar mapeamento</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

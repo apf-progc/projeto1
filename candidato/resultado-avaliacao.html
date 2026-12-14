@@ -1,0 +1,984 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Resultado da avaliação</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Consulte os resultados das avaliações técnicas e acompanhe o desenvolvimento de suas competências." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-candidato.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-pessoais.html" class="item-menu">Dados pessoais</a>
+              </li>
+              <li>
+                <a href="perfil-profissional.html" class="item-menu">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu">Experiências profissionais</a>
+              </li>
+              <li>
+                <a href="idiomas.html" class="item-menu">Idiomas</a>
+              </li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu ativo">Competências técnicas</a>
+              </li>
+              <li>
+                <a href="competencias-comportamentais.html" class="item-menu">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="perfil-consolidado.html" class="item-menu">Perfil consolidado</a>
+              </li>
+              <li>
+                <span class="item-menu item-bloqueado" id="menu-oportunidades" aria-disabled="true">Oportunidades profissionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <div class="grupo-menu">
+            <a href="login-candidato.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Resultado da avaliação técnica</h1>
+          <p>Acompanhe os resultados de suas avaliações, identifique seus conhecimentos validados e reconheça oportunidades de desenvolvimento profissional.</p>
+        </section>
+
+        <!-- IDENTIFICAÇÃO DA AVALIAÇÃO -->
+        <section class="cartao" aria-labelledby="titulo-identificacao-avaliacao">
+          <h2 class="titulo-secao" id="titulo-identificacao-avaliacao">Identificação da avaliação</h2>
+
+          <!-- IDENTIFICAÇÃO DA COMPETÊNCIA -->
+          <!-- As informações serão recuperadas posteriormente do banco de dados -->
+          <div class="grupo-formulario">
+            <h3 id="nome-competencia-avaliada">Competência técnica</h3>
+            <p id="categoria-competencia-avaliada">Categoria: aguardando carregamento.</p>
+            <p id="descricao-competencia-avaliada"></p>
+          </div>
+
+          <!-- INFORMAÇÕES DA AVALIAÇÃO -->
+          <div class="grupo-formulario">
+            <p id="codigo-avaliacao">Código da avaliação: —</p>
+            <p id="protocolo-avaliacao">Protocolo: —</p>
+            <p id="tipo-avaliacao">Metodologia: —</p>
+            <p id="data-realizacao-avaliacao">Data de realização: —</p>
+            <p id="data-conclusao-avaliacao">Data de conclusão: —</p>
+            <p id="numero-tentativa">Tentativa: —</p>
+            <p id="tempo-utilizado">Tempo utilizado: —</p>
+          </div>
+
+          <!-- SITUAÇÃO DA AVALIAÇÃO -->
+          <p>
+            Situação:
+            <span class="status status-pendente" id="status-avaliacao">Aguardando carregamento</span>
+          </p>
+
+          <!-- MENSAGENS DA IDENTIFICAÇÃO -->
+          <div class="mensagem-formulario" id="mensagem-identificacao-avaliacao" aria-live="polite"></div>
+        </section>
+
+        <!-- ACOMPANHAMENTO DA AVALIAÇÃO -->
+        <section class="cartao" id="secao-acompanhamento-avaliacao" aria-labelledby="titulo-acompanhamento-avaliacao" hidden>
+          <h2 class="titulo-secao" id="titulo-acompanhamento-avaliacao">Acompanhamento da avaliação</h2>
+
+          <!-- ETAPAS DA VALIDAÇÃO -->
+          <ul class="lista-etapas" id="lista-etapas-avaliacao">
+            <!-- RECEBIMENTO DA AVALIAÇÃO -->
+            <li class="item-etapa" data-etapa="recebimento">
+              <span>Avaliação recebida</span>
+              <span class="status status-pendente" id="status-recebimento">Pendente</span>
+            </li>
+
+            <!-- VERIFICAÇÃO DOS REGISTROS -->
+            <li class="item-etapa" data-etapa="verificacao">
+              <span>Verificação dos registros enviados</span>
+              <span class="status status-pendente" id="status-verificacao">Pendente</span>
+            </li>
+
+            <!-- CORREÇÃO AUTOMÁTICA -->
+            <li class="item-etapa" id="etapa-correcao-automatica" data-etapa="correcao_automatica" hidden>
+              <span>Correção automática das questões objetivas</span>
+              <span class="status status-pendente" id="status-correcao-automatica">Pendente</span>
+            </li>
+
+            <!-- DISTRIBUIÇÃO PARA O AVALIADOR -->
+            <li class="item-etapa" id="etapa-distribuicao-avaliador" data-etapa="distribuicao" hidden>
+              <span>Encaminhamento ao avaliador especialista</span>
+              <span class="status status-pendente" id="status-distribuicao-avaliador">Pendente</span>
+            </li>
+
+            <!-- ANÁLISE DO ESPECIALISTA -->
+            <li class="item-etapa" id="etapa-analise-especialista" data-etapa="analise_especialista" hidden>
+              <span>Análise técnica do especialista</span>
+              <span class="status status-pendente" id="status-analise-especialista">Pendente</span>
+            </li>
+
+            <!-- CONSOLIDAÇÃO DO RESULTADO -->
+            <li class="item-etapa" data-etapa="consolidacao">
+              <span>Consolidação do resultado</span>
+              <span class="status status-pendente" id="status-consolidacao">Pendente</span>
+            </li>
+
+            <!-- DISPONIBILIZAÇÃO DO RESULTADO -->
+            <li class="item-etapa" data-etapa="publicacao">
+              <span>Disponibilização do resultado</span>
+              <span class="status status-pendente" id="status-publicacao">Pendente</span>
+            </li>
+          </ul>
+
+          <!-- PROGRESSO DA VALIDAÇÃO -->
+          <div class="grupo-formulario">
+            <label for="barra-progresso-validacao">Progresso da validação</label>
+            <progress class="barra-progresso" id="barra-progresso-validacao" value="0" max="100">0%</progress>
+            <p class="descricao-progresso" id="descricao-progresso-validacao">Aguardando processamento.</p>
+          </div>
+
+          <!-- PREVISÃO DE CONCLUSÃO -->
+          <p id="previsao-conclusao-avaliacao"></p>
+
+          <!-- MENSAGENS DO ACOMPANHAMENTO -->
+          <div class="mensagem-formulario" id="mensagem-acompanhamento-avaliacao" aria-live="polite"></div>
+        </section>
+
+        <!-- INDICADORES DO RESULTADO -->
+        <!-- Será apresentada após a publicação do resultado -->
+        <section class="secao-indicadores" id="secao-indicadores-resultado" aria-labelledby="titulo-indicadores" hidden>
+          <h2 class="titulo-secao" id="titulo-indicadores">Resultado da avaliação</h2>
+
+          <div class="grade-indicadores">
+            <!-- NÍVEL DECLARADO -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Nível declarado</h3>
+              <strong class="valor-indicador" id="nivel-declarado">—</strong>
+              <p class="descricao-indicador">Nível informado no momento da avaliação</p>
+            </article>
+
+            <!-- NÍVEL AVALIADO -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Nível avaliado</h3>
+              <strong class="valor-indicador" id="nivel-avaliado">—</strong>
+              <p class="descricao-indicador">Nível correspondente ao desafio realizado</p>
+            </article>
+
+            <!-- NÍVEL VALIDADO -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Nível validado</h3>
+              <strong class="valor-indicador" id="nivel-validado">—</strong>
+              <p class="descricao-indicador">Nível confirmado pelas evidências avaliadas</p>
+            </article>
+
+            <!-- PONTUAÇÃO GERAL -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Pontuação geral</h3>
+              <strong class="valor-indicador" id="pontuacao-geral">—</strong>
+              <p class="descricao-indicador">Resultado consolidado da avaliação</p>
+            </article>
+
+            <!-- PONTUAÇÃO MÍNIMA -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Pontuação mínima</h3>
+              <strong class="valor-indicador" id="pontuacao-minima">—</strong>
+              <p class="descricao-indicador">Critério de validação estabelecido</p>
+            </article>
+
+            <!-- RESULTADO DA VALIDAÇÃO -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Resultado da validação</h3>
+              <strong class="valor-indicador" id="resultado-validacao">—</strong>
+              <p class="descricao-indicador">Situação final da competência avaliada</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- CORREÇÃO AUTOMÁTICA -->
+        <section class="cartao" id="secao-correcao-automatica" aria-labelledby="titulo-correcao-automatica" hidden>
+          <h2 class="titulo-secao" id="titulo-correcao-automatica">Resultado da avaliação objetiva</h2>
+          <p>As questões objetivas são corrigidas automaticamente pelo sistema, conforme os critérios estabelecidos para a avaliação.</p>
+
+          <!-- INDICADORES DA CORREÇÃO -->
+          <div class="grade-indicadores">
+            <!-- TOTAL DE QUESTÕES -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Total de questões</h3>
+              <strong class="valor-indicador" id="total-questoes">—</strong>
+            </article>
+
+            <!-- QUESTÕES CORRETAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Respostas corretas</h3>
+              <strong class="valor-indicador" id="total-respostas-corretas">—</strong>
+            </article>
+
+            <!-- QUESTÕES INCORRETAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Respostas incorretas</h3>
+              <strong class="valor-indicador" id="total-respostas-incorretas">—</strong>
+            </article>
+
+            <!-- QUESTÕES NÃO RESPONDIDAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Não respondidas</h3>
+              <strong class="valor-indicador" id="total-questoes-nao-respondidas">—</strong>
+            </article>
+
+            <!-- QUESTÕES ANULADAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Questões anuladas</h3>
+              <strong class="valor-indicador" id="total-questoes-anuladas">—</strong>
+            </article>
+
+            <!-- APROVEITAMENTO -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Aproveitamento</h3>
+              <strong class="valor-indicador" id="percentual-aproveitamento">—</strong>
+            </article>
+          </div>
+
+          <!-- PONTUAÇÃO DA AVALIAÇÃO OBJETIVA -->
+          <div class="grupo-formulario">
+            <p id="pontuacao-objetiva"></p>
+            <p id="peso-avaliacao-objetiva"></p>
+          </div>
+
+          <!-- DESEMPENHO POR CONTEÚDO -->
+          <div class="grupo-formulario">
+            <h3>Desempenho por conteúdo avaliado</h3>
+            <div id="lista-desempenho-conteudos"></div>
+          </div>
+
+          <!-- ORIENTAÇÃO SOBRE A CORREÇÃO -->
+          <p class="orientacao-campo">Os resultados serão apresentados conforme as regras de divulgação da avaliação, preservando a segurança do banco de questões.</p>
+        </section>
+
+        <!-- RESULTADO DA AVALIAÇÃO DISCURSIVA -->
+        <section class="cartao" id="secao-avaliacao-discursiva" aria-labelledby="titulo-avaliacao-discursiva" hidden>
+          <h2 class="titulo-secao" id="titulo-avaliacao-discursiva">Resultado da avaliação discursiva</h2>
+          <p>As respostas discursivas são analisadas conforme os critérios técnicos definidos para a competência.</p>
+
+          <!-- INFORMAÇÕES DA AVALIAÇÃO -->
+          <div class="grupo-formulario">
+            <p id="total-questoes-discursivas"></p>
+            <p id="pontuacao-discursiva"></p>
+            <p id="peso-avaliacao-discursiva"></p>
+          </div>
+
+          <!-- RESULTADOS DAS QUESTÕES -->
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-questoes-discursivas" aria-labelledby="titulo-avaliacao-discursiva">
+              <thead>
+                <tr>
+                  <th scope="col">Questão</th>
+                  <th scope="col">Conteúdo avaliado</th>
+                  <th scope="col">Pontuação obtida</th>
+                  <th scope="col">Pontuação máxima</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="lista-questoes-discursivas">
+                <tr>
+                  <td colspan="5">Nenhum resultado disponível.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- RESULTADO DA DEMONSTRAÇÃO PRÁTICA -->
+        <section class="cartao" id="secao-resultado-pratico" aria-labelledby="titulo-resultado-pratico" hidden>
+          <h2 class="titulo-secao" id="titulo-resultado-pratico">Resultado da demonstração prática</h2>
+
+          <!-- IDENTIFICAÇÃO DO DESAFIO -->
+          <div class="grupo-formulario">
+            <h3 id="nome-desafio">Desafio técnico</h3>
+            <p id="codigo-desafio"></p>
+            <p id="descricao-desafio"></p>
+            <p id="metodologia-demonstracao"></p>
+          </div>
+
+          <!-- RESULTADO DA EXECUÇÃO -->
+          <div class="grupo-formulario">
+            <h3>Desempenho na atividade</h3>
+            <p id="pontuacao-pratica"></p>
+            <p id="peso-avaliacao-pratica"></p>
+            <p id="resultado-demonstracao"></p>
+          </div>
+
+          <!-- REQUISITOS DO DESAFIO -->
+          <div class="grupo-formulario">
+            <h3>Atendimento aos requisitos</h3>
+
+            <div class="container-tabela">
+              <table class="tabela-registros" id="tabela-requisitos-desafio">
+                <thead>
+                  <tr>
+                    <th scope="col">Requisito</th>
+                    <th scope="col">Situação</th>
+                    <th scope="col">Observações</th>
+                  </tr>
+                </thead>
+
+                <tbody id="lista-requisitos-desafio">
+                  <tr>
+                    <td colspan="3">Nenhum requisito avaliado disponível.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DESEMPENHO POR CRITÉRIO -->
+        <section class="cartao" id="secao-criterios-avaliacao" aria-labelledby="titulo-criterios-avaliacao" hidden>
+          <h2 class="titulo-secao" id="titulo-criterios-avaliacao">Desempenho por critério</h2>
+          <p>Consulte o desempenho obtido em cada critério estabelecido para a avaliação.</p>
+
+          <!-- INDICADORES DINÂMICOS DOS CRITÉRIOS -->
+          <!-- Os critérios serão recuperados da configuração da avaliação -->
+          <div id="lista-criterios-avaliacao"></div>
+
+          <!-- TABELA DE PONTUAÇÃO -->
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-criterios-avaliacao" aria-labelledby="titulo-criterios-avaliacao">
+              <thead>
+                <tr>
+                  <th scope="col">Critério</th>
+                  <th scope="col">Peso</th>
+                  <th scope="col">Pontuação obtida</th>
+                  <th scope="col">Pontuação máxima</th>
+                  <th scope="col">Observações</th>
+                </tr>
+              </thead>
+
+              <tbody id="lista-pontuacoes-criterios">
+                <tr>
+                  <td colspan="5">Nenhum critério disponível.</td>
+                </tr>
+              </tbody>
+
+              <!-- TOTALIZAÇÃO DA PONTUAÇÃO -->
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td id="total-peso-criterios">—</td>
+                  <td id="total-pontuacao-obtida">—</td>
+                  <td id="total-pontuacao-maxima">—</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <!-- ORIENTAÇÃO SOBRE OS CRITÉRIOS -->
+          <p class="orientacao-campo">Os critérios e seus respectivos pesos poderão variar conforme a competência, o nível de domínio e a metodologia utilizada.</p>
+        </section>
+
+        <!-- GRAVAÇÃO DA AVALIAÇÃO -->
+        <section class="cartao" id="secao-gravacao-avaliacao" aria-labelledby="titulo-gravacao-avaliacao" hidden>
+          <h2 class="titulo-secao" id="titulo-gravacao-avaliacao">Gravação da avaliação</h2>
+          <p>Consulte a demonstração realizada durante sua avaliação técnica.</p>
+
+          <!-- INFORMAÇÕES DA GRAVAÇÃO -->
+          <div class="grupo-formulario">
+            <p id="tipo-gravacao"></p>
+            <p id="data-gravacao"></p>
+            <p id="duracao-gravacao"></p>
+            <p id="situacao-gravacao"></p>
+            <p id="integridade-gravacao"></p>
+          </div>
+
+          <!-- REPRODUÇÃO DO VÍDEO -->
+          <!-- O endereço protegido será disponibilizado após a verificação das permissões -->
+          <video id="video-avaliacao" controls playsinline preload="metadata" hidden></video>
+
+          <!-- MENSAGENS SOBRE A GRAVAÇÃO -->
+          <div class="mensagem-formulario" id="mensagem-gravacao-avaliacao" aria-live="polite"></div>
+
+          <!-- CONTROLES DA GRAVAÇÃO -->
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-principal" id="botao-visualizar-gravacao" disabled>Visualizar gravação</button>
+          </div>
+
+          <!-- ORIENTAÇÃO SOBRE PRIVACIDADE -->
+          <p class="orientacao-campo">O acesso à gravação será controlado conforme as permissões e os prazos de retenção definidos na Política de Privacidade.</p>
+          <p>
+            Consulte a
+            <a href="../politica-privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
+          </p>
+        </section>
+
+        <!-- ARQUIVOS ENTREGUES -->
+        <section class="cartao" id="secao-arquivos-avaliacao" aria-labelledby="titulo-arquivos-avaliacao" hidden>
+          <h2 class="titulo-secao" id="titulo-arquivos-avaliacao">Materiais desenvolvidos</h2>
+          <p>Consulte os arquivos encaminhados durante a realização da atividade.</p>
+
+          <!-- TABELA DOS ARQUIVOS -->
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-arquivos-avaliacao" aria-labelledby="titulo-arquivos-avaliacao">
+              <thead>
+                <tr>
+                  <th scope="col">Arquivo</th>
+                  <th scope="col">Formato</th>
+                  <th scope="col">Tamanho</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="lista-arquivos-avaliacao">
+                <tr>
+                  <td colspan="5">Nenhum arquivo disponível.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PARECER DO AVALIADOR ESPECIALISTA -->
+        <section class="cartao" id="secao-parecer-avaliador" aria-labelledby="titulo-parecer-avaliador" hidden>
+          <h2 class="titulo-secao" id="titulo-parecer-avaliador">Parecer do avaliador especialista</h2>
+
+          <!-- IDENTIFICAÇÃO PROFISSIONAL DO AVALIADOR -->
+          <div class="grupo-formulario">
+            <h3>Responsável pela avaliação</h3>
+            <p id="identificacao-avaliador"></p>
+            <p id="especialidade-avaliador"></p>
+            <p id="data-emissao-parecer"></p>
+            <p id="codigo-parecer"></p>
+          </div>
+
+          <!-- PARECER TÉCNICO -->
+          <div class="grupo-formulario">
+            <h3>Análise técnica</h3>
+            <p id="parecer-tecnico"></p>
+          </div>
+
+          <!-- CONHECIMENTOS DEMONSTRADOS -->
+          <div class="grupo-formulario">
+            <h3>Conhecimentos demonstrados</h3>
+            <ul class="lista-registros" id="lista-conhecimentos-demonstrados"></ul>
+          </div>
+
+          <!-- PONTOS FORTES -->
+          <div class="grupo-formulario">
+            <h3>Pontos fortes</h3>
+            <ul class="lista-registros" id="lista-pontos-fortes"></ul>
+          </div>
+
+          <!-- OPORTUNIDADES DE MELHORIA -->
+          <div class="grupo-formulario">
+            <h3>Oportunidades de melhoria</h3>
+            <ul class="lista-registros" id="lista-oportunidades-melhoria"></ul>
+          </div>
+
+          <!-- JUSTIFICATIVA DO NÍVEL VALIDADO -->
+          <div class="grupo-formulario">
+            <h3>Justificativa do resultado</h3>
+            <p id="justificativa-nivel-validado"></p>
+          </div>
+
+          <!-- LIMITAÇÕES DA AVALIAÇÃO -->
+          <div class="grupo-formulario" id="grupo-limitacoes-avaliacao" hidden>
+            <h3>Limitações da avaliação</h3>
+            <p id="limitacoes-avaliacao"></p>
+          </div>
+        </section>
+
+        <!-- RECOMENDAÇÕES DE DESENVOLVIMENTO -->
+        <section class="cartao" id="secao-recomendacoes" aria-labelledby="titulo-recomendacoes" hidden>
+          <h2 class="titulo-secao" id="titulo-recomendacoes">Recomendações de desenvolvimento profissional</h2>
+          <p>Identifique conhecimentos e habilidades que poderão contribuir para seu desenvolvimento profissional.</p>
+
+          <!-- CONHECIMENTOS A DESENVOLVER -->
+          <div class="grupo-formulario">
+            <h3>Conhecimentos a desenvolver</h3>
+            <ul class="lista-registros" id="lista-conhecimentos-desenvolver"></ul>
+          </div>
+
+          <!-- ATIVIDADES RECOMENDADAS -->
+          <div class="grupo-formulario">
+            <h3>Atividades recomendadas</h3>
+            <ul class="lista-registros" id="lista-atividades-recomendadas"></ul>
+          </div>
+
+          <!-- CURSOS E MATERIAIS -->
+          <div class="grupo-formulario" id="grupo-recursos-aprendizagem" hidden>
+            <h3>Recursos de aprendizagem</h3>
+            <ul class="lista-registros" id="lista-recursos-aprendizagem"></ul>
+          </div>
+
+          <!-- ORIENTAÇÕES PARA O PRÓXIMO NÍVEL -->
+          <div class="grupo-formulario" id="grupo-proximo-nivel" hidden>
+            <h3>Preparação para o próximo nível</h3>
+            <p id="proximo-nivel"></p>
+            <p id="orientacao-proximo-nivel"></p>
+          </div>
+
+          <!-- ORIENTAÇÃO SOBRE AS RECOMENDAÇÕES -->
+          <p class="orientacao-campo">As recomendações possuem caráter orientativo e não constituem exigências obrigatórias para permanecer na plataforma.</p>
+        </section>
+
+        <!-- HISTÓRICO DE AVALIAÇÕES -->
+        <section class="cartao" id="secao-historico-avaliacoes" aria-labelledby="titulo-historico-avaliacoes" hidden>
+          <h2 class="titulo-secao" id="titulo-historico-avaliacoes">Histórico de avaliações</h2>
+          <p>Acompanhe as tentativas realizadas para esta competência.</p>
+
+          <!-- INDICADORES DO HISTÓRICO -->
+          <div class="grade-indicadores">
+            <!-- TOTAL DE TENTATIVAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Tentativas realizadas</h3>
+              <strong class="valor-indicador" id="total-tentativas">—</strong>
+            </article>
+
+            <!-- AVALIAÇÕES CONCLUÍDAS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Avaliações concluídas</h3>
+              <strong class="valor-indicador" id="total-avaliacoes-concluidas">—</strong>
+            </article>
+
+            <!-- NÍVEL VALIDADO ATUAL -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Nível validado atual</h3>
+              <strong class="valor-indicador" id="nivel-validado-atual">—</strong>
+            </article>
+
+            <!-- TENTATIVAS DISPONÍVEIS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Tentativas disponíveis</h3>
+              <strong class="valor-indicador" id="tentativas-disponiveis">—</strong>
+            </article>
+          </div>
+
+          <!-- TABELA DO HISTÓRICO -->
+          <div class="container-tabela">
+            <table class="tabela-registros" id="tabela-historico-avaliacoes" aria-labelledby="titulo-historico-avaliacoes">
+              <thead>
+                <tr>
+                  <th scope="col">Tentativa</th>
+                  <th scope="col">Data</th>
+                  <th scope="col">Metodologia</th>
+                  <th scope="col">Nível avaliado</th>
+                  <th scope="col">Nível validado</th>
+                  <th scope="col">Pontuação</th>
+                  <th scope="col">Situação</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+
+              <tbody id="lista-historico-avaliacoes">
+                <tr>
+                  <td colspan="8">Nenhuma avaliação disponível.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ORIENTAÇÃO SOBRE O HISTÓRICO -->
+          <p class="orientacao-campo">
+            As avaliações anteriores serão preservadas conforme as regras de retenção do sistema. Uma nova avaliação não altera os registros históricos das tentativas anteriores.
+          </p>
+        </section>
+
+        <!-- SOLICITAÇÃO DE REVISÃO -->
+        <section class="cartao" id="secao-solicitacao-revisao" aria-labelledby="titulo-solicitacao-revisao" hidden>
+          <h2 class="titulo-secao" id="titulo-solicitacao-revisao">Solicitar revisão do resultado</h2>
+          <p>Caso identifique uma possível inconsistência na avaliação, você poderá solicitar a revisão do resultado, conforme as regras estabelecidas.</p>
+
+          <!-- INFORMAÇÕES SOBRE O PRAZO -->
+          <div class="grupo-formulario">
+            <p id="prazo-solicitacao-revisao"></p>
+            <p id="situacao-disponibilidade-revisao"></p>
+          </div>
+
+          <!-- FORMULÁRIO DE SOLICITAÇÃO -->
+          <form class="formulario" id="formulario-solicitacao-revisao" method="post" action="solicitar-revisao-avaliacao.php">
+            <!-- IDENTIFICAÇÃO DA AVALIAÇÃO -->
+            <input type="hidden" id="id-avaliacao-revisao" name="id_avaliacao" />
+
+            <!-- MOTIVO DA SOLICITAÇÃO -->
+            <div class="grupo-campo">
+              <label for="motivo-revisao">Motivo da solicitação *</label>
+              <select id="motivo-revisao" name="motivo_revisao" required>
+                <option value="">Selecione uma opção</option>
+                <option value="pontuacao">Divergência na pontuação</option>
+                <option value="criterios">Aplicação dos critérios de avaliação</option>
+                <option value="nivel_validado">Divergência no nível validado</option>
+                <option value="parecer">Inconsistência no parecer técnico</option>
+                <option value="evidencias">Análise das evidências apresentadas</option>
+                <option value="falha_tecnica">Ocorrência ou falha técnica</option>
+                <option value="acessibilidade">Adaptação de acessibilidade não atendida</option>
+                <option value="outros">Outros motivos</option>
+              </select>
+            </div>
+
+            <!-- CRITÉRIO QUESTIONADO -->
+            <div class="grupo-campo">
+              <label for="criterio-questionado">Critério relacionado à solicitação</label>
+              <select id="criterio-questionado" name="id_criterio">
+                <option value="">Selecione, quando aplicável</option>
+              </select>
+            </div>
+
+            <!-- JUSTIFICATIVA DA REVISÃO -->
+            <div class="grupo-campo">
+              <label for="justificativa-revisao">Justificativa da solicitação *</label>
+              <textarea
+                id="justificativa-revisao"
+                name="justificativa_revisao"
+                rows="6"
+                maxlength="5000"
+                required
+                placeholder="Descreva objetivamente a situação que motivou a solicitação de revisão."
+              ></textarea>
+            </div>
+
+            <!-- REFERÊNCIA À GRAVAÇÃO -->
+            <div class="grupo-campo">
+              <label for="referencia-gravacao">Trecho da gravação relacionado à solicitação</label>
+              <input type="text" id="referencia-gravacao" name="referencia_gravacao" maxlength="100" placeholder="Exemplo: entre 00:05:20 e 00:07:40" />
+              <small class="orientacao-campo">Informe o intervalo do vídeo, quando aplicável.</small>
+            </div>
+
+            <!-- CONFIRMAÇÃO DA SOLICITAÇÃO -->
+            <div class="grupo-termos">
+              <input type="checkbox" id="confirmar-solicitacao-revisao" name="confirmar_solicitacao_revisao" value="1" required />
+              <label for="confirmar-solicitacao-revisao">Confirmo que revisei as informações e desejo encaminhar esta solicitação.</label>
+            </div>
+
+            <!-- ORIENTAÇÃO SOBRE A REVISÃO -->
+            <p class="orientacao-campo">A revisão poderá manter ou alterar o resultado, mediante análise fundamentada dos registros da avaliação.</p>
+
+            <!-- MENSAGENS DA SOLICITAÇÃO -->
+            <div class="mensagem-formulario" id="mensagem-solicitacao-revisao" aria-live="polite"></div>
+
+            <!-- BOTÕES DO FORMULÁRIO -->
+            <div class="botoes-formulario">
+              <button type="reset" class="botao botao-secundario">Limpar campos</button>
+              <button type="submit" class="botao botao-principal" id="botao-solicitar-revisao" disabled>Enviar solicitação</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ACOMPANHAMENTO DA REVISÃO -->
+        <section class="cartao" id="secao-acompanhamento-revisao" aria-labelledby="titulo-acompanhamento-revisao" hidden>
+          <h2 class="titulo-secao" id="titulo-acompanhamento-revisao">Acompanhamento da revisão</h2>
+
+          <!-- IDENTIFICAÇÃO DA SOLICITAÇÃO -->
+          <div class="grupo-formulario">
+            <p id="protocolo-revisao"></p>
+            <p id="data-solicitacao-revisao"></p>
+            <p id="motivo-revisao-solicitada"></p>
+            <p id="justificativa-revisao-solicitada"></p>
+          </div>
+
+          <!-- SITUAÇÃO DA SOLICITAÇÃO -->
+          <p>
+            Situação:
+            <span class="status status-pendente" id="status-revisao">Aguardando análise</span>
+          </p>
+
+          <!-- RESULTADO DA REVISÃO -->
+          <div class="grupo-formulario" id="grupo-resultado-revisao" hidden>
+            <h3>Resultado da revisão</h3>
+            <p id="data-conclusao-revisao"></p>
+            <p id="resultado-revisao"></p>
+            <p id="parecer-revisao"></p>
+            <p id="pontuacao-anterior-revisao"></p>
+            <p id="pontuacao-apos-revisao"></p>
+            <p id="nivel-anterior-revisao"></p>
+            <p id="nivel-apos-revisao"></p>
+          </div>
+
+          <!-- MENSAGENS DO ACOMPANHAMENTO -->
+          <div class="mensagem-formulario" id="mensagem-acompanhamento-revisao" aria-live="polite"></div>
+        </section>
+
+        <!-- NOVA AVALIAÇÃO -->
+        <section class="cartao" id="secao-nova-avaliacao" aria-labelledby="titulo-nova-avaliacao" hidden>
+          <h2 class="titulo-secao" id="titulo-nova-avaliacao">Realizar nova avaliação</h2>
+          <p>Você poderá realizar uma nova avaliação para demonstrar a evolução de seus conhecimentos ou solicitar a validação de outro nível de domínio.</p>
+
+          <!-- CONDIÇÕES PARA UMA NOVA TENTATIVA -->
+          <div class="grupo-formulario">
+            <p id="condicoes-nova-avaliacao"></p>
+            <p id="data-disponibilidade-nova-avaliacao"></p>
+            <p id="quantidade-tentativas-disponiveis"></p>
+          </div>
+
+          <!-- FORMULÁRIO DE SOLICITAÇÃO -->
+          <form class="formulario" id="formulario-nova-avaliacao" method="get" action="avaliacao-tecnica.html">
+            <!-- IDENTIFICAÇÃO DA COMPETÊNCIA -->
+            <input type="hidden" id="id-competencia-nova-avaliacao" name="id_competencia_candidato" />
+
+            <!-- NÍVEL PRETENDIDO -->
+            <div class="grupo-campo">
+              <label for="nivel-pretendido">Nível que deseja avaliar *</label>
+              <select id="nivel-pretendido" name="nivel_pretendido" required>
+                <option value="">Selecione uma opção</option>
+                <option value="1">Básico</option>
+                <option value="2">Intermediário</option>
+                <option value="3">Avançado</option>
+                <option value="4">Especialista</option>
+              </select>
+            </div>
+
+            <!-- ORIENTAÇÃO SOBRE A NOVA TENTATIVA -->
+            <p class="orientacao-campo">A nova tentativa poderá utilizar um desafio diferente daquele realizado anteriormente. A disponibilidade será verificada conforme as regras da competência.</p>
+
+            <!-- MENSAGENS DA NOVA AVALIAÇÃO -->
+            <div class="mensagem-formulario" id="mensagem-nova-avaliacao" aria-live="polite"></div>
+
+            <!-- BOTÃO DE ENCAMINHAMENTO -->
+            <div class="botoes-formulario">
+              <button type="submit" class="botao botao-principal" id="botao-nova-avaliacao" disabled>Acessar nova avaliação</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ATUALIZAÇÃO DO PERFIL -->
+        <section class="cartao" id="secao-atualizacao-perfil" aria-labelledby="titulo-atualizacao-perfil" hidden>
+          <h2 class="titulo-secao" id="titulo-atualizacao-perfil">Atualização do perfil profissional</h2>
+
+          <!-- INFORMAÇÕES SOBRE A COMPETÊNCIA -->
+          <div class="grupo-formulario">
+            <p id="situacao-atualizacao-perfil"></p>
+            <p id="nivel-registrado-perfil"></p>
+            <p id="data-atualizacao-perfil"></p>
+            <p id="validade-competencia"></p>
+          </div>
+
+          <!-- ORIENTAÇÃO SOBRE A VALIDAÇÃO -->
+          <p class="orientacao-campo">O nível validado será registrado separadamente do nível autodeclarado, preservando o histórico de desenvolvimento da competência.</p>
+        </section>
+
+        <!-- NAVEGAÇÃO -->
+        <section class="cartao" aria-labelledby="titulo-navegacao">
+          <h2 class="titulo-secao" id="titulo-navegacao">Continuar</h2>
+
+          <div class="botoes-formulario">
+            <a href="competencias-tecnicas.html" class="botao botao-secundario">Minhas competências</a>
+            <a href="perfil-consolidado.html" class="botao botao-principal">Consultar perfil consolidado</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODELO DE DESEMPENHO POR CONTEÚDO -->
+    <template id="modelo-desempenho-conteudo">
+      <div class="grupo-formulario">
+        <h3 data-campo="nome-conteudo"></h3>
+        <progress class="barra-progresso" data-campo="progresso-conteudo" value="0" max="100"></progress>
+        <p class="descricao-progresso" data-campo="resultado-conteudo"></p>
+      </div>
+    </template>
+
+    <!-- MODELO DE QUESTÃO DISCURSIVA -->
+    <template id="modelo-questao-discursiva">
+      <tr>
+        <td data-campo="numero-questao"></td>
+        <td data-campo="conteudo-avaliado"></td>
+        <td data-campo="pontuacao-obtida"></td>
+        <td data-campo="pontuacao-maxima"></td>
+        <td>
+          <button type="button" class="botao botao-secundario" data-acao="visualizar-questao">Visualizar</button>
+        </td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE REQUISITO DO DESAFIO -->
+    <template id="modelo-requisito-desafio">
+      <tr>
+        <td data-campo="requisito"></td>
+        <td>
+          <span class="status" data-campo="situacao-requisito"></span>
+        </td>
+        <td data-campo="observacoes-requisito"></td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE INDICADOR DO CRITÉRIO -->
+    <template id="modelo-indicador-criterio">
+      <div class="grupo-formulario">
+        <h3 data-campo="nome-criterio"></h3>
+        <progress class="barra-progresso" data-campo="progresso-criterio" value="0" max="100"></progress>
+        <p class="descricao-progresso" data-campo="resultado-criterio"></p>
+      </div>
+    </template>
+
+    <!-- MODELO DE PONTUAÇÃO POR CRITÉRIO -->
+    <template id="modelo-pontuacao-criterio">
+      <tr>
+        <td data-campo="nome-criterio"></td>
+        <td data-campo="peso-criterio"></td>
+        <td data-campo="pontuacao-obtida"></td>
+        <td data-campo="pontuacao-maxima"></td>
+        <td data-campo="observacoes-criterio"></td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE ARQUIVO DA AVALIAÇÃO -->
+    <template id="modelo-arquivo-avaliacao">
+      <tr>
+        <td data-campo="nome-arquivo"></td>
+        <td data-campo="formato-arquivo"></td>
+        <td data-campo="tamanho-arquivo"></td>
+        <td>
+          <span class="status" data-campo="situacao-arquivo"></span>
+        </td>
+        <td>
+          <button type="button" class="botao botao-secundario" data-acao="consultar-arquivo">Consultar arquivo</button>
+        </td>
+      </tr>
+    </template>
+
+    <!-- MODELO DE RECOMENDAÇÃO -->
+    <template id="modelo-recomendacao">
+      <li>
+        <strong data-campo="titulo-recomendacao"></strong>
+        <p data-campo="descricao-recomendacao"></p>
+      </li>
+    </template>
+
+    <!-- MODELO DE REGISTRO DO HISTÓRICO -->
+    <template id="modelo-historico-avaliacao">
+      <tr>
+        <td data-campo="numero-tentativa"></td>
+        <td data-campo="data-avaliacao"></td>
+        <td data-campo="metodologia"></td>
+        <td data-campo="nivel-avaliado"></td>
+        <td data-campo="nivel-validado"></td>
+        <td data-campo="pontuacao"></td>
+        <td>
+          <span class="status" data-campo="situacao-avaliacao"></span>
+        </td>
+        <td>
+          <button type="button" class="botao botao-secundario" data-acao="consultar-resultado">Consultar resultado</button>
+        </td>
+      </tr>
+    </template>
+
+    <!-- JANELA DE VISUALIZAÇÃO DA QUESTÃO DISCURSIVA -->
+    <dialog class="janela-dialogo" id="dialogo-questao-discursiva" aria-labelledby="titulo-dialogo-questao">
+      <h2 class="titulo-secao" id="titulo-dialogo-questao">Resultado da questão discursiva</h2>
+
+      <!-- IDENTIFICAÇÃO DA QUESTÃO -->
+      <div class="grupo-formulario">
+        <h3 id="detalhe-numero-questao"></h3>
+        <p id="detalhe-enunciado-questao"></p>
+      </div>
+
+      <!-- RESPOSTA DO CANDIDATO -->
+      <div class="grupo-formulario">
+        <h3>Resposta apresentada</h3>
+        <p id="detalhe-resposta-candidato"></p>
+      </div>
+
+      <!-- RESULTADO DA CORREÇÃO -->
+      <div class="grupo-formulario">
+        <h3>Resultado da análise</h3>
+        <p id="detalhe-pontuacao-questao"></p>
+        <p id="detalhe-criterios-questao"></p>
+        <p id="detalhe-parecer-questao"></p>
+      </div>
+
+      <!-- FORMULÁRIO DE FECHAMENTO -->
+      <form class="formulario" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario">Fechar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JANELA DE CONFIRMAÇÃO DA REVISÃO -->
+    <dialog class="janela-dialogo" id="dialogo-confirmacao-revisao" aria-labelledby="titulo-confirmacao-revisao">
+      <h2 class="titulo-secao" id="titulo-confirmacao-revisao">Confirmar solicitação de revisão</h2>
+      <p>Deseja encaminhar a solicitação de revisão desta avaliação?</p>
+      <p>Os registros originais serão preservados durante o processo de análise.</p>
+
+      <!-- FORMULÁRIO DE CONFIRMAÇÃO -->
+      <form class="formulario" id="formulario-confirmacao-revisao" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="cancelar">Cancelar</button>
+          <button type="submit" class="botao botao-principal" value="confirmar">Confirmar solicitação</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

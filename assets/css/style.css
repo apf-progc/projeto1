@@ -1,0 +1,2039 @@
+/* IMPORTAÇÃO DAS FONTES */
+/* @import permite importar recursos externos */
+/* Importando as fontes Inter e Manrope do Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700&display=swap");
+
+/* IDENTIDADE VISUAL DO SISTEMA */
+/* :root permite definir variáveis globais reutilizáveis */
+:root {
+  /* Cores principais da identidade visual */
+  --cor-principal: #173b63;
+  --cor-apoio: #168c83;
+  --cor-destaque: #65a982;
+
+  /* Cores complementares */
+  --cor-branca: #ffffff;
+  --cor-fundo: #f5f7fa;
+  --cor-fundo-suave: #eaf4f2;
+  --cor-texto: #334155;
+  --cor-texto-secundario: #64748b;
+  --cor-borda: #e2e8f0;
+  --cor-borda-campo: #cbd5e1;
+
+  /* Cores utilizadas nas mensagens de erro */
+  --cor-erro: #b91c1c;
+  --cor-fundo-erro: #fef2f2;
+  --cor-borda-erro: #fecaca;
+
+  /* Cores utilizadas nas mensagens de sucesso */
+  --cor-sucesso: #166534;
+  --cor-fundo-sucesso: #f0fdf4;
+  --cor-borda-sucesso: #bbf7d0;
+
+  /* Cores utilizadas nos elementos desabilitados */
+  --cor-desabilitado: #94a3b8;
+  --cor-texto-desabilitado: #172b45;
+
+  /* Cores utilizadas nos estados de preenchimento */
+  --cor-pendente: #946200;
+  --cor-fundo-pendente: #fff3cd;
+  --cor-em-andamento: #245b9e;
+  --cor-fundo-em-andamento: #e3eefc;
+  --cor-bloqueado: #626b76;
+  --cor-fundo-bloqueado: #e9ecef;
+
+  /* Fontes utilizadas no sistema */
+  --fonte-titulo: "Manrope", sans-serif;
+  --fonte-texto: "Inter", sans-serif;
+
+  /* Dimensões reutilizáveis */
+  --largura-container: 1280px;
+  --largura-formulario: 480px;
+  --largura-dialogo: 680px;
+  --largura-menu-lateral: 260px;
+  --raio-pequeno: 6px;
+  --raio-padrao: 8px;
+  --raio-grande: 16px;
+
+  /* Espaçamentos reutilizáveis */
+  --espacamento-formulario: 20px;
+  --espacamento-painel: 24px;
+  --espacamento-cartao: 24px;
+
+  /* Sombras e sobreposições utilizadas nos componentes */
+  --sombra-leve: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --sombra-menu: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --sombra-container: 0 8px 24px rgba(23, 59, 99, 0.08);
+  --sombra-foco: 0 0 0 4px rgba(22, 140, 131, 0.08);
+  --cor-backdrop: rgba(23, 59, 99, 0.45);
+
+  /* Fundo utilizado no banner e nas páginas de autenticação */
+  --fundo-gradiente: linear-gradient(135deg, var(--cor-branca), var(--cor-fundo-suave));
+
+  /* Duração padrão das transições */
+  --tempo-transicao: 0.3s;
+}
+
+/* CONFIGURAÇÕES GERAIS */
+/* * seleciona todos os elementos da página */
+/* before e after representam os pseudoelementos */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  /* Incluindo a borda e o padding no cálculo das dimensões */
+  box-sizing: border-box;
+}
+
+/* A ocultação estrita de elementos com o atributo hidden será ativada na etapa de JavaScript (Etapa 10) */
+
+/* Configuração geral do documento HTML */
+html {
+  /* Permitindo a rolagem suave entre as seções */
+  scroll-behavior: smooth;
+}
+
+/* Configuração do conteúdo visível da página */
+body {
+  font-family: var(--fonte-texto);
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+  /* Garantindo que a página ocupe pelo menos a altura da tela */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Configuração compartilhada dos títulos */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--fonte-titulo);
+  color: var(--cor-principal);
+}
+
+/* Configuração compartilhada do conteúdo principal */
+/* flex 1 permite ocupar o espaço disponível */
+.conteudo-principal {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Configuração geral das imagens */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Configuração compartilhada das fontes dos controles */
+input,
+button,
+select,
+textarea {
+  font-family: var(--fonte-texto);
+}
+
+/* CONFIGURAÇÕES REUTILIZÁVEIS DOS CONTAINERS */
+/* A vírgula permite compartilhar propriedades entre diferentes seletores */
+.container-cabecalho,
+.container-banner,
+.container-rodape {
+  width: 100%;
+  max-width: var(--largura-container);
+  margin: 0 auto;
+}
+
+/* SEÇÕES INSTITUCIONAIS */
+.secao-institucional {
+  padding: 64px 32px;
+  scroll-margin-top: 24px;
+}
+
+.secao-suave,
+.secao-contato {
+  background-color: var(--cor-fundo-suave);
+}
+
+.container-secao {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.container-secao h2 {
+  margin-bottom: 16px;
+  font-size: 32px;
+}
+
+.container-secao p {
+  margin-bottom: 24px;
+  color: var(--cor-texto-secundario);
+  line-height: 1.8;
+}
+
+/* CABEÇALHO */
+/* Configuração compartilhada entre as páginas públicas e internas */
+.cabecalho {
+  background-color: var(--cor-branca);
+  width: 100%;
+  border-bottom: 1px solid var(--cor-borda);
+  box-shadow: var(--sombra-leve);
+}
+
+/* Configuração dos elementos internos do cabeçalho */
+.container-cabecalho {
+  padding: 20px 32px;
+  /* flex permite organizar os elementos dentro do container */
+  display: flex;
+  align-items: center;
+  /* Distribuindo os espaços entre os elementos */
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* IDENTIFICAÇÃO DA MARCA */
+.marca {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Configuração do nome Ânamo */
+.logotipo {
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--cor-principal);
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+/* Configuração da palavra Intelligence */
+.nome-empresa {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cor-apoio);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* MENU DE NAVEGAÇÃO DAS PÁGINAS PÚBLICAS */
+.menu {
+  display: flex;
+  align-items: center;
+}
+
+/* Configuração da lista de navegação */
+.lista-menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+/* Configuração dos links existentes dentro da lista */
+.lista-menu a {
+  text-decoration: none;
+  color: var(--cor-principal);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color var(--tempo-transicao);
+}
+
+/* Configuração dos links quando o mouse passa sobre eles */
+.lista-menu a:hover {
+  color: var(--cor-apoio);
+}
+
+/* ÁREA DE ACESSO AO SISTEMA */
+.acesso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* CONFIGURAÇÕES REUTILIZÁVEIS DOS BOTÕES */
+/* botao define as características compartilhadas por todos os botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--raio-padrao);
+  font-family: var(--fonte-texto);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color var(--tempo-transicao),
+    color var(--tempo-transicao),
+    border-color var(--tempo-transicao);
+}
+
+/* Configuração dos botões destinados às ações principais */
+.botao-principal {
+  background-color: var(--cor-apoio);
+  border-color: var(--cor-apoio);
+  color: var(--cor-branca);
+}
+
+/* Configuração dos botões principais habilitados */
+.botao-principal:hover:not(:disabled) {
+  background-color: var(--cor-principal);
+  border-color: var(--cor-principal);
+}
+
+/* Configuração dos botões destinados às ações secundárias */
+.botao-secundario {
+  background-color: var(--cor-branca);
+  border-color: var(--cor-principal);
+  color: var(--cor-principal);
+}
+
+/* Configuração dos botões secundários habilitados */
+.botao-secundario:hover:not(:disabled) {
+  background-color: var(--cor-principal);
+  color: var(--cor-branca);
+}
+
+/* Configuração dos botões que devem ocupar toda a largura disponível */
+.botao-largura-total {
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 15px;
+}
+
+/* Configuração compartilhada dos botões desabilitados */
+.botao:disabled {
+  background-color: var(--cor-desabilitado);
+  border-color: var(--cor-desabilitado);
+  color: var(--cor-texto-desabilitado);
+  cursor: not-allowed;
+}
+
+/* Configuração específica dos botões existentes no cabeçalho */
+.acesso .botao {
+  white-space: nowrap;
+}
+
+/* MENU DE ACESSO AO SISTEMA */
+/* position relative estabelece uma referência para as opções internas */
+.menu-acesso {
+  position: relative;
+}
+
+/* Configuração do título clicável do menu */
+.menu-acesso summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+/* Removendo o marcador padrão do summary em navegadores compatíveis */
+.menu-acesso summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Inserindo um indicador após o texto do menu */
+.menu-acesso summary::after {
+  content: "▾";
+  margin-left: 10px;
+}
+
+/* Alterando o indicador quando o menu estiver aberto */
+.menu-acesso[open] summary::after {
+  content: "▴";
+}
+
+/* Configuração das opções de acesso */
+.opcoes-acesso {
+  /* Posicionando as opções em relação ao menu de acesso */
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 190px;
+  background-color: var(--cor-branca);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  box-shadow: var(--sombra-menu);
+  padding: 8px;
+  /* Definindo a ordem de sobreposição dos elementos */
+  z-index: 100;
+}
+
+/* Configuração dos links das opções de acesso */
+.opcoes-acesso a {
+  display: block;
+  padding: 12px 16px;
+  color: var(--cor-principal);
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: var(--raio-pequeno);
+  transition:
+    background-color var(--tempo-transicao),
+    color var(--tempo-transicao);
+}
+
+/* Configuração das opções quando o mouse passa sobre elas */
+.opcoes-acesso a:hover {
+  background-color: var(--cor-fundo);
+  color: var(--cor-apoio);
+}
+
+/* BANNER PRINCIPAL */
+.banner-principal {
+  background: var(--fundo-gradiente);
+  padding: 80px 0;
+}
+
+/* Configuração do container do banner */
+.container-banner {
+  padding: 0 32px;
+  /* grid permite organizar os elementos em linhas e colunas */
+  display: grid;
+  /* Criando duas colunas de tamanhos equivalentes */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 60px;
+}
+
+/* Configuração do conteúdo textual do banner */
+.conteudo-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Configuração compartilhada dos textos de identificação */
+.identificacao-banner,
+.identificacao-formulario {
+  color: var(--cor-apoio);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* Configuração específica da identificação do banner */
+.identificacao-banner {
+  font-size: 13px;
+}
+
+/* Configuração do título principal do banner */
+/* clamp estabelece um tamanho mínimo, variável e máximo */
+.conteudo-banner h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Configuração do parágrafo do banner */
+.descricao-banner {
+  font-size: 17px;
+  color: var(--cor-texto);
+  line-height: 1.8;
+  max-width: 550px;
+}
+
+/* Configuração do grupo de botões do banner */
+.botoes-banner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Configuração específica dos botões existentes no banner */
+.botoes-banner .botao {
+  padding: 14px 24px;
+  white-space: normal;
+}
+
+/* IMAGEM DO BANNER */
+.imagem-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Configuração da imagem existente dentro do banner */
+.imagem-banner img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  /* contain mantém a imagem inteira dentro do espaço disponível */
+  object-fit: contain;
+}
+
+/* SEÇÃO DOS FORMULÁRIOS DAS PÁGINAS PÚBLICAS */
+/* Reutilizando a mesma estrutura nas páginas de cadastro e login */
+.secao-formulario {
+  background: var(--fundo-gradiente);
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+}
+
+/* Configuração do container dos formulários */
+.container-formulario {
+  width: 100%;
+  max-width: var(--largura-formulario);
+  background-color: var(--cor-branca);
+  padding: 40px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-container);
+}
+
+/* Configuração da apresentação dos formulários */
+.apresentacao-formulario {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+/* Configuração específica da identificação da área de acesso */
+.identificacao-formulario {
+  font-size: 12px;
+}
+
+/* Configuração dos títulos dos formulários */
+.apresentacao-formulario h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+/* Configuração do texto de apresentação */
+.apresentacao-formulario p {
+  color: var(--cor-texto);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* CONFIGURAÇÕES COMPARTILHADAS DOS FORMULÁRIOS */
+/* Aplicando as mesmas propriedades aos formulários e grupos de informações */
+.formulario,
+.grupo-formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-formulario);
+}
+
+/* GRUPOS DE INFORMAÇÕES DO FORMULÁRIO */
+/* Configuração dos elementos fieldset */
+.grupo-formulario {
+  /* Removendo a borda padrão do fieldset */
+  border: none;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/* Configuração do título do grupo de informações */
+.grupo-formulario legend {
+  width: 100%;
+  color: var(--cor-principal);
+  font-family: var(--fonte-titulo);
+  font-size: 16px;
+  font-weight: 600;
+  padding-bottom: 10px;
+  margin-bottom: var(--espacamento-formulario);
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+/* GRUPOS DE CAMPOS */
+/* Organizando o rótulo, o campo e os textos complementares */
+.grupo-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Configuração dos rótulos dos campos */
+.grupo-campo label {
+  color: var(--cor-principal);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Configuração compartilhada dos campos de entrada */
+.grupo-campo input,
+.grupo-campo select,
+.grupo-campo textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-padrao);
+  background-color: var(--cor-branca);
+  color: var(--cor-texto);
+  font-size: 14px;
+  transition:
+    border-color var(--tempo-transicao),
+    box-shadow var(--tempo-transicao);
+}
+
+/* Configuração específica dos campos de texto com várias linhas */
+.grupo-campo textarea {
+  min-height: 100px;
+  /* Permitindo o redimensionamento somente na direção vertical */
+  resize: vertical;
+}
+
+/* Configuração dos textos de orientação existentes dentro dos campos */
+.grupo-campo input::placeholder,
+.grupo-campo textarea::placeholder {
+  color: var(--cor-texto-secundario);
+}
+
+/* Configuração compartilhada dos campos quando recebem o foco */
+.grupo-campo input:focus,
+.grupo-campo select:focus,
+.grupo-campo textarea:focus {
+  border-color: var(--cor-apoio);
+  outline: 2px solid var(--cor-apoio);
+  outline-offset: 2px;
+  box-shadow: var(--sombra-foco);
+}
+
+/* Configuração dos campos disponíveis somente para leitura */
+.grupo-campo input[readonly],
+.grupo-campo textarea[readonly] {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto-secundario);
+}
+
+/* Configuração dos campos desabilitados */
+.grupo-campo input:disabled,
+.grupo-campo select:disabled,
+.grupo-campo textarea:disabled {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto-secundario);
+  cursor: not-allowed;
+}
+
+/* Configuração dos textos complementares dos campos */
+.orientacao-campo {
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* LINHAS DOS FORMULÁRIOS */
+/* Organizando dois ou mais grupos de campos lado a lado */
+.linha-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacamento-formulario);
+}
+
+/* Distribuindo o espaço disponível entre os campos da linha */
+.linha-formulario .grupo-campo {
+  /* flex permite que os campos cresçam e diminuam conforme o espaço disponível */
+  flex: 1 1 180px;
+}
+
+/* UPLOAD DE ARQUIVOS E FOTOGRAFIAS */
+/* Configuração específica da área destinada à seleção de fotografias e logotipos */
+.upload-foto {
+  align-items: center;
+  text-align: center;
+  background-color: var(--cor-fundo);
+  border: 2px dashed var(--cor-borda-campo);
+  border-radius: var(--raio-grande);
+  padding: 24px;
+  gap: 12px;
+}
+
+/* Configuração compartilhada dos campos destinados à seleção de arquivos */
+.grupo-campo input[type="file"] {
+  cursor: pointer;
+}
+
+/* Limitando a largura do campo de arquivo na área destacada de upload */
+.upload-foto input[type="file"] {
+  max-width: 420px;
+}
+
+/* Configuração compartilhada do botão interno dos campos de seleção de arquivos */
+.grupo-campo input[type="file"]::file-selector-button {
+  background-color: var(--cor-principal);
+  color: var(--cor-branca);
+  border: none;
+  border-radius: var(--raio-pequeno);
+  padding: 8px 12px;
+  margin-right: 12px;
+  font-family: var(--fonte-texto);
+  cursor: pointer;
+  transition: background-color var(--tempo-transicao);
+}
+
+/* Configuração do botão de seleção quando o mouse passa sobre ele */
+.grupo-campo input[type="file"]::file-selector-button:hover {
+  background-color: var(--cor-apoio);
+}
+
+/* GRUPO DE BOTÕES DOS FORMULÁRIOS E AÇÕES */
+/* Organizando múltiplos botões ou links de ação em linha com quebra automática */
+.botoes-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* GRUPO DE ALTERNATIVAS */
+/* Organizando opções de escolha única utilizadas em níveis, questões e situações-problema */
+.grupo-alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Configuração de cada alternativa selecionável */
+.grupo-alternativa {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: var(--cor-branca);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-padrao);
+  transition:
+    border-color var(--tempo-transicao),
+    background-color var(--tempo-transicao),
+    box-shadow var(--tempo-transicao);
+}
+
+/* Destacando a alternativa quando o mouse passa sobre ela */
+.grupo-alternativa:hover {
+  border-color: var(--cor-apoio);
+  background-color: var(--cor-fundo-suave);
+}
+
+/* Destacando a alternativa selecionada pelo usuário */
+.grupo-alternativa:has(input:checked) {
+  border-color: var(--cor-apoio);
+  background-color: var(--cor-fundo-suave);
+  box-shadow: var(--sombra-foco);
+}
+
+/* Configuração dos controles de seleção dentro das alternativas */
+.grupo-alternativa input[type="radio"],
+.grupo-alternativa input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--cor-apoio);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Configuração do rótulo textual de cada alternativa */
+.grupo-alternativa label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+/* Destacando o título principal dentro de uma alternativa */
+.grupo-alternativa label strong {
+  color: var(--cor-principal);
+  font-weight: 600;
+}
+
+/* Configurando a descrição complementar dentro de uma alternativa */
+.grupo-alternativa label span {
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+/* TERMOS DE USO E POLÍTICA DE PRIVACIDADE */
+.grupo-termos {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Configuração dos campos do tipo checkbox */
+.grupo-termos input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  margin-top: 3px;
+  accent-color: var(--cor-apoio);
+  /* Impedindo que o elemento seja reduzido pelo flexbox */
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Configuração do texto de aceite dos termos */
+.grupo-termos label {
+  flex: 1;
+  min-width: 0;
+  color: var(--cor-texto);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Configuração compartilhada dos links complementares dos formulários */
+.grupo-termos a,
+.recuperacao-senha a,
+.acesso-existente a {
+  color: var(--cor-principal);
+  font-weight: 500;
+}
+
+/* Configuração específica dos links dos termos de uso */
+.grupo-termos a {
+  text-decoration: underline;
+}
+
+/* RECUPERAÇÃO DE SENHA */
+.recuperacao-senha {
+  text-align: right;
+  font-size: 13px;
+}
+
+/* Configuração compartilhada dos links de recuperação e acesso */
+.recuperacao-senha a,
+.acesso-existente a {
+  text-decoration: none;
+}
+
+/* Configuração dos links quando o mouse passa sobre eles */
+.recuperacao-senha a:hover,
+.acesso-existente a:hover {
+  text-decoration: underline;
+}
+
+/* ACESSO PARA USUÁRIOS QUE JÁ POSSUEM CADASTRO */
+.acesso-existente {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Configuração específica do link de acesso */
+.acesso-existente a {
+  font-weight: 600;
+}
+
+/* MENSAGENS DOS FORMULÁRIOS */
+.mensagem-formulario {
+  font-size: 13px;
+  line-height: 1.5;
+  /* Permitindo a quebra de textos extensos */
+  overflow-wrap: anywhere;
+}
+
+/* Ocultando a área de mensagens quando não possuir conteúdo */
+.mensagem-formulario:empty {
+  display: none;
+}
+
+/* Configuração compartilhada das mensagens de erro e sucesso */
+.mensagem-erro,
+.mensagem-sucesso {
+  border: 1px solid;
+  border-radius: var(--raio-padrao);
+  padding: 12px;
+}
+
+/* Configuração específica das mensagens de erro */
+.mensagem-erro {
+  color: var(--cor-erro);
+  background-color: var(--cor-fundo-erro);
+  border-color: var(--cor-borda-erro);
+}
+
+/* Configuração específica das mensagens de sucesso */
+.mensagem-sucesso {
+  color: var(--cor-sucesso);
+  background-color: var(--cor-fundo-sucesso);
+  border-color: var(--cor-borda-sucesso);
+}
+
+/* VALIDAÇÃO INDIVIDUAL DOS CAMPOS */
+/* Destacando os campos que apresentam informações inválidas */
+.grupo-campo input.campo-invalido,
+.grupo-campo select.campo-invalido,
+.grupo-campo textarea.campo-invalido {
+  border-color: var(--cor-erro);
+  background-color: var(--cor-fundo-erro);
+}
+
+/* Mantendo a identificação visual do erro durante o preenchimento */
+.grupo-campo .campo-invalido:focus {
+  border-color: var(--cor-erro);
+  outline-color: var(--cor-erro);
+  box-shadow: none;
+}
+
+/* Destacando os campos de seleção com erro de preenchimento */
+.grupo-termos input.campo-invalido,
+.grupo-alternativa input.campo-invalido {
+  outline: 2px solid var(--cor-erro);
+  outline-offset: 2px;
+}
+
+/* Configuração das mensagens individuais de erro */
+.mensagem-erro-campo {
+  display: block;
+  color: var(--cor-erro);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Organizando a mensagem de erro abaixo do aceite dos termos */
+.grupo-termos .mensagem-erro-campo {
+  flex-basis: 100%;
+}
+
+/* PÁGINAS INTERNAS DO SISTEMA */
+/* Configuração compartilhada das páginas que utilizam o painel */
+.pagina-painel {
+  background-color: var(--cor-fundo);
+}
+
+/* CABEÇALHO DAS PÁGINAS INTERNAS */
+/* Complementando a configuração da classe cabecalho */
+.cabecalho-painel {
+  position: relative;
+  z-index: 10;
+}
+
+/* Configuração específica do container do cabeçalho interno */
+.cabecalho-painel .container-cabecalho {
+  max-width: none;
+}
+
+/* IDENTIFICAÇÃO DO USUÁRIO */
+.identificacao-usuario {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+/* Configuração do tipo de usuário */
+.tipo-usuario {
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+}
+
+/* Configuração do nome do usuário */
+.nome-usuario {
+  color: var(--cor-principal);
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* ESTRUTURA PRINCIPAL DO PAINEL */
+/* Organizando o menu lateral e o conteúdo principal */
+.estrutura-painel {
+  flex: 1;
+  display: grid;
+  /* A primeira coluna corresponde ao menu lateral */
+  /* A segunda coluna ocupa o espaço restante */
+  grid-template-columns: var(--largura-menu-lateral) minmax(0, 1fr);
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* MENU LATERAL */
+.menu-lateral {
+  background-color: var(--cor-branca);
+  border-right: 1px solid var(--cor-borda);
+  padding: 24px 16px;
+}
+
+/* Configuração da área de navegação interna */
+.navegacao-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Configuração dos grupos do menu lateral */
+.grupo-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Configuração dos títulos dos grupos de navegação */
+.titulo-grupo-menu {
+  color: var(--cor-texto-secundario);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 0 12px;
+}
+
+/* Configuração das listas do menu lateral */
+.lista-menu-lateral {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Configuração compartilhada dos itens do menu */
+.item-menu {
+  display: block;
+  padding: 10px 12px;
+  color: var(--cor-texto);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--raio-padrao);
+  overflow-wrap: anywhere;
+  transition:
+    background-color var(--tempo-transicao),
+    color var(--tempo-transicao);
+}
+
+/* Configuração dos itens disponíveis quando o mouse passa sobre eles */
+.item-menu:hover:not(.item-bloqueado) {
+  background-color: var(--cor-fundo-suave);
+  color: var(--cor-apoio);
+}
+
+/* Configuração do item correspondente à página atual */
+.item-menu.ativo {
+  background-color: var(--cor-principal);
+  color: var(--cor-branca);
+  font-weight: 600;
+}
+
+/* Mantendo a identificação visual da página atual */
+.item-menu.ativo:hover:not(.item-bloqueado) {
+  background-color: var(--cor-principal);
+  color: var(--cor-branca);
+}
+
+/* Configuração dos itens temporariamente indisponíveis */
+.item-menu.item-bloqueado {
+  color: var(--cor-texto-secundario);
+  background-color: var(--cor-fundo);
+  cursor: not-allowed;
+}
+
+/* CONTEÚDO PRINCIPAL DAS PÁGINAS INTERNAS */
+/* Complementando a configuração da classe conteudo-principal */
+.conteudo-painel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacamento-painel);
+  padding: 32px;
+  min-width: 0;
+}
+
+/* APRESENTAÇÃO DAS PÁGINAS INTERNAS */
+.apresentacao-painel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Configuração do título principal das páginas internas */
+.apresentacao-painel h1 {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Configuração do texto de apresentação */
+.apresentacao-painel p {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+/* CARTÕES DO SISTEMA */
+/* Configuração compartilhada por todos os cartões */
+.cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: var(--espacamento-cartao);
+  background-color: var(--cor-branca);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-leve);
+}
+
+/* Configuração do cabeçalho dos cartões */
+.cabecalho-cartao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Configuração compartilhada dos títulos das seções e dos cartões */
+.titulo-secao,
+.cabecalho-cartao h2,
+.cartao-oportunidades h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Configuração dos formulários existentes dentro dos cartões */
+.cartao .formulario {
+  margin-top: 8px;
+}
+
+/* Mantendo os botões dos cartões com largura proporcional ao conteúdo */
+.cartao .botao:not(.botao-largura-total) {
+  align-self: flex-start;
+}
+
+/* ACOMPANHAMENTO DO PREENCHIMENTO DO PERFIL */
+.percentual-progresso {
+  color: var(--cor-apoio);
+  font-family: var(--fonte-titulo);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Configuração do elemento progress */
+.barra-progresso {
+  width: 100%;
+  height: 12px;
+  border: none;
+  border-radius: var(--raio-grande);
+  background-color: var(--cor-borda);
+  accent-color: var(--cor-apoio);
+  overflow: hidden;
+}
+
+/* Configuração do fundo da barra em navegadores compatíveis com WebKit */
+.barra-progresso::-webkit-progress-bar {
+  background-color: var(--cor-borda);
+  border-radius: var(--raio-grande);
+}
+
+/* Configuração da parte preenchida da barra em navegadores WebKit */
+.barra-progresso::-webkit-progress-value {
+  background-color: var(--cor-apoio);
+  border-radius: var(--raio-grande);
+  transition: width var(--tempo-transicao);
+}
+
+/* Configuração da parte preenchida da barra no Firefox */
+.barra-progresso::-moz-progress-bar {
+  background-color: var(--cor-apoio);
+  border-radius: var(--raio-grande);
+}
+
+/* Configuração do texto que apresenta a quantidade de etapas concluídas */
+.descricao-progresso {
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+}
+
+/* INDICADORES DO CONHECIMENTO INDIVIDUAL */
+.secao-indicadores {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Configuração da grade de indicadores */
+.grade-indicadores {
+  display: grid;
+  /* Criando colunas conforme o espaço disponível */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 16px;
+}
+
+/* Configuração específica dos cartões de indicadores */
+.cartao-indicador {
+  gap: 8px;
+  border-top: 3px solid var(--cor-apoio);
+}
+
+/* Configuração dos títulos dos indicadores */
+.titulo-indicador {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Configuração dos valores quantitativos */
+.valor-indicador {
+  color: var(--cor-principal);
+  font-family: var(--fonte-titulo);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Configuração dos textos descritivos dos indicadores */
+.descricao-indicador {
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+}
+
+/* ETAPAS DE PREENCHIMENTO DO PERFIL */
+/* Configuração da lista de etapas */
+.lista-etapas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Configuração dos itens da lista de etapas */
+.item-etapa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Removendo a borda inferior do último item da lista */
+.item-etapa:last-child {
+  border-bottom: none;
+}
+
+/* Configuração dos links das etapas */
+.item-etapa a {
+  color: var(--cor-principal);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* Configuração dos links quando o mouse passa sobre eles */
+.item-etapa a:hover {
+  color: var(--cor-apoio);
+  text-decoration: underline;
+}
+
+/* ESTADOS DOS COMPONENTES */
+/* status define as características compartilhadas dos estados */
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Configuração das etapas pendentes */
+.status-pendente {
+  color: var(--cor-pendente);
+  background-color: var(--cor-fundo-pendente);
+}
+
+/* Configuração das etapas em andamento */
+.status-em-andamento {
+  color: var(--cor-em-andamento);
+  background-color: var(--cor-fundo-em-andamento);
+}
+
+/* Configuração das etapas concluídas */
+.status-concluido {
+  color: var(--cor-sucesso);
+  background-color: var(--cor-fundo-sucesso);
+}
+
+/* Configuração das funcionalidades bloqueadas */
+.status-bloqueado {
+  color: var(--cor-bloqueado);
+  background-color: var(--cor-fundo-bloqueado);
+}
+
+/* OPORTUNIDADES PROFISSIONAIS */
+/* Configuração específica do cartão de oportunidades */
+.cartao-oportunidades {
+  border-left: 4px solid var(--cor-apoio);
+}
+
+/* Configuração do texto de orientação sobre as oportunidades */
+.cartao-oportunidades p {
+  color: var(--cor-texto-secundario);
+  font-size: 14px;
+}
+
+/* SUBTÍTULOS, LISTAS E RECURSOS MULTIMÍDIA NOS CARTÕES E DIÁLOGOS */
+/* Configuração compartilhada dos subtítulos internos de cartões e diálogos */
+.cartao h3:not(.titulo-indicador),
+.janela-dialogo h3:not(.titulo-indicador) {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Configuração compartilhada dos títulos de quarto nível */
+.cartao h4,
+.janela-dialogo h4 {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Configuração compartilhada das listas ordenadas dentro dos cartões */
+.cartao ol,
+.janela-dialogo ol {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+
+/* Configuração compartilhada dos elementos de vídeo */
+.cartao video,
+.janela-dialogo video {
+  width: 100%;
+  max-width: 640px;
+  border-radius: var(--raio-padrao);
+  background-color: var(--cor-principal);
+  border: 1px solid var(--cor-borda);
+  display: block;
+}
+
+/* Configuração compartilhada dos medidores de nível de áudio */
+.cartao meter,
+.janela-dialogo meter {
+  width: 100%;
+  max-width: 360px;
+  height: 14px;
+  border-radius: var(--raio-grande);
+  overflow: hidden;
+}
+
+/* LISTAS DE REGISTROS */
+/* Configuração compartilhada das listas dinâmicas de competências, evidências e detalhes */
+.lista-registros {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Configuração dos itens internos da lista de registros */
+.lista-registros li {
+  padding: 12px 16px;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Mantendo espaçamento adequado quando o item da lista possuir ações */
+.lista-registros li .botoes-formulario {
+  margin-top: 10px;
+}
+
+/* TABELAS DE REGISTROS */
+/* Container responsável pela rolagem horizontal segura das tabelas */
+.container-tabela {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-padrao);
+  background-color: var(--cor-branca);
+}
+
+/* Configuração compartilhada das tabelas de dados do sistema */
+.tabela-registros {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+/* Configuração do cabeçalho das tabelas */
+.tabela-registros thead th {
+  background-color: var(--cor-fundo);
+  color: var(--cor-principal);
+  font-family: var(--fonte-titulo);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--cor-borda);
+  white-space: nowrap;
+}
+
+/* Configuração das células do corpo e do rodapé das tabelas */
+.tabela-registros tbody td,
+.tabela-registros tfoot td,
+.tabela-registros tfoot th {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
+  vertical-align: middle;
+}
+
+/* Removendo a borda inferior da última linha do corpo da tabela */
+.tabela-registros tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Destacando visualmente a linha da tabela quando o mouse passa sobre ela */
+.tabela-registros tbody tr:hover {
+  background-color: var(--cor-fundo-suave);
+}
+
+/* Configuração do rodapé de totais das tabelas */
+.tabela-registros tfoot {
+  background-color: var(--cor-fundo);
+  font-weight: 600;
+  color: var(--cor-principal);
+}
+
+/* Ajustando os botões de ação dentro das células da tabela */
+.tabela-registros .botoes-formulario {
+  gap: 8px;
+}
+
+/* Mantendo os botões internos das tabelas compactos e legíveis */
+.tabela-registros .botao {
+  padding: 7px 12px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* PAGINAÇÃO */
+/* Configuração compartilhada da barra de navegação entre páginas de registros */
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+/* Mantendo a largura proporcional dos botões de paginação */
+.paginacao .botao {
+  width: auto;
+}
+
+/* JANELAS DE DIÁLOGO */
+/* Configuração compartilhada dos modais nativos construídos com a tag dialog */
+.janela-dialogo {
+  width: min(calc(100% - 32px), var(--largura-dialogo));
+  max-height: calc(100vh - 48px);
+  margin: auto;
+  padding: var(--espacamento-cartao);
+  background-color: var(--cor-branca);
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra-container);
+  overflow-y: auto;
+}
+
+/* Organizando o conteúdo interno da janela de diálogo quando estiver aberta */
+.janela-dialogo[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Configuração do fundo escurecido atrás da janela de diálogo aberta */
+.janela-dialogo::backdrop {
+  background-color: var(--cor-backdrop);
+  backdrop-filter: blur(2px);
+}
+
+/* Espaçamento dos formulários existentes dentro das janelas de diálogo */
+.janela-dialogo .formulario {
+  margin-top: 4px;
+}
+
+/* RODAPÉ */
+/* Configuração compartilhada entre todas as páginas */
+.rodape {
+  background-color: var(--cor-principal);
+  color: var(--cor-branca);
+  padding: 24px 20px;
+}
+
+/* Configuração do conteúdo interno do rodapé */
+.container-rodape {
+  text-align: center;
+}
+
+/* Configuração dos textos do rodapé */
+.container-rodape p {
+  font-size: 13px;
+}
+
+/* ACESSIBILIDADE */
+/* focus-visible destaca os elementos selecionados principalmente pelo teclado */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input[type="checkbox"]:focus-visible,
+input[type="radio"]:focus-visible {
+  outline: 3px solid var(--cor-principal);
+  outline-offset: 4px;
+}
+
+/* Configuração do foco dos links existentes no rodapé */
+.rodape a:focus-visible {
+  outline-color: var(--cor-branca);
+}
+
+/* RESPONSIVIDADE */
+/* Configurações destinadas a dispositivos com largura de até 900 pixels */
+@media (max-width: 900px) {
+  /* Configuração do cabeçalho */
+  .container-cabecalho {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* Configuração do cabeçalho das páginas internas */
+  .cabecalho-painel .container-cabecalho {
+    justify-content: space-between;
+  }
+
+  /* Configuração do menu de navegação */
+  .lista-menu {
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Configuração do banner */
+  .banner-principal {
+    padding: 60px 0;
+  }
+
+  /* Utilizando somente uma coluna no banner */
+  .container-banner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Centralizando o conteúdo textual */
+  .conteudo-banner {
+    text-align: center;
+    align-items: center;
+  }
+
+  /* Centralizando os botões do banner */
+  .botoes-banner {
+    justify-content: center;
+  }
+
+  /* Reduzindo o tamanho da imagem */
+  .imagem-banner img {
+    max-width: 380px;
+  }
+
+  /* Reduzindo a largura do menu lateral */
+  :root {
+    --largura-menu-lateral: 220px;
+    --espacamento-painel: 20px;
+    --espacamento-cartao: 20px;
+  }
+
+  /* Reduzindo o espaçamento interno do menu lateral */
+  .menu-lateral {
+    padding: 20px 12px;
+  }
+
+  /* Reduzindo o espaçamento interno do painel */
+  .conteudo-painel {
+    padding: 24px;
+  }
+}
+
+/* Configurações destinadas a dispositivos com largura de até 768 pixels */
+@media (max-width: 768px) {
+  /* Posicionando o menu acima do conteúdo principal */
+  .estrutura-painel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Reorganizando as bordas do menu */
+  .menu-lateral {
+    border-right: none;
+    border-bottom: 1px solid var(--cor-borda);
+    padding: 16px;
+  }
+
+  /* Reduzindo o espaçamento entre os grupos de navegação */
+  .navegacao-painel {
+    gap: 16px;
+  }
+
+  /* Organizando os itens do menu em linhas */
+  .lista-menu-lateral {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Aplicando um fundo aos itens do menu reorganizado */
+  .item-menu {
+    background-color: var(--cor-fundo);
+  }
+
+  /* Mantendo a identificação da página atual */
+  .item-menu.ativo {
+    background-color: var(--cor-principal);
+  }
+
+  /* Reduzindo o espaçamento interno do conteúdo */
+  .conteudo-painel {
+    padding: 20px;
+  }
+}
+
+/* Configurações destinadas a celulares com largura de até 600 pixels */
+@media (max-width: 600px) {
+  /* Redefinindo os espaçamentos compartilhados */
+  :root {
+    --espacamento-formulario: 16px;
+    --espacamento-painel: 16px;
+    --espacamento-cartao: 16px;
+  }
+
+  /* Configuração do cabeçalho */
+  .container-cabecalho {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Centralizando a identificação da marca */
+  .marca {
+    align-items: center;
+  }
+
+  /* Centralizando a identificação do usuário */
+  .identificacao-usuario {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Configuração da lista de navegação */
+  .lista-menu {
+    gap: 16px;
+  }
+
+  /* Reduzindo o tamanho dos textos do menu */
+  .lista-menu a {
+    font-size: 13px;
+  }
+
+  /* Configuração da área de acesso */
+  .acesso {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  /* Configuração das opções de acesso */
+  .opcoes-acesso {
+    position: static;
+    margin-top: 8px;
+    min-width: 160px;
+  }
+
+  /* Configuração do banner */
+  .banner-principal {
+    padding: 40px 0;
+  }
+
+  /* Reduzindo o espaçamento do container do banner */
+  .container-banner {
+    padding: 0 20px;
+    gap: 30px;
+  }
+
+  /* Reduzindo o tamanho do texto descritivo */
+  .descricao-banner {
+    font-size: 15px;
+  }
+
+  /* Organizando os botões do banner verticalmente */
+  .botoes-banner {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  /* Reduzindo o tamanho da imagem */
+  .imagem-banner img {
+    max-width: 280px;
+  }
+
+  /* Configuração das páginas de cadastro e login */
+  .secao-formulario {
+    min-height: auto;
+    padding: 30px 16px;
+  }
+
+  /* Reduzindo o espaçamento interno do formulário */
+  .container-formulario {
+    padding: 24px;
+    border-radius: 12px;
+  }
+
+  /* Reduzindo o tamanho dos títulos dos formulários */
+  .apresentacao-formulario h1 {
+    font-size: 26px;
+  }
+
+  /* Utilizando um tamanho de fonte adequado para dispositivos móveis */
+  .grupo-campo input,
+  .grupo-campo select,
+  .grupo-campo textarea {
+    font-size: 16px;
+  }
+
+  /* Organizando os campos das linhas verticalmente */
+  .linha-formulario {
+    flex-direction: column;
+  }
+
+  /* Removendo a dimensão inicial dos campos das linhas */
+  .linha-formulario .grupo-campo {
+    flex: 1 1 auto;
+  }
+
+  /* Reduzindo o espaçamento da área de seleção da fotografia */
+  .upload-foto {
+    padding: 16px;
+  }
+
+  /* Reduzindo o espaçamento interno do painel */
+  .conteudo-painel {
+    padding: 16px;
+  }
+
+  /* Reduzindo o tamanho dos títulos das seções */
+  .titulo-secao,
+  .cabecalho-cartao h2,
+  .cartao-oportunidades h2 {
+    font-size: 18px;
+  }
+
+  /* Organizando os indicadores em duas colunas */
+  .grade-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* Reduzindo o tamanho dos valores dos indicadores */
+  .valor-indicador {
+    font-size: 26px;
+  }
+
+  /* Ampliando os botões existentes nos cartões, preservando ações de tabelas e paginação */
+  .cartao .botao {
+    width: 100%;
+  }
+
+  /* Mantendo os botões de tabelas e paginação com largura proporcional em telas pequenas */
+  .tabela-registros .botao,
+  .paginacao .botao {
+    width: auto;
+  }
+
+  /* Organizando os grupos de botões dos formulários verticalmente */
+  .botoes-formulario {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* Preservando a organização em linha dos botões de ação nas tabelas */
+  .tabela-registros .botoes-formulario {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* Centralizando os controles de paginação em telas pequenas */
+  .paginacao {
+    justify-content: center;
+  }
+
+  /* Ajustando o espaçamento interno das janelas de diálogo */
+  .janela-dialogo {
+    padding: 20px;
+  }
+
+  /* Reduzindo o espaçamento do rodapé */
+  .rodape {
+    padding: 20px 16px;
+  }
+}
+
+/* Configurações destinadas a celulares com largura de até 400 pixels */
+@media (max-width: 400px) {
+  /* Organizando os indicadores em uma única coluna */
+  .grade-indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Reduzindo o espaçamento interno dos formulários */
+  .container-formulario {
+    padding: 20px;
+  }
+
+  /* Organizando as etapas e seus estados verticalmente */
+  .item-etapa {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Organizando as opções de acesso verticalmente */
+  .acesso {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ACESSIBILIDADE PARA USUÁRIOS SENSÍVEIS A MOVIMENTOS */
+/* Respeitando a preferência de movimento reduzido configurada no dispositivo */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* DICIONÁRIO DE ELEMENTOS, PROPRIEDADES E VALORES CSS
+    CSS: linguagem utilizada para definir a apresentação visual de documentos HTML.
+    @import: permite importar recursos externos.
+    url(): informa o endereço de um recurso.
+    :root: representa o elemento raiz do documento e permite definir variáveis globais.
+    --: prefixo utilizado para declarar propriedades personalizadas no CSS.
+    var(): permite utilizar o valor de uma propriedade personalizada.
+    *: seleciona todos os elementos.
+    .: identifica um seletor de classe.
+    vírgula: permite agrupar diferentes seletores.
+    espaço entre seletores: permite selecionar elementos descendentes.
+    classes sem espaço: selecionam elementos que possuem simultaneamente as classes informadas.
+    html: representa o elemento principal do documento HTML.
+    body: representa o conteúdo visível da página.
+    h1 a h6: representam os diferentes níveis de títulos.
+    img: representa uma imagem.
+    video: representa um reprodutor ou visualização de vídeo.
+    meter: representa uma medição escalar dentro de um intervalo conhecido.
+    ol: representa uma lista ordenada.
+    li: representa um item de uma lista.
+    table: representa uma tabela de dados estruturados.
+    thead: agrupa o cabeçalho de uma tabela.
+    tbody: agrupa o corpo principal de uma tabela.
+    tfoot: agrupa o rodapé de uma tabela.
+    tr: representa uma linha de uma tabela.
+    th: representa uma célula de cabeçalho de uma tabela.
+    td: representa uma célula de dados de uma tabela.
+    dialog: representa uma janela de diálogo nativa do HTML.
+    input: representa um campo de entrada de informações.
+    button: representa um botão.
+    select: representa uma lista de seleção.
+    textarea: representa um campo de texto com várias linhas.
+    fieldset: permite agrupar campos relacionados de um formulário.
+    legend: identifica um grupo de campos.
+    label: representa o rótulo de um campo.
+    summary: representa o título clicável de um elemento details.
+    a: representa um link.
+    progress: representa o andamento de uma atividade.
+    margin: define o espaçamento externo do elemento.
+    margin-top: define o espaçamento externo superior.
+    margin-bottom: define o espaçamento externo inferior.
+    margin-left: define o espaçamento externo esquerdo.
+    margin-right: define o espaçamento externo direito.
+    padding: define o espaçamento interno do elemento.
+    padding-top: define o espaçamento interno superior.
+    padding-bottom: define o espaçamento interno inferior.
+    padding-left: define o espaçamento interno esquerdo.
+    box-sizing: define como as dimensões do elemento são calculadas.
+    border-box: inclui o padding e a borda no cálculo das dimensões.
+    scroll-behavior: define o comportamento da rolagem.
+    smooth: permite realizar uma rolagem suave.
+    font-family: define a família da fonte utilizada.
+    font-size: define o tamanho da fonte.
+    font-weight: define a espessura da fonte.
+    color: define a cor do texto.
+    background: permite configurar o fundo de um elemento.
+    background-color: define a cor de fundo.
+    linear-gradient(): cria uma transição gradual entre duas ou mais cores.
+    line-height: define a altura das linhas do texto.
+    width: define a largura do elemento.
+    max-width: define a largura máxima do elemento.
+    min-width: define a largura mínima do elemento.
+    height: define a altura do elemento.
+    min-height: define a altura mínima do elemento.
+    max-height: define a altura máxima do elemento.
+    auto: permite que o navegador determine automaticamente um valor.
+    display: define o comportamento de apresentação do elemento.
+    flex: permite organizar elementos em uma dimensão.
+    flex: 1: permite que o elemento cresça para ocupar o espaço disponível.
+    flex-grow: define a capacidade de crescimento de um elemento flexível.
+    flex-shrink: define a capacidade de redução de um elemento flexível.
+    flex-basis: define a dimensão inicial de um elemento flexível.
+    inline-flex: utiliza flexbox em um elemento com comportamento externo em linha.
+    flex-direction: define a direção de organização dos elementos flexíveis.
+    flex-wrap: permite configurar a quebra de linha dos elementos flexíveis.
+    column: organiza os elementos verticalmente.
+    row: organiza os elementos horizontalmente.
+    wrap: permite distribuir elementos em mais de uma linha.
+    grid: permite organizar elementos em linhas e colunas.
+    grid-template-columns: define a quantidade e o tamanho das colunas.
+    repeat(): permite repetir uma definição de colunas ou linhas.
+    minmax(): estabelece uma dimensão mínima e máxima para uma coluna ou linha.
+    min(): seleciona o menor valor entre os valores informados.
+    auto-fit: ajusta a quantidade de colunas do grid ao espaço disponível.
+    align-items: define o alinhamento dos elementos no eixo transversal.
+    align-self: permite definir individualmente o alinhamento de um elemento.
+    justify-content: define a distribuição dos elementos no eixo principal.
+    center: centraliza os elementos.
+    flex-start: posiciona os elementos no início do eixo correspondente.
+    flex-end: posiciona os elementos no final do eixo correspondente.
+    space-between: distribui o espaço disponível entre os elementos.
+    stretch: permite que os elementos ocupem o espaço disponível no eixo correspondente.
+    gap: define o espaçamento entre os elementos.
+    block: apresenta o elemento como um bloco.
+    none: remove ou desativa determinada configuração.
+    border: define a espessura, o estilo e a cor da borda.
+    border-bottom: define a borda inferior.
+    border-top: define a borda superior.
+    border-left: define a borda esquerda.
+    border-right: define a borda direita.
+    border-color: define a cor da borda.
+    border-radius: permite arredondar os cantos do elemento.
+    border-collapse: define se as bordas das células da tabela são compartilhadas ou separadas.
+    collapse: unifica as bordas adjacentes das células de uma tabela.
+    solid: define uma borda contínua.
+    dashed: define uma borda tracejada.
+    transparent: representa uma cor transparente.
+    box-shadow: permite aplicar sombras ao elemento.
+    backdrop-filter: aplica efeitos gráficos à área posicionada atrás de um elemento.
+    blur(): aplica um efeito de desfoque com o raio informado.
+    rgba(): define uma cor utilizando vermelho, verde, azul e transparência.
+    text-decoration: define a decoração aplicada ao texto.
+    underline: aplica um sublinhado ao texto.
+    text-align: define o alinhamento horizontal do texto.
+    left: alinha o conteúdo à esquerda.
+    vertical-align: define o alinhamento vertical em células de tabela ou elementos em linha.
+    middle: centraliza verticalmente o conteúdo na célula.
+    text-transform: define a transformação dos caracteres de um texto.
+    uppercase: transforma o texto em letras maiúsculas.
+    letter-spacing: define o espaçamento entre os caracteres.
+    list-style: configura os marcadores de uma lista.
+    white-space: define o comportamento dos espaços e das quebras de linha.
+    nowrap: impede a quebra automática de linha.
+    normal: permite o comportamento padrão de espaços e quebras de linha.
+    cursor: define a aparência do cursor do mouse.
+    pointer: apresenta o cursor em formato de mão.
+    not-allowed: indica que determinada interação não está disponível.
+    transition: permite realizar alterações graduais nas propriedades.
+    animation: permite configurar animações CSS.
+    position: define o método de posicionamento do elemento.
+    relative: posiciona o elemento em relação à sua posição original.
+    absolute: posiciona o elemento em relação ao ancestral posicionado mais próximo.
+    static: utiliza o posicionamento normal do documento.
+    top: define a posição em relação à parte superior.
+    right: define a posição em relação ao lado direito.
+    calc(): permite realizar cálculos utilizando valores e unidades CSS.
+    z-index: define a ordem de sobreposição dos elementos.
+    content: define o conteúdo inserido em determinados pseudoelementos.
+    ::before: permite inserir conteúdo antes do conteúdo original.
+    ::after: permite inserir conteúdo após o conteúdo original.
+    ::backdrop: permite formatar o plano de fundo exibido atrás de uma janela de diálogo.
+    ::placeholder: permite formatar o texto de orientação de um campo.
+    ::file-selector-button: permite formatar o botão de seleção de arquivos.
+    ::-webkit-details-marker: permite configurar o marcador padrão do summary em navegadores compatíveis.
+    ::-webkit-progress-bar: permite configurar o fundo da barra de progresso em navegadores compatíveis.
+    ::-webkit-progress-value: permite configurar a parte preenchida da barra de progresso em navegadores compatíveis.
+    ::-moz-progress-bar: permite configurar a parte preenchida da barra de progresso no Firefox.
+    [hidden]: seleciona elementos que possuem o atributo hidden.
+    [open]: seleciona elementos que possuem o atributo open.
+    [readonly]: seleciona elementos disponíveis somente para leitura.
+    [type="checkbox"]: seleciona elementos cujo atributo type possui o valor checkbox.
+    [type="radio"]: seleciona elementos cujo atributo type possui o valor radio.
+    [type="file"]: seleciona elementos cujo atributo type possui o valor file.
+    :hover: seleciona o elemento quando o mouse passa sobre ele.
+    :focus: seleciona o elemento que está recebendo o foco.
+    :focus-visible: seleciona elementos que precisam apresentar uma indicação visual de foco.
+    :checked: seleciona caixas de seleção ou botões de opção marcados.
+    :has(): seleciona um elemento quando ele contém um descendente correspondente ao seletor informado.
+    :empty: seleciona elementos que não possuem conteúdo.
+    :disabled: seleciona elementos desabilitados.
+    :last-child: seleciona um elemento quando ele é o último filho de seu elemento pai.
+    :not(): exclui elementos que correspondem ao seletor informado.
+    !important: garante prioridade máxima a uma declaração CSS específica.
+    outline: define um contorno externo ao elemento.
+    outline-color: define a cor do contorno externo.
+    outline-offset: define a distância entre o elemento e o contorno.
+    accent-color: define a cor de destaque de determinados controles de formulário.
+    object-fit: define como uma imagem se ajusta às dimensões disponíveis.
+    contain: mantém o conteúdo inteiro dentro do espaço disponível.
+    resize: define se um elemento pode ser redimensionado.
+    vertical: permite o redimensionamento na direção vertical.
+    overflow: controla o comportamento do conteúdo que ultrapassa os limites do elemento.
+    overflow-x: controla a rolagem horizontal quando o conteúdo ultrapassa a largura disponível.
+    overflow-y: controla a rolagem vertical quando o conteúdo ultrapassa a altura disponível.
+    hidden: oculta o conteúdo que ultrapassa os limites do elemento.
+    overflow-wrap: controla a quebra de palavras ou textos extensos.
+    anywhere: permite a quebra de textos extensos quando necessário.
+    clamp(): define um valor mínimo, um valor variável e um valor máximo.
+    @media: permite aplicar configurações CSS conforme determinadas características do dispositivo.
+    max-width em @media: estabelece a largura máxima da área de visualização para aplicar as configurações.
+    prefers-reduced-motion: identifica a preferência do usuário por movimentos reduzidos.
+    reduce: indica a preferência pela redução de movimentos e animações.
+    px: representa uma unidade de medida em pixels CSS.
+    %: representa um valor proporcional a uma referência.
+    vw: representa uma unidade proporcional à largura da área de visualização.
+    vh: representa uma unidade proporcional à altura da área de visualização.
+    fr: representa uma fração do espaço disponível no grid.
+    deg: representa uma medida de ângulo em graus.
+    s: representa uma unidade de tempo em segundos.
+*/

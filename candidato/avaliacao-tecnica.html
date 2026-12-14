@@ -1,0 +1,818 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Avaliação técnica</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Demonstre seus conhecimentos por meio de avaliações e desafios técnicos personalizados." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área do candidato</span>
+          <span class="nome-usuario" id="nome-usuario">Candidato</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <nav class="navegacao-painel" aria-label="Menu do candidato">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-candidato.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- MAPEAMENTO DO CONHECIMENTO -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Meu conhecimento</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-pessoais.html" class="item-menu">Dados pessoais</a>
+              </li>
+              <li>
+                <a href="perfil-profissional.html" class="item-menu">Perfil profissional</a>
+              </li>
+              <li>
+                <a href="formacao-academica.html" class="item-menu">Formação acadêmica e científica</a>
+              </li>
+              <li>
+                <a href="experiencias-profissionais.html" class="item-menu">Experiências profissionais</a>
+              </li>
+              <li>
+                <a href="idiomas.html" class="item-menu">Idiomas</a>
+              </li>
+              <li>
+                <a href="competencias-tecnicas.html" class="item-menu ativo">Competências técnicas</a>
+              </li>
+              <li>
+                <a href="competencias-comportamentais.html" class="item-menu">Competências comportamentais</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="perfil-consolidado.html" class="item-menu">Perfil consolidado</a>
+              </li>
+              <li>
+                <span class="item-menu item-bloqueado" id="menu-oportunidades" aria-disabled="true">Oportunidades profissionais</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <div class="grupo-menu">
+            <a href="login-candidato.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Avaliação técnica</h1>
+          <p>Demonstre seus conhecimentos por meio de atividades relacionadas às competências cadastradas em seu perfil.</p>
+        </section>
+
+        <!-- IDENTIFICAÇÃO DA AVALIAÇÃO -->
+        <section class="cartao" aria-labelledby="titulo-identificacao-avaliacao">
+          <h2 class="titulo-secao" id="titulo-identificacao-avaliacao">Identificação da avaliação</h2>
+
+          <!-- INFORMAÇÕES DA COMPETÊNCIA -->
+          <!-- Os dados serão recuperados posteriormente do banco de dados -->
+          <div class="grupo-formulario">
+            <h3 id="nome-competencia-avaliada">Competência técnica</h3>
+            <p id="categoria-competencia-avaliada">Categoria: aguardando carregamento.</p>
+            <p id="descricao-competencia-avaliada"></p>
+          </div>
+
+          <!-- INFORMAÇÕES COMPLEMENTARES -->
+          <div class="grade-indicadores">
+            <!-- NÍVEL DECLARADO -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Nível declarado</h3>
+              <strong class="valor-indicador" id="nivel-declarado">—</strong>
+            </article>
+
+            <!-- NÍVEL AVALIADO -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Nível da avaliação</h3>
+              <strong class="valor-indicador" id="nivel-avaliado">—</strong>
+            </article>
+
+            <!-- TEMPO DISPONÍVEL -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Tempo disponível</h3>
+              <strong class="valor-indicador" id="tempo-disponivel">—</strong>
+            </article>
+
+            <!-- TENTATIVAS DISPONÍVEIS -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Tentativas disponíveis</h3>
+              <strong class="valor-indicador" id="tentativas-disponiveis">—</strong>
+            </article>
+          </div>
+
+          <!-- METODOLOGIA DA AVALIAÇÃO -->
+          <div class="grupo-formulario">
+            <h3>Metodologia</h3>
+            <p id="tipo-avaliacao">Aguardando carregamento.</p>
+            <p id="descricao-metodologia"></p>
+          </div>
+
+          <!-- SITUAÇÃO DA AVALIAÇÃO -->
+          <p>
+            Situação:
+            <span class="status status-pendente" id="status-avaliacao">Não iniciada</span>
+          </p>
+
+          <!-- MENSAGENS DE CARREGAMENTO -->
+          <div class="mensagem-formulario" id="mensagem-identificacao-avaliacao" aria-live="polite"></div>
+        </section>
+
+        <!-- ORIENTAÇÕES PARA A AVALIAÇÃO -->
+        <section class="cartao" id="secao-orientacoes-avaliacao" aria-labelledby="titulo-orientacoes">
+          <h2 class="titulo-secao" id="titulo-orientacoes">Orientações para a avaliação</h2>
+
+          <!-- ORIENTAÇÕES GERAIS -->
+          <div class="grupo-formulario">
+            <h3>Antes de iniciar</h3>
+            <ul>
+              <li>Reserve o tempo necessário para realizar a atividade.</li>
+              <li>Verifique sua conexão com a internet.</li>
+              <li>Prepare os equipamentos e programas necessários.</li>
+              <li>Leia atentamente todas as instruções.</li>
+              <li>Utilize somente os recursos autorizados.</li>
+              <li>Não solicite que outra pessoa realize a atividade em seu lugar.</li>
+              <li>Não exponha informações pessoais ou confidenciais.</li>
+            </ul>
+          </div>
+
+          <!-- RECURSOS NECESSÁRIOS -->
+          <div class="grupo-formulario">
+            <h3>Recursos necessários</h3>
+            <ul class="lista-registros" id="lista-recursos-necessarios">
+              <li>Aguardando carregamento dos requisitos.</li>
+            </ul>
+          </div>
+
+          <!-- REGRAS SOBRE CONSULTAS -->
+          <div class="grupo-formulario">
+            <h3>Consulta a materiais externos</h3>
+            <p id="regra-consulta">As regras serão apresentadas conforme a metodologia da avaliação.</p>
+            <ul class="lista-registros" id="lista-recursos-autorizados"></ul>
+          </div>
+
+          <!-- CRITÉRIOS DE AVALIAÇÃO -->
+          <div class="grupo-formulario">
+            <h3>Critérios de avaliação</h3>
+            <ul class="lista-registros" id="lista-criterios-avaliacao">
+              <li>Aguardando carregamento dos critérios.</li>
+            </ul>
+          </div>
+
+          <!-- ORIENTAÇÕES PARA GRAVAÇÃO DIGITAL -->
+          <!-- Será apresentada quando a avaliação exigir captura da tela -->
+          <div class="grupo-formulario" id="grupo-orientacoes-gravacao-tela" hidden>
+            <h3>Gravação da tela e do áudio</h3>
+            <p>Compartilhe a tela ou a janela autorizada para a realização da atividade e mantenha o microfone ativo.</p>
+            <p>Execute o desafio enquanto explica verbalmente os procedimentos realizados e as decisões técnicas adotadas.</p>
+            <p>Não será suficiente apresentar um trabalho previamente concluído.</p>
+            <p>A gravação deverá ser contínua, sem cortes ou edições.</p>
+            <p>Não será permitido anexar um vídeo previamente gravado como substituto da demonstração.</p>
+          </div>
+
+          <!-- ORIENTAÇÕES PARA GRAVAÇÃO OPERACIONAL -->
+          <!-- Será apresentada quando a avaliação exigir demonstração pela câmera -->
+          <div class="grupo-formulario" id="grupo-orientacoes-gravacao-camera" hidden>
+            <h3>Gravação da demonstração operacional</h3>
+            <p>Posicione a câmera de maneira que seja possível observar a execução da atividade.</p>
+            <p>Explique os procedimentos realizados enquanto demonstra a competência.</p>
+            <p>Respeite as normas de segurança aplicáveis à atividade.</p>
+            <p>Não execute procedimentos que exijam habilitação, equipamentos de proteção ou supervisão que você não possua.</p>
+          </div>
+
+          <!-- ORIENTAÇÕES SOBRE PRIVACIDADE -->
+          <div class="grupo-formulario">
+            <h3>Privacidade e proteção das informações</h3>
+            <p>Feche aplicativos, documentos e notificações que possam apresentar informações pessoais ou confidenciais antes de compartilhar sua tela.</p>
+            <p>Os registros da avaliação serão utilizados para as finalidades informadas na Política de Privacidade.</p>
+            <p>
+              Consulte a
+              <a href="../politica-privacidade.html" target="_blank" rel="noopener noreferrer">Política de Privacidade</a>.
+            </p>
+          </div>
+        </section>
+
+        <!-- ACESSIBILIDADE -->
+        <section class="cartao" id="secao-acessibilidade" aria-labelledby="titulo-acessibilidade">
+          <h2 class="titulo-secao" id="titulo-acessibilidade">Acessibilidade</h2>
+          <p>Caso necessite de adaptações para realizar a avaliação, solicite-as antes de iniciar a atividade.</p>
+
+          <!-- FORMULÁRIO DE SOLICITAÇÃO -->
+          <form class="formulario" id="formulario-adaptacao-avaliacao" method="post" action="solicitar-adaptacao-avaliacao.php">
+            <!-- IDENTIFICAÇÃO DA COMPETÊNCIA -->
+            <input type="hidden" id="id-competencia-adaptacao" name="id_competencia_candidato" />
+
+            <!-- NECESSIDADE DE ADAPTAÇÃO -->
+            <div class="grupo-campo">
+              <label for="necessita-adaptacao">Necessita de alguma adaptação?</label>
+              <select id="necessita-adaptacao" name="necessita_adaptacao">
+                <option value="">Selecione uma opção</option>
+                <option value="sim">Sim</option>
+                <option value="nao">Não</option>
+              </select>
+            </div>
+
+            <!-- DESCRIÇÃO DA ADAPTAÇÃO -->
+            <fieldset class="grupo-formulario" id="grupo-adaptacao" hidden disabled>
+              <legend>Adaptação necessária</legend>
+
+              <!-- TIPO DE ADAPTAÇÃO -->
+              <div class="grupo-campo">
+                <label for="tipo-adaptacao">Tipo de adaptação *</label>
+                <select id="tipo-adaptacao" name="tipo_adaptacao" required>
+                  <option value="">Selecione uma opção</option>
+                  <option value="tempo_adicional">Tempo adicional</option>
+                  <option value="tecnologia_assistiva">Tecnologia assistiva</option>
+                  <option value="comunicacao_alternativa">Comunicação alternativa</option>
+                  <option value="metodologia_alternativa">Metodologia alternativa</option>
+                  <option value="pausas_autorizadas">Pausas autorizadas</option>
+                  <option value="outros">Outras adaptações</option>
+                </select>
+              </div>
+
+              <!-- DESCRIÇÃO DA NECESSIDADE -->
+              <div class="grupo-campo">
+                <label for="descricao-adaptacao">Descreva a adaptação necessária *</label>
+                <textarea id="descricao-adaptacao" name="descricao_adaptacao" rows="4" maxlength="2000" required></textarea>
+              </div>
+
+              <!-- ORIENTAÇÃO SOBRE DADOS PESSOAIS -->
+              <p class="orientacao-campo">Informe somente os recursos necessários para realizar a avaliação. Não é necessário apresentar seu diagnóstico neste campo.</p>
+
+              <!-- MENSAGENS DA SOLICITAÇÃO -->
+              <div class="mensagem-formulario" id="mensagem-adaptacao" aria-live="polite"></div>
+
+              <!-- ENVIO DA SOLICITAÇÃO -->
+              <div class="botoes-formulario">
+                <button type="submit" class="botao botao-principal" id="botao-solicitar-adaptacao" disabled>Solicitar adaptação</button>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+
+        <!-- VERIFICAÇÃO DOS RECURSOS -->
+        <section class="cartao" id="secao-verificacao-recursos" aria-labelledby="titulo-verificacao-recursos" hidden>
+          <h2 class="titulo-secao" id="titulo-verificacao-recursos">Verificação dos recursos</h2>
+          <p>Verifique o funcionamento dos recursos exigidos antes de iniciar a avaliação.</p>
+          <p class="orientacao-campo">Os testes realizados nesta etapa não serão armazenados como gravações da avaliação.</p>
+
+          <!-- VERIFICAÇÃO DO NAVEGADOR -->
+          <div class="grupo-formulario">
+            <h3>Compatibilidade do navegador</h3>
+            <p id="status-navegador" aria-live="polite">Aguardando verificação.</p>
+          </div>
+
+          <!-- VERIFICAÇÃO DA TELA -->
+          <div class="grupo-formulario" id="grupo-verificacao-tela" hidden>
+            <h3>Compartilhamento da tela</h3>
+            <p id="status-captura-tela" aria-live="polite">Aguardando autorização.</p>
+
+            <video id="visualizacao-tela" autoplay muted playsinline hidden></video>
+
+            <div class="botoes-formulario">
+              <button type="button" class="botao botao-secundario" id="botao-testar-tela" disabled>Testar compartilhamento</button>
+            </div>
+          </div>
+
+          <!-- VERIFICAÇÃO DO MICROFONE -->
+          <div class="grupo-formulario" id="grupo-verificacao-microfone" hidden>
+            <h3>Microfone</h3>
+            <p id="status-microfone" aria-live="polite">Aguardando autorização.</p>
+
+            <!-- INDICADOR DO NÍVEL DO ÁUDIO -->
+            <label for="nivel-audio">Nível do áudio capturado</label>
+            <meter id="nivel-audio" min="0" max="100" value="0">0%</meter>
+
+            <div class="botoes-formulario">
+              <button type="button" class="botao botao-secundario" id="botao-testar-microfone" disabled>Testar microfone</button>
+            </div>
+          </div>
+
+          <!-- VERIFICAÇÃO DA CÂMERA -->
+          <div class="grupo-formulario" id="grupo-verificacao-camera" hidden>
+            <h3>Câmera</h3>
+            <p id="status-camera" aria-live="polite">Aguardando autorização.</p>
+
+            <video id="visualizacao-camera" autoplay muted playsinline hidden></video>
+
+            <div class="botoes-formulario">
+              <button type="button" class="botao botao-secundario" id="botao-testar-camera" disabled>Testar câmera</button>
+            </div>
+          </div>
+
+          <!-- FINALIZAÇÃO DOS TESTES -->
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-secundario" id="botao-encerrar-testes" disabled>Encerrar testes</button>
+          </div>
+
+          <!-- MENSAGENS DA VERIFICAÇÃO -->
+          <div class="mensagem-formulario" id="mensagem-verificacao-recursos" aria-live="polite"></div>
+        </section>
+
+        <!-- PREPARAÇÃO PARA INICIAR A AVALIAÇÃO -->
+        <section class="cartao" id="secao-iniciar-avaliacao" aria-labelledby="titulo-iniciar-avaliacao">
+          <h2 class="titulo-secao" id="titulo-iniciar-avaliacao">Iniciar avaliação</h2>
+
+          <!-- FORMULÁRIO DE INÍCIO -->
+          <form class="formulario" id="formulario-iniciar-avaliacao" method="post" action="iniciar-avaliacao-tecnica.php">
+            <!-- IDENTIFICADORES DA AVALIAÇÃO -->
+            <input type="hidden" id="id-competencia-candidato" name="id_competencia_candidato" />
+            <input type="hidden" id="id-configuracao-avaliacao" name="id_configuracao_avaliacao" />
+
+            <!-- CONFIRMAÇÃO DAS ORIENTAÇÕES -->
+            <div class="grupo-termos">
+              <input type="checkbox" id="confirmar-orientacoes" name="confirmar_orientacoes" value="1" required />
+              <label for="confirmar-orientacoes">Confirmo que li e compreendi as orientações da avaliação.</label>
+            </div>
+
+            <!-- CONFIRMAÇÃO DA AUTORIA -->
+            <div class="grupo-termos">
+              <input type="checkbox" id="confirmar-autoria" name="confirmar_autoria" value="1" required />
+              <label for="confirmar-autoria">Comprometo-me a realizar pessoalmente a atividade proposta, respeitando os recursos autorizados.</label>
+            </div>
+
+            <!-- CIÊNCIA SOBRE A GRAVAÇÃO -->
+            <div class="grupo-termos" id="grupo-ciencia-gravacao" hidden>
+              <input type="checkbox" id="ciencia-gravacao" name="ciencia_gravacao" value="1" disabled />
+              <label for="ciencia-gravacao">Estou ciente de que a execução da atividade será gravada conforme a metodologia apresentada.</label>
+            </div>
+
+            <!-- ORIENTAÇÃO SOBRE O INÍCIO -->
+            <p class="orientacao-campo">O desafio será apresentado somente após o início autorizado da avaliação e, quando exigida, a confirmação da gravação.</p>
+
+            <!-- MENSAGENS DO FORMULÁRIO -->
+            <div class="mensagem-formulario" id="mensagem-iniciar-avaliacao" aria-live="polite"></div>
+
+            <!-- BOTÕES DE CONTROLE -->
+            <div class="botoes-formulario">
+              <a href="competencias-tecnicas.html" class="botao botao-secundario">Voltar</a>
+              <button type="submit" class="botao botao-principal" id="botao-iniciar-avaliacao" disabled>Iniciar avaliação</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- AVALIAÇÃO EM ANDAMENTO -->
+        <!-- Será apresentada somente após a autorização do início -->
+        <section class="cartao" id="secao-avaliacao-andamento" aria-labelledby="titulo-avaliacao-andamento" hidden>
+          <h2 class="titulo-secao" id="titulo-avaliacao-andamento">Avaliação em andamento</h2>
+
+          <!-- INDICADORES DE ACOMPANHAMENTO -->
+          <div class="grade-indicadores">
+            <!-- TEMPO RESTANTE -->
+            <article class="cartao cartao-indicador">
+              <h3 class="titulo-indicador">Tempo restante</h3>
+              <strong class="valor-indicador" id="tempo-restante" role="timer">00:00:00</strong>
+            </article>
+
+            <!-- QUESTÕES RESPONDIDAS -->
+            <article class="cartao cartao-indicador" id="indicador-questoes-respondidas" hidden>
+              <h3 class="titulo-indicador">Questões respondidas</h3>
+              <strong class="valor-indicador" id="total-questoes-respondidas">0</strong>
+            </article>
+
+            <!-- TEMPO DE GRAVAÇÃO -->
+            <article class="cartao cartao-indicador" id="indicador-tempo-gravacao" hidden>
+              <h3 class="titulo-indicador">Tempo de gravação</h3>
+              <strong class="valor-indicador" id="tempo-gravacao" role="timer">00:00:00</strong>
+            </article>
+          </div>
+
+          <!-- PROGRESSO DA AVALIAÇÃO -->
+          <div class="grupo-formulario" id="grupo-progresso-avaliacao" hidden>
+            <label for="barra-progresso-avaliacao">Progresso da avaliação</label>
+            <progress class="barra-progresso" id="barra-progresso-avaliacao" value="0" max="100">0%</progress>
+            <p class="descricao-progresso" id="descricao-progresso-avaliacao">0% concluído.</p>
+          </div>
+
+          <!-- ALERTAS DURANTE A AVALIAÇÃO -->
+          <div class="mensagem-formulario" id="mensagem-tempo-avaliacao" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- DESAFIO DA AVALIAÇÃO -->
+        <!-- O conteúdo será recuperado do servidor após o início -->
+        <section class="cartao" id="secao-desafio" aria-labelledby="titulo-desafio" hidden>
+          <h2 class="titulo-secao" id="titulo-desafio">Desafio técnico</h2>
+
+          <!-- IDENTIFICAÇÃO DO DESAFIO -->
+          <div class="grupo-formulario">
+            <h3 id="nome-desafio"></h3>
+            <p id="codigo-desafio"></p>
+          </div>
+
+          <!-- SITUAÇÃO-PROBLEMA -->
+          <div class="grupo-formulario">
+            <h3>Situação-problema</h3>
+            <p id="situacao-problema"></p>
+          </div>
+
+          <!-- ATIVIDADES SOLICITADAS -->
+          <div class="grupo-formulario">
+            <h3>Atividades solicitadas</h3>
+            <ol id="lista-atividades-desafio"></ol>
+          </div>
+
+          <!-- REQUISITOS DA ATIVIDADE -->
+          <div class="grupo-formulario">
+            <h3>Requisitos</h3>
+            <ul id="lista-requisitos-desafio"></ul>
+          </div>
+
+          <!-- MATERIAIS DISPONIBILIZADOS -->
+          <div class="grupo-formulario" id="grupo-materiais-desafio" hidden>
+            <h3>Materiais disponibilizados</h3>
+            <p>Utilize os arquivos disponibilizados para a execução da atividade.</p>
+            <ul class="lista-registros" id="lista-materiais-desafio"></ul>
+          </div>
+
+          <!-- RESULTADOS ESPERADOS -->
+          <div class="grupo-formulario">
+            <h3>Entregas esperadas</h3>
+            <ul id="lista-entregas-desafio"></ul>
+          </div>
+        </section>
+
+        <!-- AVALIAÇÃO TEÓRICA -->
+        <!-- Será apresentada quando a metodologia incluir questões -->
+        <section class="cartao" id="secao-questoes" aria-labelledby="titulo-questoes" hidden>
+          <h2 class="titulo-secao" id="titulo-questoes">Questões da avaliação</h2>
+
+          <!-- FORMULÁRIO DAS QUESTÕES -->
+          <form class="formulario" id="formulario-questoes">
+            <!-- IDENTIFICAÇÃO DA QUESTÃO -->
+            <input type="hidden" id="id-questao" name="id_questao" />
+
+            <!-- CONTADOR DAS QUESTÕES -->
+            <p class="descricao-progresso" id="contador-questoes">Questão 0 de 0</p>
+
+            <!-- ENUNCIADO DA QUESTÃO -->
+            <div class="grupo-formulario">
+              <h3 id="enunciado-questao"></h3>
+              <p id="contexto-questao"></p>
+            </div>
+
+            <!-- ALTERNATIVAS DAS QUESTÕES OBJETIVAS -->
+            <fieldset class="grupo-formulario" id="grupo-questao-objetiva" hidden disabled>
+              <legend>Selecione uma alternativa</legend>
+              <div class="grupo-alternativas" id="lista-alternativas"></div>
+            </fieldset>
+
+            <!-- RESPOSTA DAS QUESTÕES DISCURSIVAS -->
+            <fieldset class="grupo-formulario" id="grupo-questao-discursiva" hidden disabled>
+              <legend>Resposta discursiva</legend>
+
+              <div class="grupo-campo">
+                <label for="resposta-discursiva">Apresente sua resposta *</label>
+                <textarea id="resposta-discursiva" name="resposta_discursiva" rows="8" maxlength="10000" required></textarea>
+              </div>
+            </fieldset>
+
+            <!-- MENSAGENS DAS QUESTÕES -->
+            <div class="mensagem-formulario" id="mensagem-questoes" aria-live="polite"></div>
+
+            <!-- NAVEGAÇÃO ENTRE QUESTÕES -->
+            <div class="botoes-formulario">
+              <button type="button" class="botao botao-secundario" id="botao-questao-anterior" disabled>Anterior</button>
+              <button type="button" class="botao botao-principal" id="botao-salvar-resposta" disabled>Salvar resposta</button>
+              <button type="button" class="botao botao-principal" id="botao-proxima-questao" disabled>Próxima questão</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- DEMONSTRAÇÃO PRÁTICA -->
+        <section class="cartao" id="secao-demonstracao-pratica" aria-labelledby="titulo-demonstracao-pratica" hidden>
+          <h2 class="titulo-secao" id="titulo-demonstracao-pratica">Demonstração prática</h2>
+
+          <!-- ORIENTAÇÕES ESPECÍFICAS -->
+          <div class="grupo-formulario">
+            <h3>Execução da atividade</h3>
+            <p id="instrucoes-demonstracao"></p>
+            <p>Realize a atividade proposta e explique os procedimentos enquanto estiver executando o desafio.</p>
+          </div>
+
+          <!-- MONITORAMENTO DOS RECURSOS DE GRAVAÇÃO -->
+          <div class="grupo-formulario">
+            <h3>Recursos de gravação</h3>
+
+            <!-- SITUAÇÃO DA CAPTURA DA TELA -->
+            <p id="grupo-status-tela" hidden>
+              Compartilhamento da tela:
+              <span class="status status-pendente" id="status-tela-gravacao">Inativo</span>
+            </p>
+
+            <!-- SITUAÇÃO DO MICROFONE -->
+            <p id="grupo-status-audio" hidden>
+              Microfone:
+              <span class="status status-pendente" id="status-audio-gravacao">Inativo</span>
+            </p>
+
+            <!-- SITUAÇÃO DA CÂMERA -->
+            <p id="grupo-status-camera" hidden>
+              Câmera:
+              <span class="status status-pendente" id="status-camera-gravacao">Inativa</span>
+            </p>
+
+            <!-- SITUAÇÃO DA GRAVAÇÃO -->
+            <p>
+              Gravação:
+              <span class="status status-pendente" id="status-gravacao">Não iniciada</span>
+            </p>
+          </div>
+
+          <!-- VISUALIZAÇÃO DA CAPTURA -->
+          <div class="grupo-formulario">
+            <h3>Visualização da gravação</h3>
+            <video id="visualizacao-gravacao" autoplay muted playsinline hidden></video>
+            <p class="orientacao-campo" id="descricao-visualizacao-gravacao">A visualização será apresentada quando a captura estiver ativa.</p>
+          </div>
+
+          <!-- CONTROLE DA DURAÇÃO -->
+          <div class="grupo-formulario">
+            <h3>Duração da demonstração</h3>
+            <p id="duracao-minima-gravacao">Duração mínima: —</p>
+            <p id="duracao-maxima-gravacao">Duração máxima: —</p>
+            <p id="duracao-atual-gravacao">Tempo gravado: 00:00:00</p>
+          </div>
+
+          <!-- ACOMPANHAMENTO DO ENVIO -->
+          <div class="grupo-formulario">
+            <h3>Envio da gravação</h3>
+            <label for="progresso-envio-gravacao">Progresso do envio</label>
+            <progress class="barra-progresso" id="progresso-envio-gravacao" value="0" max="100">0%</progress>
+            <p class="descricao-progresso" id="descricao-envio-gravacao" aria-live="polite">Aguardando início da gravação.</p>
+          </div>
+
+          <!-- ALERTAS DE GRAVAÇÃO -->
+          <div class="mensagem-formulario" id="mensagem-gravacao" role="status" aria-live="polite"></div>
+
+          <!-- CONTROLES DA GRAVAÇÃO -->
+          <div class="botoes-formulario">
+            <button type="button" class="botao botao-principal" id="botao-finalizar-gravacao" disabled>Finalizar gravação</button>
+            <button type="button" class="botao botao-secundario" id="botao-cancelar-avaliacao" disabled>Cancelar avaliação</button>
+          </div>
+
+          <!-- ORIENTAÇÃO SOBRE INTERRUPÇÕES -->
+          <p class="orientacao-campo">
+            Caso ocorra uma interrupção da captura ou falha técnica, o sistema registrará a ocorrência e verificará a possibilidade de recuperação ou realização de uma nova tentativa.
+          </p>
+        </section>
+
+        <!-- REGISTRO DA GRAVAÇÃO CONCLUÍDA -->
+        <section class="cartao" id="secao-gravacao-concluida" aria-labelledby="titulo-gravacao-concluida" hidden>
+          <h2 class="titulo-secao" id="titulo-gravacao-concluida">Gravação concluída</h2>
+
+          <!-- INFORMAÇÕES DA GRAVAÇÃO -->
+          <div class="grupo-formulario">
+            <p id="duracao-video-gravado"></p>
+            <p id="situacao-video-gravado"></p>
+            <p id="integridade-video-gravado"></p>
+          </div>
+
+          <!-- VISUALIZAÇÃO DO VÍDEO -->
+          <video id="video-gravado" controls playsinline preload="metadata" hidden></video>
+
+          <!-- ORIENTAÇÕES -->
+          <p class="orientacao-campo">A visualização permite conferir a gravação realizada. Não será possível editar ou substituir o vídeo nesta tentativa.</p>
+
+          <!-- MENSAGENS DA GRAVAÇÃO -->
+          <div class="mensagem-formulario" id="mensagem-video-gravado" aria-live="polite"></div>
+        </section>
+
+        <!-- ENTREGA DA ATIVIDADE -->
+        <!-- Será apresentada quando a metodologia exigir um arquivo -->
+        <section class="cartao" id="secao-entrega-atividade" aria-labelledby="titulo-entrega-atividade" hidden>
+          <h2 class="titulo-secao" id="titulo-entrega-atividade">Entrega da atividade</h2>
+
+          <!-- FORMULÁRIO DE ENTREGA -->
+          <form class="formulario" id="formulario-entrega-atividade" method="post" action="entregar-atividade.php" enctype="multipart/form-data">
+            <!-- IDENTIFICAÇÃO DA TENTATIVA -->
+            <input type="hidden" id="id-tentativa-entrega" name="id_tentativa" />
+
+            <!-- ORIENTAÇÕES SOBRE A ENTREGA -->
+            <div class="grupo-formulario">
+              <p id="instrucoes-entrega"></p>
+              <p id="formatos-arquivos-autorizados"></p>
+              <p id="limite-arquivos-entrega"></p>
+            </div>
+
+            <!-- ARQUIVOS DESENVOLVIDOS -->
+            <div class="grupo-campo">
+              <label for="arquivos-atividade">Arquivos desenvolvidos durante a avaliação</label>
+              <input type="file" id="arquivos-atividade" name="arquivos_atividade[]" multiple disabled />
+              <small class="orientacao-campo">Envie somente os arquivos solicitados no desafio. Não utilize este campo para anexar vídeos substitutos da gravação.</small>
+            </div>
+
+            <!-- DESCRIÇÃO DA ENTREGA -->
+            <div class="grupo-campo">
+              <label for="descricao-entrega">Descrição do material desenvolvido</label>
+              <textarea id="descricao-entrega" name="descricao_entrega" rows="4" maxlength="3000"></textarea>
+            </div>
+
+            <!-- LISTAGEM DOS ARQUIVOS -->
+            <ul class="lista-registros" id="lista-arquivos-entregues"></ul>
+
+            <!-- MENSAGENS DA ENTREGA -->
+            <div class="mensagem-formulario" id="mensagem-entrega-atividade" aria-live="polite"></div>
+
+            <!-- ENVIO DOS ARQUIVOS -->
+            <div class="botoes-formulario">
+              <button type="submit" class="botao botao-principal" id="botao-enviar-atividade" disabled>Enviar atividade</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- FINALIZAÇÃO DA AVALIAÇÃO -->
+        <section class="cartao" id="secao-finalizar-avaliacao" aria-labelledby="titulo-finalizar-avaliacao" hidden>
+          <h2 class="titulo-secao" id="titulo-finalizar-avaliacao">Finalizar avaliação</h2>
+
+          <!-- FORMULÁRIO DE FINALIZAÇÃO -->
+          <form class="formulario" id="formulario-finalizar-avaliacao" method="post" action="finalizar-avaliacao-tecnica.php">
+            <!-- IDENTIFICAÇÃO DA TENTATIVA -->
+            <input type="hidden" id="id-tentativa-avaliacao" name="id_tentativa" />
+
+            <!-- RESUMO DA AVALIAÇÃO -->
+            <div class="grupo-formulario">
+              <h3>Resumo da avaliação</h3>
+              <p id="resumo-competencia"></p>
+              <p id="resumo-questoes"></p>
+              <p id="resumo-gravacao"></p>
+              <p id="resumo-entregas"></p>
+              <p id="resumo-tempo-utilizado"></p>
+            </div>
+
+            <!-- OBSERVAÇÕES SOBRE A AVALIAÇÃO -->
+            <div class="grupo-campo">
+              <label for="observacoes-avaliacao">Observações</label>
+              <textarea id="observacoes-avaliacao" name="observacoes_avaliacao" rows="4" maxlength="2000" placeholder="Informe eventuais dificuldades ou ocorrências durante a avaliação."></textarea>
+            </div>
+
+            <!-- CONFIRMAÇÃO DA FINALIZAÇÃO -->
+            <div class="grupo-termos">
+              <input type="checkbox" id="confirmar-finalizacao" name="confirmar_finalizacao" value="1" required />
+              <label for="confirmar-finalizacao">Confirmo que concluí as atividades e desejo encaminhar esta tentativa para avaliação.</label>
+            </div>
+
+            <!-- ORIENTAÇÃO SOBRE A FINALIZAÇÃO -->
+            <p class="orientacao-campo">Após o envio definitivo, não será possível alterar as respostas, a gravação ou os arquivos desta tentativa.</p>
+
+            <!-- MENSAGENS DA FINALIZAÇÃO -->
+            <div class="mensagem-formulario" id="mensagem-finalizar-avaliacao" aria-live="polite"></div>
+
+            <!-- BOTÕES DE FINALIZAÇÃO -->
+            <div class="botoes-formulario">
+              <button type="button" class="botao botao-secundario" id="botao-revisar-avaliacao" disabled>Revisar informações</button>
+              <button type="submit" class="botao botao-principal" id="botao-finalizar-avaliacao" disabled>Finalizar e enviar avaliação</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- CONFIRMAÇÃO DO ENVIO -->
+        <section class="cartao" id="secao-avaliacao-enviada" aria-labelledby="titulo-avaliacao-enviada" hidden>
+          <h2 class="titulo-secao" id="titulo-avaliacao-enviada">Avaliação enviada</h2>
+          <p>Sua avaliação foi encaminhada para análise.</p>
+
+          <!-- INFORMAÇÕES DO ENVIO -->
+          <div class="grupo-formulario">
+            <p id="protocolo-avaliacao"></p>
+            <p id="data-envio-avaliacao"></p>
+            <p id="situacao-envio-avaliacao"></p>
+          </div>
+
+          <!-- NAVEGAÇÃO -->
+          <div class="botoes-formulario">
+            <a href="competencias-tecnicas.html" class="botao botao-secundario">Minhas competências</a>
+            <button type="button" class="botao botao-principal" id="botao-consultar-resultado" disabled>Acompanhar avaliação</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- MODELO DAS ALTERNATIVAS -->
+    <!-- Será utilizado pelo JavaScript para apresentar as alternativas das questões -->
+    <template id="modelo-alternativa-questao">
+      <div class="grupo-alternativa">
+        <input type="radio" name="resposta_objetiva" required />
+        <label></label>
+      </div>
+    </template>
+
+    <!-- MODELO DOS MATERIAIS DISPONIBILIZADOS -->
+    <template id="modelo-material-desafio">
+      <li>
+        <a data-campo="link-material" download>
+          <span data-campo="nome-material"></span>
+        </a>
+        <span data-campo="descricao-material"></span>
+      </li>
+    </template>
+
+    <!-- MODELO DOS ARQUIVOS ENTREGUES -->
+    <template id="modelo-arquivo-entregue">
+      <li>
+        <span data-campo="nome-arquivo"></span>
+        <span data-campo="tamanho-arquivo"></span>
+        <span class="status" data-campo="situacao-arquivo"></span>
+      </li>
+    </template>
+
+    <!-- JANELA DE CONFIRMAÇÃO DE CANCELAMENTO -->
+    <dialog class="janela-dialogo" id="dialogo-cancelar-avaliacao" aria-labelledby="titulo-cancelar-avaliacao">
+      <h2 class="titulo-secao" id="titulo-cancelar-avaliacao">Cancelar avaliação</h2>
+      <p>Deseja interromper a avaliação em andamento?</p>
+      <p class="orientacao-campo">O cancelamento será registrado e poderá afetar a quantidade de tentativas disponíveis, conforme as regras da avaliação.</p>
+
+      <!-- FORMULÁRIO DE CONFIRMAÇÃO -->
+      <form class="formulario" id="formulario-cancelar-avaliacao" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="continuar">Continuar avaliação</button>
+          <button type="submit" class="botao botao-principal" value="cancelar">Confirmar cancelamento</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JANELA DE INTERRUPÇÃO TÉCNICA -->
+    <dialog class="janela-dialogo" id="dialogo-interrupcao-tecnica" aria-labelledby="titulo-interrupcao-tecnica">
+      <h2 class="titulo-secao" id="titulo-interrupcao-tecnica">Interrupção técnica</h2>
+      <p id="descricao-interrupcao-tecnica"></p>
+      <p id="orientacao-interrupcao-tecnica"></p>
+
+      <!-- FORMULÁRIO DE CONTROLE -->
+      <form class="formulario" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario">Fechar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- JANELA DE CONFIRMAÇÃO DA FINALIZAÇÃO -->
+    <dialog class="janela-dialogo" id="dialogo-finalizar-avaliacao" aria-labelledby="titulo-confirmacao-finalizacao">
+      <h2 class="titulo-secao" id="titulo-confirmacao-finalizacao">Confirmar finalização</h2>
+      <p>Deseja encaminhar definitivamente sua avaliação?</p>
+      <p>As informações enviadas não poderão ser alteradas nesta tentativa.</p>
+
+      <!-- FORMULÁRIO DE CONFIRMAÇÃO -->
+      <form class="formulario" id="formulario-confirmacao-finalizacao" method="dialog">
+        <div class="botoes-formulario">
+          <button type="submit" class="botao botao-secundario" value="cancelar">Cancelar</button>
+          <button type="submit" class="botao botao-principal" value="confirmar">Confirmar envio</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

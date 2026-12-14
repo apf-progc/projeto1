@@ -1,0 +1,391 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Dados Empresariais</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Cadastre e mantenha atualizadas as informações empresariais da sua organização." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome da empresa será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área da empresa</span>
+          <span class="nome-usuario" id="nome-usuario">Empresa</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <!-- Agrupa o menu lateral e o conteúdo principal da página -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <!-- Área de navegação da empresa -->
+        <nav class="navegacao-painel" aria-label="Menu da empresa">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-empresa.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- INFORMAÇÕES DA EMPRESA -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Minha empresa</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <!-- ativo identifica visualmente a página atual -->
+                <!-- aria-current informa qual página está aberta -->
+                <a href="dados-empresariais.html" class="item-menu ativo" aria-current="page">Dados empresariais</a>
+              </li>
+              <li>
+                <a href="perfil-institucional.html" class="item-menu">Perfil institucional</a>
+              </li>
+              <li>
+                <a href="cultura-organizacional.html" class="item-menu">Cultura organizacional</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="cadastro-vaga.html" class="item-menu">Cadastrar vagas</a>
+              </li>
+              <li>
+                <a href="gerenciar-vagas.html" class="item-menu">Gerenciar vagas</a>
+              </li>
+              <li>
+                <a href="candidatos.html" class="item-menu">Candidatos</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <!-- O encerramento da sessão será implementado posteriormente no PHP -->
+          <div class="grupo-menu">
+            <a href="login-empresa.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Dados empresariais</h1>
+          <p>Preencha e mantenha atualizadas as informações cadastrais da sua organização.</p>
+        </section>
+
+        <!-- CARTÃO DE INFORMAÇÕES EMPRESARIAIS -->
+        <section class="cartao" aria-labelledby="titulo-dados-empresariais">
+          <h2 class="titulo-secao" id="titulo-dados-empresariais">Informações da empresa</h2>
+
+          <!-- FORMULÁRIO DE DADOS EMPRESARIAIS -->
+          <!-- class formulario reutiliza a formatação compartilhada -->
+          <!-- id identifica o formulário para as funções do JavaScript -->
+          <!-- method post envia os dados no corpo da requisição -->
+          <!-- action identifica o arquivo responsável pelo processamento -->
+          <form class="formulario" id="formulario-dados-empresariais" method="post" action="dados-empresariais.php">
+            <!-- IDENTIFICAÇÃO DA EMPRESA -->
+            <!-- fieldset agrupa campos relacionados ao mesmo assunto -->
+            <fieldset class="grupo-formulario">
+              <legend>Identificação da empresa</legend>
+
+              <!-- RAZÃO SOCIAL -->
+              <!-- A informação será recuperada do cadastro inicial -->
+              <div class="grupo-campo">
+                <label for="razao-social">Razão social</label>
+                <input type="text" id="razao-social" name="razao_social" placeholder="Informe a razão social" autocomplete="organization" maxlength="200" required />
+              </div>
+
+              <!-- NOME FANTASIA -->
+              <div class="grupo-campo">
+                <label for="nome-fantasia">Nome fantasia</label>
+                <input type="text" id="nome-fantasia" name="nome_fantasia" placeholder="Informe o nome fantasia" maxlength="150" />
+              </div>
+
+              <!-- AGRUPAMENTO DO CNPJ E ANO DE FUNDAÇÃO -->
+              <div class="linha-formulario">
+                <!-- CNPJ -->
+                <!-- A formatação e a validação serão realizadas pelo JavaScript -->
+                <div class="grupo-campo">
+                  <label for="cnpj">CNPJ</label>
+                  <input type="text" id="cnpj" name="cnpj" placeholder="00.000.000/0000-00" maxlength="18" required />
+                </div>
+
+                <!-- ANO DE FUNDAÇÃO -->
+                <!-- type number permite inserir valores numéricos -->
+                <!-- step 1 permite inserir números inteiros -->
+                <div class="grupo-campo">
+                  <label for="ano-fundacao">Ano de fundação</label>
+                  <input type="number" id="ano-fundacao" name="ano_fundacao" placeholder="Ex.: 2010" min="1" step="1" />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- CARACTERÍSTICAS DA ORGANIZAÇÃO -->
+            <fieldset class="grupo-formulario">
+              <legend>Características da organização</legend>
+
+              <!-- SEGMENTO DE ATUAÇÃO -->
+              <div class="grupo-campo">
+                <label for="segmento-atuacao">Segmento de atuação</label>
+
+                <!-- select permite selecionar uma opção de uma lista -->
+                <!-- option representa cada opção disponível -->
+                <select id="segmento-atuacao" name="segmento_atuacao" required>
+                  <option value="">Selecione o segmento de atuação</option>
+                  <option value="administracao_publica">Administração pública</option>
+                  <option value="agronegocio">Agronegócio</option>
+                  <option value="alimentacao">Alimentação</option>
+                  <option value="comercio">Comércio</option>
+                  <option value="construcao_civil">Construção civil</option>
+                  <option value="consultoria">Consultoria</option>
+                  <option value="educacao">Educação</option>
+                  <option value="energia">Energia</option>
+                  <option value="financeiro">Financeiro</option>
+                  <option value="industria">Indústria</option>
+                  <option value="logistica">Logística e transporte</option>
+                  <option value="marketing_comunicacao">Marketing e comunicação</option>
+                  <option value="saude">Saúde</option>
+                  <option value="servicos">Serviços</option>
+                  <option value="tecnologia">Tecnologia da informação</option>
+                  <option value="telecomunicacoes">Telecomunicações</option>
+                  <option value="turismo">Turismo e hotelaria</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <!-- AGRUPAMENTO DO PORTE E NÚMERO DE COLABORADORES -->
+              <div class="linha-formulario">
+                <!-- PORTE DA EMPRESA -->
+                <div class="grupo-campo">
+                  <label for="porte-empresa">Porte da empresa</label>
+                  <select id="porte-empresa" name="porte_empresa" required>
+                    <option value="">Selecione o porte</option>
+                    <option value="microempresa">Microempresa</option>
+                    <option value="pequeno_porte">Pequeno porte</option>
+                    <option value="medio_porte">Médio porte</option>
+                    <option value="grande_porte">Grande porte</option>
+                    <option value="nao_se_aplica">Não se aplica</option>
+                  </select>
+                </div>
+
+                <!-- NÚMERO DE COLABORADORES -->
+                <div class="grupo-campo">
+                  <label for="numero-colaboradores">Número de colaboradores</label>
+                  <select id="numero-colaboradores" name="numero_colaboradores" required>
+                    <option value="">Selecione a quantidade</option>
+                    <option value="0">Nenhum colaborador</option>
+                    <option value="1_9">De 1 a 9 colaboradores</option>
+                    <option value="10_49">De 10 a 49 colaboradores</option>
+                    <option value="50_99">De 50 a 99 colaboradores</option>
+                    <option value="100_249">De 100 a 249 colaboradores</option>
+                    <option value="250_499">De 250 a 499 colaboradores</option>
+                    <option value="500_999">De 500 a 999 colaboradores</option>
+                    <option value="1000_mais">1.000 ou mais colaboradores</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- INFORMAÇÕES DE CONTATO -->
+            <fieldset class="grupo-formulario">
+              <legend>Informações de contato</legend>
+
+              <!-- SITE INSTITUCIONAL -->
+              <div class="grupo-campo">
+                <label for="site-institucional">Site institucional</label>
+
+                <!-- type url permite inserir um endereço eletrônico -->
+                <input type="url" id="site-institucional" name="site_institucional" placeholder="https://www.empresa.com.br" autocomplete="url" maxlength="2048" />
+              </div>
+
+              <!-- AGRUPAMENTO DO TELEFONE E E-MAIL -->
+              <div class="linha-formulario">
+                <!-- TELEFONE -->
+                <div class="grupo-campo">
+                  <label for="telefone">Telefone</label>
+
+                  <!-- type tel identifica um campo destinado a números de telefone -->
+                  <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" autocomplete="tel" maxlength="15" required />
+                </div>
+
+                <!-- E-MAIL INSTITUCIONAL -->
+                <div class="grupo-campo">
+                  <label for="email-institucional">E-mail institucional</label>
+                  <input type="email" id="email-institucional" name="email_institucional" placeholder="contato@empresa.com.br" maxlength="254" required />
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- LOCALIZAÇÃO DA EMPRESA -->
+            <fieldset class="grupo-formulario">
+              <legend>Localização da empresa</legend>
+
+              <!-- CEP -->
+              <div class="grupo-campo">
+                <label for="cep">CEP</label>
+
+                <!-- inputmode numeric sugere um teclado numérico em dispositivos móveis -->
+                <!-- A formatação do CEP será realizada posteriormente pelo JavaScript -->
+                <input type="text" id="cep" name="cep" placeholder="00000-000" inputmode="numeric" autocomplete="postal-code" maxlength="9" required />
+              </div>
+
+              <!-- AGRUPAMENTO DO ENDEREÇO E NÚMERO -->
+              <div class="linha-formulario">
+                <!-- ENDEREÇO -->
+                <div class="grupo-campo">
+                  <label for="endereco">Endereço</label>
+                  <input type="text" id="endereco" name="endereco" placeholder="Informe a rua ou avenida" autocomplete="address-line1" maxlength="200" required />
+                </div>
+
+                <!-- NÚMERO -->
+                <!-- type text permite informar endereços sem número -->
+                <div class="grupo-campo">
+                  <label for="numero">Número</label>
+                  <input type="text" id="numero" name="numero" placeholder="Ex.: 150 ou S/N" maxlength="20" required />
+                </div>
+              </div>
+
+              <!-- AGRUPAMENTO DO COMPLEMENTO E BAIRRO -->
+              <div class="linha-formulario">
+                <!-- COMPLEMENTO -->
+                <div class="grupo-campo">
+                  <label for="complemento">Complemento</label>
+                  <input type="text" id="complemento" name="complemento" placeholder="Sala, bloco ou andar" maxlength="100" />
+                </div>
+
+                <!-- BAIRRO -->
+                <div class="grupo-campo">
+                  <label for="bairro">Bairro</label>
+                  <input type="text" id="bairro" name="bairro" placeholder="Informe o bairro" maxlength="100" required />
+                </div>
+              </div>
+
+              <!-- AGRUPAMENTO DA CIDADE E ESTADO -->
+              <div class="linha-formulario">
+                <!-- CIDADE -->
+                <div class="grupo-campo">
+                  <label for="cidade">Cidade</label>
+                  <input type="text" id="cidade" name="cidade" placeholder="Informe a cidade" autocomplete="address-level2" maxlength="100" required />
+                </div>
+
+                <!-- ESTADO -->
+                <div class="grupo-campo">
+                  <label for="estado">Estado</label>
+                  <select id="estado" name="estado" autocomplete="address-level1" required>
+                    <option value="">Selecione o estado</option>
+                    <option value="AC">Acre</option>
+                    <option value="AL">Alagoas</option>
+                    <option value="AP">Amapá</option>
+                    <option value="AM">Amazonas</option>
+                    <option value="BA">Bahia</option>
+                    <option value="CE">Ceará</option>
+                    <option value="DF">Distrito Federal</option>
+                    <option value="ES">Espírito Santo</option>
+                    <option value="GO">Goiás</option>
+                    <option value="MA">Maranhão</option>
+                    <option value="MT">Mato Grosso</option>
+                    <option value="MS">Mato Grosso do Sul</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PA">Pará</option>
+                    <option value="PB">Paraíba</option>
+                    <option value="PR">Paraná</option>
+                    <option value="PE">Pernambuco</option>
+                    <option value="PI">Piauí</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="RN">Rio Grande do Norte</option>
+                    <option value="RS">Rio Grande do Sul</option>
+                    <option value="RO">Rondônia</option>
+                    <option value="RR">Roraima</option>
+                    <option value="SC">Santa Catarina</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="SE">Sergipe</option>
+                    <option value="TO">Tocantins</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- DADOS DO RESPONSÁVEL -->
+            <fieldset class="grupo-formulario">
+              <legend>Responsável pelo cadastro</legend>
+
+              <!-- NOME COMPLETO -->
+              <!-- Reutilizando o identificador do formulário de cadastro -->
+              <div class="grupo-campo">
+                <label for="nome-completo">Nome completo do responsável</label>
+                <input type="text" id="nome-completo" name="nome_completo" placeholder="Informe o nome completo" autocomplete="name" maxlength="150" required />
+              </div>
+
+              <!-- CARGO DO RESPONSÁVEL -->
+              <div class="grupo-campo">
+                <label for="cargo-responsavel">Cargo do responsável</label>
+                <input type="text" id="cargo-responsavel" name="cargo_responsavel" placeholder="Informe o cargo ocupado na empresa" autocomplete="organization-title" maxlength="150" required />
+              </div>
+
+              <!-- E-MAIL DE ACESSO -->
+              <!-- O e-mail será recuperado da conta autenticada -->
+              <!-- readonly impede a alteração direta do campo pelo usuário -->
+              <div class="grupo-campo">
+                <label for="email">E-mail de acesso</label>
+                <input type="email" id="email" name="email" maxlength="254" readonly aria-describedby="orientacao-email" />
+                <small id="orientacao-email" class="orientacao-campo">E-mail vinculado à conta de acesso ao sistema.</small>
+              </div>
+            </fieldset>
+
+            <!-- ÁREA DE MENSAGENS DO FORMULÁRIO -->
+            <!-- aria-live permite anunciar alterações de conteúdo aos leitores de tela -->
+            <div class="mensagem-formulario" id="mensagem-dados-empresariais" aria-live="polite"></div>
+
+            <!-- BOTÃO RESPONSÁVEL PELO ENVIO DO FORMULÁRIO -->
+            <!-- disabled mantém o botão inicialmente desabilitado -->
+            <button type="submit" class="botao botao-principal" disabled>Salvar informações</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

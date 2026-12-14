@@ -1,0 +1,662 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Cadastro de Vagas</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Cadastre oportunidades profissionais e identifique os conhecimentos e as competências necessários para cada função." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body class="pagina-painel">
+    <!-- CABEÇALHO -->
+    <header class="cabecalho cabecalho-painel">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- IDENTIFICAÇÃO DO USUÁRIO -->
+        <!-- O nome da empresa será recuperado posteriormente do banco de dados -->
+        <div class="identificacao-usuario">
+          <span class="tipo-usuario">Área da empresa</span>
+          <span class="nome-usuario" id="nome-usuario">Empresa</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ESTRUTURA DO PAINEL -->
+    <!-- Agrupa o menu lateral e o conteúdo principal da página -->
+    <div class="estrutura-painel">
+      <!-- MENU LATERAL -->
+      <aside class="menu-lateral" id="menu-lateral">
+        <!-- Área de navegação da empresa -->
+        <nav class="navegacao-painel" aria-label="Menu da empresa">
+          <!-- MENU PRINCIPAL -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Menu principal</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="painel-empresa.html" class="item-menu">Visão geral</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- INFORMAÇÕES DA EMPRESA -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Minha empresa</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <a href="dados-empresariais.html" class="item-menu">Dados empresariais</a>
+              </li>
+              <li>
+                <a href="perfil-institucional.html" class="item-menu">Perfil institucional</a>
+              </li>
+              <li>
+                <a href="cultura-organizacional.html" class="item-menu">Cultura organizacional</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- OPORTUNIDADES PROFISSIONAIS -->
+          <div class="grupo-menu">
+            <h2 class="titulo-grupo-menu">Oportunidades</h2>
+            <ul class="lista-menu-lateral">
+              <li>
+                <!-- ativo identifica visualmente a página atual -->
+                <!-- aria-current informa qual página está aberta -->
+                <a href="cadastro-vaga.html" class="item-menu ativo" aria-current="page">Cadastrar vagas</a>
+              </li>
+              <li>
+                <a href="gerenciar-vagas.html" class="item-menu">Gerenciar vagas</a>
+              </li>
+              <li>
+                <a href="candidatos.html" class="item-menu">Candidatos</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- SAÍDA DO SISTEMA -->
+          <!-- O encerramento da sessão será implementado posteriormente no PHP -->
+          <div class="grupo-menu">
+            <a href="login-empresa.html" class="item-menu">Sair</a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- CONTEÚDO PRINCIPAL -->
+      <main class="conteudo-principal conteudo-painel" id="conteudo-painel">
+        <!-- APRESENTAÇÃO DA PÁGINA -->
+        <section class="apresentacao-painel" aria-labelledby="titulo-painel">
+          <h1 id="titulo-painel">Cadastrar vaga</h1>
+          <p>Identifique as necessidades da organização e encontre profissionais com conhecimentos e competências alinhados à oportunidade.</p>
+        </section>
+
+        <!-- CARTÃO DE CADASTRO DA VAGA -->
+        <section class="cartao" aria-labelledby="titulo-cadastro-vaga">
+          <h2 class="titulo-secao" id="titulo-cadastro-vaga">Informações da oportunidade</h2>
+
+          <!-- FORMULÁRIO DE CADASTRO DA VAGA -->
+          <!-- class formulario reutiliza a formatação compartilhada -->
+          <!-- id identifica o formulário para as funções do JavaScript -->
+          <!-- method post envia os dados no corpo da requisição -->
+          <!-- action identifica o arquivo responsável pelo processamento -->
+          <form class="formulario" id="formulario-cadastro-vaga" method="post" action="cadastro-vaga.php">
+            <!-- IDENTIFICAÇÃO DA VAGA -->
+            <fieldset class="grupo-formulario">
+              <legend>Identificação da vaga</legend>
+
+              <!-- TÍTULO DA VAGA -->
+              <div class="grupo-campo">
+                <label for="titulo-vaga">Título da vaga</label>
+                <input type="text" id="titulo-vaga" name="titulo_vaga" placeholder="Ex.: Analista de Sistemas" maxlength="150" required />
+              </div>
+
+              <!-- DEPARTAMENTO E QUANTIDADE DE VAGAS -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="departamento">Departamento</label>
+                  <input type="text" id="departamento" name="departamento" placeholder="Ex.: Tecnologia da Informação" maxlength="150" required />
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="quantidade-vagas">Quantidade de vagas</label>
+                  <input type="number" id="quantidade-vagas" name="quantidade_vagas" min="1" step="1" value="1" required />
+                </div>
+              </div>
+
+              <!-- NÍVEL PROFISSIONAL -->
+              <div class="grupo-campo">
+                <label for="nivel-profissional">Nível profissional</label>
+                <select id="nivel-profissional" name="nivel_profissional" required>
+                  <option value="">Selecione o nível profissional</option>
+                  <option value="aprendiz">Aprendiz</option>
+                  <option value="estagio">Estágio</option>
+                  <option value="auxiliar">Auxiliar</option>
+                  <option value="assistente">Assistente</option>
+                  <option value="junior">Júnior</option>
+                  <option value="pleno">Pleno</option>
+                  <option value="senior">Sênior</option>
+                  <option value="especialista">Especialista</option>
+                  <option value="supervisao">Supervisão</option>
+                  <option value="coordenacao">Coordenação</option>
+                  <option value="gerencia">Gerência</option>
+                  <option value="diretoria">Diretoria</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- CONDIÇÕES DE CONTRATAÇÃO -->
+            <fieldset class="grupo-formulario">
+              <legend>Condições de contratação</legend>
+
+              <!-- TIPO DE CONTRATO E MODALIDADE DE TRABALHO -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="tipo-contrato">Tipo de contrato</label>
+                  <select id="tipo-contrato" name="tipo_contrato" required>
+                    <option value="">Selecione o contrato</option>
+                    <option value="clt">CLT</option>
+                    <option value="pj">Pessoa jurídica</option>
+                    <option value="estagio">Estágio</option>
+                    <option value="aprendizagem">Aprendizagem</option>
+                    <option value="temporario">Temporário</option>
+                    <option value="estatutario">Estatutário</option>
+                    <option value="autonomo">Autônomo</option>
+                    <option value="outros">Outros</option>
+                  </select>
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="modalidade-trabalho">Modalidade de trabalho</label>
+                  <select id="modalidade-trabalho" name="modalidade_trabalho" required>
+                    <option value="">Selecione a modalidade</option>
+                    <option value="presencial">Presencial</option>
+                    <option value="hibrido">Híbrido</option>
+                    <option value="remoto">Remoto</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- JORNADA DE TRABALHO -->
+              <div class="grupo-campo">
+                <label for="jornada-trabalho">Jornada semanal em horas</label>
+                <input type="number" id="jornada-trabalho" name="jornada_trabalho" placeholder="Ex.: 40" min="1" max="168" step="0.5" />
+              </div>
+
+              <!-- FAIXA SALARIAL -->
+              <!-- step 0.01 permite informar valores com centavos -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="salario-minimo">Remuneração mínima mensal (R$)</label>
+                  <input type="number" id="salario-minimo" name="salario_minimo" placeholder="Ex.: 3000,00" min="0" step="0.01" />
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="salario-maximo">Remuneração máxima mensal (R$)</label>
+                  <input type="number" id="salario-maximo" name="salario_maximo" placeholder="Ex.: 5000,00" min="0" step="0.01" />
+                </div>
+              </div>
+
+              <!-- DIVULGAÇÃO DA REMUNERAÇÃO -->
+              <div class="grupo-campo">
+                <label for="divulgar-salario">Divulgar remuneração aos candidatos?</label>
+                <select id="divulgar-salario" name="divulgar_salario" required>
+                  <option value="">Selecione uma opção</option>
+                  <option value="1">Sim</option>
+                  <option value="0">Não</option>
+                </select>
+              </div>
+
+              <!-- BENEFÍCIOS -->
+              <div class="grupo-campo">
+                <label for="beneficios">Benefícios</label>
+                <textarea id="beneficios" name="beneficios" placeholder="Informe os benefícios oferecidos pela empresa." rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- LOCALIZAÇÃO DA VAGA -->
+            <fieldset class="grupo-formulario">
+              <legend>Localização da vaga</legend>
+
+              <!-- CIDADE E ESTADO -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="cidade">Cidade</label>
+                  <input type="text" id="cidade" name="cidade" placeholder="Informe a cidade" maxlength="100" />
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="estado">Estado</label>
+                  <select id="estado" name="estado">
+                    <option value="">Selecione o estado</option>
+                    <option value="AC">Acre</option>
+                    <option value="AL">Alagoas</option>
+                    <option value="AP">Amapá</option>
+                    <option value="AM">Amazonas</option>
+                    <option value="BA">Bahia</option>
+                    <option value="CE">Ceará</option>
+                    <option value="DF">Distrito Federal</option>
+                    <option value="ES">Espírito Santo</option>
+                    <option value="GO">Goiás</option>
+                    <option value="MA">Maranhão</option>
+                    <option value="MT">Mato Grosso</option>
+                    <option value="MS">Mato Grosso do Sul</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="PA">Pará</option>
+                    <option value="PB">Paraíba</option>
+                    <option value="PR">Paraná</option>
+                    <option value="PE">Pernambuco</option>
+                    <option value="PI">Piauí</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="RN">Rio Grande do Norte</option>
+                    <option value="RS">Rio Grande do Sul</option>
+                    <option value="RO">Rondônia</option>
+                    <option value="RR">Roraima</option>
+                    <option value="SC">Santa Catarina</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="SE">Sergipe</option>
+                    <option value="TO">Tocantins</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- ABRANGÊNCIA DO TRABALHO REMOTO -->
+              <div class="grupo-campo">
+                <label for="abrangencia-remoto">Abrangência do trabalho remoto</label>
+                <select id="abrangencia-remoto" name="abrangencia_remoto">
+                  <option value="">Selecione, quando aplicável</option>
+                  <option value="regional">Regional</option>
+                  <option value="nacional">Nacional</option>
+                  <option value="internacional">Internacional</option>
+                </select>
+              </div>
+            </fieldset>
+
+            <!-- DESCRIÇÃO DA VAGA -->
+            <fieldset class="grupo-formulario">
+              <legend>Descrição da vaga</legend>
+
+              <!-- OBJETIVO DA FUNÇÃO -->
+              <div class="grupo-campo">
+                <label for="objetivo-funcao">Objetivo da função</label>
+                <textarea id="objetivo-funcao" name="objetivo_funcao" placeholder="Descreva o propósito da função dentro da organização." rows="4" maxlength="2000" required></textarea>
+              </div>
+
+              <!-- RESPONSABILIDADES E ATRIBUIÇÕES -->
+              <div class="grupo-campo">
+                <label for="responsabilidades">Responsabilidades e atribuições</label>
+                <textarea
+                  id="responsabilidades"
+                  name="responsabilidades"
+                  placeholder="Descreva as principais atividades que serão desenvolvidas pelo profissional."
+                  rows="6"
+                  maxlength="5000"
+                  required
+                ></textarea>
+              </div>
+
+              <!-- REQUISITOS COMPLEMENTARES -->
+              <div class="grupo-campo">
+                <label for="requisitos-complementares">Requisitos complementares</label>
+                <textarea id="requisitos-complementares" name="requisitos_complementares" placeholder="Informe outros requisitos relacionados à função." rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- FORMAÇÃO ACADÊMICA -->
+            <fieldset class="grupo-formulario">
+              <legend>Formação acadêmica</legend>
+
+              <!-- ESCOLARIDADE MÍNIMA -->
+              <div class="grupo-campo">
+                <label for="escolaridade">Escolaridade mínima</label>
+                <select id="escolaridade" name="escolaridade" required>
+                  <option value="">Selecione a escolaridade</option>
+                  <option value="sem_exigencia">Sem exigência de escolaridade</option>
+                  <option value="fundamental">Ensino fundamental</option>
+                  <option value="medio">Ensino médio</option>
+                  <option value="tecnico">Ensino técnico</option>
+                  <option value="graduacao">Graduação</option>
+                  <option value="especializacao">Especialização</option>
+                  <option value="mestrado">Mestrado</option>
+                  <option value="doutorado">Doutorado</option>
+                </select>
+              </div>
+
+              <!-- SITUAÇÃO DA FORMAÇÃO -->
+              <div class="grupo-campo">
+                <label for="situacao-formacao">Situação da formação</label>
+                <select id="situacao-formacao" name="situacao_formacao">
+                  <option value="">Selecione, quando aplicável</option>
+                  <option value="cursando">Cursando</option>
+                  <option value="concluido">Concluído</option>
+                  <option value="ambos">Cursando ou concluído</option>
+                </select>
+              </div>
+
+              <!-- ÁREAS DE FORMAÇÃO -->
+              <div class="grupo-campo">
+                <label for="area-formacao">Áreas de formação aceitas</label>
+                <textarea id="area-formacao" name="area_formacao" placeholder="Ex.: Ciência da Computação, Sistemas de Informação ou áreas relacionadas." rows="3" maxlength="1500"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- EXPERIÊNCIA PROFISSIONAL -->
+            <fieldset class="grupo-formulario">
+              <legend>Experiência profissional</legend>
+
+              <!-- TEMPO MÍNIMO DE EXPERIÊNCIA -->
+              <div class="grupo-campo">
+                <label for="tempo-experiencia">Tempo mínimo de experiência</label>
+                <select id="tempo-experiencia" name="tempo_experiencia" required>
+                  <option value="">Selecione o tempo de experiência</option>
+                  <option value="0">Não exige experiência</option>
+                  <option value="6">6 meses</option>
+                  <option value="12">1 ano</option>
+                  <option value="24">2 anos</option>
+                  <option value="36">3 anos</option>
+                  <option value="48">4 anos</option>
+                  <option value="60">5 anos</option>
+                  <option value="120">10 anos</option>
+                </select>
+              </div>
+
+              <!-- ÁREA DE EXPERIÊNCIA -->
+              <div class="grupo-campo">
+                <label for="area-experiencia">Área de experiência profissional</label>
+                <textarea id="area-experiencia" name="area_experiencia" placeholder="Descreva as experiências profissionais relacionadas à função." rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- COMPETÊNCIAS TÉCNICAS -->
+            <fieldset class="grupo-formulario">
+              <legend>Competências técnicas</legend>
+
+              <!-- ORIENTAÇÃO PARA O MAPEAMENTO -->
+              <p class="orientacao-campo">Selecione as competências técnicas necessárias para a execução das atividades profissionais.</p>
+
+              <!-- SELEÇÃO DA COMPETÊNCIA TÉCNICA -->
+              <div class="grupo-campo">
+                <label for="competencia-tecnica">Competência técnica</label>
+
+                <!-- As opções serão recuperadas do catálogo de competências -->
+                <select id="competencia-tecnica" name="competencia_tecnica">
+                  <option value="">Selecione uma competência</option>
+                </select>
+              </div>
+
+              <!-- NÍVEL ESPERADO E CLASSIFICAÇÃO DO REQUISITO -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="nivel-competencia-tecnica">Nível esperado</label>
+                  <select id="nivel-competencia-tecnica" name="nivel_competencia_tecnica">
+                    <option value="">Selecione o nível</option>
+                    <option value="1">Básico</option>
+                    <option value="2">Intermediário</option>
+                    <option value="3">Avançado</option>
+                    <option value="4">Especialista</option>
+                  </select>
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="requisito-competencia-tecnica">Classificação do requisito</label>
+                  <select id="requisito-competencia-tecnica" name="requisito_competencia_tecnica">
+                    <option value="">Selecione a classificação</option>
+                    <option value="obrigatorio">Obrigatório</option>
+                    <option value="desejavel">Desejável</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- ADICIONAR COMPETÊNCIA TÉCNICA -->
+              <!-- type button permite executar uma ação sem enviar o formulário -->
+              <div>
+                <button type="button" class="botao botao-secundario" id="adicionar-competencia-tecnica" disabled>Adicionar competência técnica</button>
+              </div>
+
+              <!-- LISTA DE COMPETÊNCIAS TÉCNICAS ADICIONADAS -->
+              <!-- Os elementos serão inseridos posteriormente pelo JavaScript -->
+              <ul class="lista-registros" id="lista-competencias-tecnicas" aria-label="Competências técnicas adicionadas"></ul>
+
+              <p class="orientacao-campo" id="mensagem-competencias-tecnicas" aria-live="polite">Nenhuma competência técnica adicionada.</p>
+            </fieldset>
+
+            <!-- COMPETÊNCIAS COMPORTAMENTAIS -->
+            <fieldset class="grupo-formulario">
+              <legend>Competências comportamentais</legend>
+
+              <!-- ORIENTAÇÃO PARA O MAPEAMENTO -->
+              <p class="orientacao-campo">Identifique os comportamentos profissionais esperados para o exercício da função.</p>
+
+              <!-- SELEÇÃO DA COMPETÊNCIA COMPORTAMENTAL -->
+              <div class="grupo-campo">
+                <label for="competencia-comportamental">Competência comportamental</label>
+
+                <!-- As opções serão recuperadas do catálogo compartilhado -->
+                <select id="competencia-comportamental" name="competencia_comportamental">
+                  <option value="">Selecione uma competência</option>
+                </select>
+              </div>
+
+              <!-- NÍVEL ESPERADO E CLASSIFICAÇÃO DO REQUISITO -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="nivel-competencia-comportamental">Nível esperado</label>
+                  <select id="nivel-competencia-comportamental" name="nivel_competencia_comportamental">
+                    <option value="">Selecione o nível</option>
+                    <option value="1">Nível 1</option>
+                    <option value="2">Nível 2</option>
+                    <option value="3">Nível 3</option>
+                    <option value="4">Nível 4</option>
+                    <option value="5">Nível 5</option>
+                  </select>
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="requisito-competencia-comportamental">Classificação do requisito</label>
+                  <select id="requisito-competencia-comportamental" name="requisito_competencia_comportamental">
+                    <option value="">Selecione a classificação</option>
+                    <option value="obrigatorio">Obrigatório</option>
+                    <option value="desejavel">Desejável</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- ADICIONAR COMPETÊNCIA COMPORTAMENTAL -->
+              <div>
+                <button type="button" class="botao botao-secundario" id="adicionar-competencia-comportamental" disabled>Adicionar competência comportamental</button>
+              </div>
+
+              <!-- LISTA DE COMPETÊNCIAS COMPORTAMENTAIS ADICIONADAS -->
+              <ul class="lista-registros" id="lista-competencias-comportamentais" aria-label="Competências comportamentais adicionadas"></ul>
+
+              <p class="orientacao-campo" id="mensagem-competencias-comportamentais" aria-live="polite">Nenhuma competência comportamental adicionada.</p>
+            </fieldset>
+
+            <!-- IDIOMAS -->
+            <fieldset class="grupo-formulario">
+              <legend>Idiomas</legend>
+
+              <!-- SELEÇÃO DO IDIOMA E NÍVEL DE PROFICIÊNCIA -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="idioma">Idioma</label>
+                  <select id="idioma" name="idioma">
+                    <option value="">Selecione o idioma</option>
+                    <option value="portugues">Português</option>
+                    <option value="ingles">Inglês</option>
+                    <option value="espanhol">Espanhol</option>
+                    <option value="frances">Francês</option>
+                    <option value="alemao">Alemão</option>
+                    <option value="italiano">Italiano</option>
+                    <option value="mandarim">Mandarim</option>
+                    <option value="japones">Japonês</option>
+                    <option value="libras">Libras</option>
+                    <option value="outros">Outros</option>
+                  </select>
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="nivel-idioma">Nível de proficiência</label>
+                  <select id="nivel-idioma" name="nivel_idioma">
+                    <option value="">Selecione o nível</option>
+                    <option value="basico">Básico</option>
+                    <option value="intermediario">Intermediário</option>
+                    <option value="avancado">Avançado</option>
+                    <option value="fluente">Fluente</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- CLASSIFICAÇÃO DO REQUISITO -->
+              <div class="grupo-campo">
+                <label for="requisito-idioma">Classificação do requisito</label>
+                <select id="requisito-idioma" name="requisito_idioma">
+                  <option value="">Selecione a classificação</option>
+                  <option value="obrigatorio">Obrigatório</option>
+                  <option value="desejavel">Desejável</option>
+                </select>
+              </div>
+
+              <!-- ADICIONAR IDIOMA -->
+              <div>
+                <button type="button" class="botao botao-secundario" id="adicionar-idioma" disabled>Adicionar idioma</button>
+              </div>
+
+              <!-- LISTA DE IDIOMAS ADICIONADOS -->
+              <ul class="lista-registros" id="lista-idiomas" aria-label="Idiomas adicionados"></ul>
+
+              <p class="orientacao-campo" id="mensagem-idiomas" aria-live="polite">Nenhum idioma adicionado.</p>
+            </fieldset>
+
+            <!-- CURSOS E CERTIFICAÇÕES -->
+            <fieldset class="grupo-formulario">
+              <legend>Cursos e certificações</legend>
+
+              <!-- NOME DO CURSO OU CERTIFICAÇÃO -->
+              <div class="grupo-campo">
+                <label for="curso-certificacao">Curso ou certificação</label>
+                <input type="text" id="curso-certificacao" name="curso_certificacao" placeholder="Informe o nome do curso ou certificação" maxlength="200" />
+              </div>
+
+              <!-- CLASSIFICAÇÃO DO REQUISITO -->
+              <div class="grupo-campo">
+                <label for="requisito-certificacao">Classificação do requisito</label>
+                <select id="requisito-certificacao" name="requisito_certificacao">
+                  <option value="">Selecione a classificação</option>
+                  <option value="obrigatorio">Obrigatório</option>
+                  <option value="desejavel">Desejável</option>
+                </select>
+              </div>
+
+              <!-- ADICIONAR CURSO OU CERTIFICAÇÃO -->
+              <div>
+                <button type="button" class="botao botao-secundario" id="adicionar-certificacao" disabled>Adicionar curso ou certificação</button>
+              </div>
+
+              <!-- LISTA DE CURSOS E CERTIFICAÇÕES ADICIONADOS -->
+              <ul class="lista-registros" id="lista-certificacoes" aria-label="Cursos e certificações adicionados"></ul>
+
+              <p class="orientacao-campo" id="mensagem-certificacoes" aria-live="polite">Nenhum curso ou certificação adicionado.</p>
+            </fieldset>
+
+            <!-- DIVERSIDADE E ACESSIBILIDADE -->
+            <fieldset class="grupo-formulario">
+              <legend>Diversidade e acessibilidade</legend>
+
+              <!-- TIPO DE OPORTUNIDADE -->
+              <div class="grupo-campo">
+                <label for="tipo-oportunidade">Tipo de oportunidade</label>
+                <select id="tipo-oportunidade" name="tipo_oportunidade" required>
+                  <option value="">Selecione uma opção</option>
+                  <option value="ampla_concorrencia">Aberta a todos os candidatos</option>
+                  <option value="exclusiva_pcd">Exclusiva para pessoas com deficiência</option>
+                </select>
+              </div>
+
+              <!-- RECURSOS DE ACESSIBILIDADE -->
+              <div class="grupo-campo">
+                <label for="recursos-acessibilidade">Recursos de acessibilidade disponíveis</label>
+                <textarea
+                  id="recursos-acessibilidade"
+                  name="recursos_acessibilidade"
+                  placeholder="Descreva os recursos e as condições de acessibilidade oferecidos pela organização."
+                  rows="4"
+                  maxlength="2000"
+                ></textarea>
+              </div>
+            </fieldset>
+
+            <!-- DIVULGAÇÃO DA VAGA -->
+            <fieldset class="grupo-formulario">
+              <legend>Divulgação da vaga</legend>
+
+              <!-- DATAS DE ABERTURA E ENCERRAMENTO -->
+              <div class="linha-formulario">
+                <div class="grupo-campo">
+                  <label for="data-abertura">Data de abertura</label>
+                  <input type="date" id="data-abertura" name="data_abertura" required />
+                </div>
+
+                <div class="grupo-campo">
+                  <label for="data-encerramento">Data de encerramento</label>
+                  <input type="date" id="data-encerramento" name="data_encerramento" required />
+                </div>
+              </div>
+
+              <!-- INFORMAÇÕES COMPLEMENTARES -->
+              <div class="grupo-campo">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" name="observacoes" placeholder="Informe outras informações relevantes sobre a oportunidade." rows="4" maxlength="2000"></textarea>
+              </div>
+            </fieldset>
+
+            <!-- ÁREA DE MENSAGENS DO FORMULÁRIO -->
+            <!-- aria-live permite anunciar alterações de conteúdo aos leitores de tela -->
+            <div class="mensagem-formulario" id="mensagem-cadastro-vaga" aria-live="polite"></div>
+
+            <!-- BOTÕES DO FORMULÁRIO -->
+            <div class="botoes-formulario">
+              <!-- CANCELAR O CADASTRO -->
+              <a href="gerenciar-vagas.html" class="botao botao-secundario">Cancelar</a>
+
+              <!-- SALVAR COMO RASCUNHO -->
+              <!-- O rascunho poderá ser salvo sem concluir todos os campos -->
+              <button type="submit" class="botao botao-secundario" id="botao-salvar-rascunho" name="acao" value="rascunho" formnovalidate disabled>Salvar rascunho</button>
+
+              <!-- PUBLICAR A VAGA -->
+              <!-- A publicação dependerá da validação das informações obrigatórias -->
+              <button type="submit" class="botao botao-principal" id="botao-publicar-vaga" name="acao" value="publicar" disabled>Publicar vaga</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>

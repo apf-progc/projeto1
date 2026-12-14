@@ -1,0 +1,131 @@
+<!-- Informa ao navegador que o documento utiliza HTML5 -->
+<!doctype html>
+
+<!-- Início da página e definição do idioma como português do Brasil -->
+<html lang="pt-BR">
+  <head>
+    <!-- Permite exibir corretamente acentos e caracteres especiais -->
+    <meta charset="UTF-8" />
+
+    <!-- Ajusta a largura da página à tela do dispositivo -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Texto exibido na aba do navegador -->
+    <title>Ânamo | Login da Empresa</title>
+
+    <!-- Apresenta uma descrição do conteúdo da página -->
+    <meta name="description" content="Acesse sua empresa no Ânamo e gerencie oportunidades profissionais e competências organizacionais." />
+
+    <!-- Vincula o arquivo compartilhado responsável pela formatação visual do sistema -->
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+
+  <body>
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+      <!-- Container utilizado para organizar os elementos do cabeçalho -->
+      <div class="container-cabecalho">
+        <!-- IDENTIFICAÇÃO DA MARCA -->
+        <div class="marca">
+          <!-- Direciona o usuário para a página inicial -->
+          <a href="../index.html" class="logotipo">Ânamo</a>
+          <span class="nome-empresa">Intelligence</span>
+        </div>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+        <nav class="menu" aria-label="Menu principal">
+          <ul class="lista-menu">
+            <li><a href="../index.html">Voltar ao início</a></li>
+          </ul>
+        </nav>
+
+        <!-- ÁREA DE ACESSO -->
+        <!-- Direciona as empresas que ainda não possuem cadastro -->
+        <div class="acesso">
+          <a href="cadastro-empresa.html" class="botao botao-principal">Cadastrar empresa</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteudo-principal">
+      <!-- SEÇÃO DO FORMULÁRIO -->
+      <!-- Reutilizando a estrutura compartilhada dos formulários do sistema -->
+      <section class="secao-formulario" aria-labelledby="titulo-login">
+        <!-- Container responsável por organizar os elementos do formulário -->
+        <div class="container-formulario">
+          <!-- APRESENTAÇÃO DO FORMULÁRIO -->
+          <div class="apresentacao-formulario">
+            <span class="identificacao-formulario">Área da empresa</span>
+            <h1 id="titulo-login">Acesse sua empresa</h1>
+            <p>Gerencie suas oportunidades e encontre profissionais com competências alinhadas à sua organização.</p>
+          </div>
+
+          <!-- FORMULÁRIO DE LOGIN -->
+          <!-- class formulario permite compartilhar a formatação entre diferentes formulários -->
+          <!-- id identifica o formulário para as funções de validação do JavaScript -->
+          <!-- method post envia os dados no corpo da requisição -->
+          <!-- action informa o arquivo responsável pelo processamento dos dados -->
+          <!-- A autenticação será implementada posteriormente no PHP -->
+          <form class="formulario" id="formulario-login-empresa" method="post" action="login-empresa.php">
+            <!-- E-MAIL CORPORATIVO -->
+            <div class="grupo-campo">
+              <label for="email">E-mail corporativo</label>
+
+              <!-- type email permite inserir e verificar o formato de um endereço de e-mail -->
+              <!-- autocomplete username identifica o campo utilizado como nome de usuário -->
+              <!-- maxlength define a quantidade máxima de caracteres -->
+              <!-- required torna obrigatório o preenchimento do campo -->
+              <input type="email" id="email" name="email" placeholder="Digite seu e-mail" autocomplete="username" maxlength="254" required />
+            </div>
+
+            <!-- SENHA -->
+            <div class="grupo-campo">
+              <label for="senha">Senha</label>
+
+              <!-- type password oculta visualmente os caracteres digitados -->
+              <!-- autocomplete current-password identifica a senha de uma conta existente -->
+              <input type="password" id="senha" name="senha" placeholder="Digite sua senha" autocomplete="current-password" maxlength="128" required />
+            </div>
+
+            <!-- RECUPERAÇÃO DE SENHA -->
+            <!-- Container destinado ao direcionamento para a página de recuperação de senha -->
+            <div class="recuperacao-senha">
+              <a href="../recuperar-senha.html">Esqueci minha senha</a>
+            </div>
+
+            <!-- ÁREA DE MENSAGENS DO FORMULÁRIO -->
+            <!-- aria-live permite anunciar alterações no conteúdo aos leitores de tela -->
+            <div class="mensagem-formulario" id="mensagem-login" aria-live="polite"></div>
+
+            <!-- BOTÃO DE LOGIN -->
+            <!-- type submit é utilizado para enviar os dados do formulário -->
+            <!-- botao define as características compartilhadas dos botões -->
+            <!-- botao-principal define a aparência das ações principais -->
+            <!-- botao-largura-total permite ocupar toda a largura disponível -->
+            <!-- disabled mantém o botão inicialmente desabilitado -->
+            <button type="submit" class="botao botao-principal botao-largura-total" disabled>Entrar</button>
+          </form>
+
+          <!-- DIRECIONAMENTO PARA A PÁGINA DE CADASTRO -->
+          <div class="acesso-existente">
+            <p>
+              Sua empresa ainda não possui cadastro?
+              <a href="cadastro-empresa.html">Cadastre-se</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="container-rodape">
+        <p>&copy; Ânamo Intelligence. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <!-- Vincula o arquivo compartilhado responsável pelo comportamento do sistema -->
+    <script src="../assets/js/script.js"></script>
+  </body>
+</html>
