@@ -464,10 +464,13 @@ function configurarEventosFormulario(
       }
       exibirMensagem(mensagem, "", "");
 
+      const dadosFormulario = Object.fromEntries(new FormData(formulario));
+
       const resposta = await fetch(formulario.getAttribute("action"), {
         method: "POST",
-        body: new FormData(formulario),
+        body: JSON.stringify(dadosFormulario),
         headers: {
+          "Content-Type": "application/json",
           Accept: "application/json",
           "X-Requested-With": "XMLHttpRequest",
         },
@@ -481,7 +484,7 @@ function configurarEventosFormulario(
       if (!dados) {
         exibirMensagem(
           mensagem,
-          "Não foi possível interpretar a resposta do servidor. Verifique se o projeto está sendo acessado via http://localhost/projetoSGC.",
+          "Não foi possível interpretar a resposta do servidor. Tente novamente em instantes.",
           "erro",
         );
         atualizarEstadoBotao(botao, true);
@@ -522,7 +525,7 @@ function configurarEventosFormulario(
     } catch (erro) {
       exibirMensagem(
         mensagem,
-        "Erro de comunicação com o servidor. Verifique se o Apache (XAMPP) e o MySQL 8.4 estão em execução.",
+        "Erro de comunicação com o servidor. Verifique sua conexão e tente novamente.",
         "erro",
       );
       atualizarEstadoBotao(botao, true);
@@ -996,7 +999,7 @@ async function carregarSessaoPainel() {
     : "login-candidato.html";
 
   try {
-    const resposta = await fetch("../config/sessao.php", {
+    const resposta = await fetch("/api/sessao", {
       headers: { Accept: "application/json" },
       credentials: "same-origin",
     });
